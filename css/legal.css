@@ -6,3 +6,9 @@
 h1{font:800 clamp(30px,5vw,42px)/1.1 Manrope,sans-serif;letter-spacing:-1.5px;margin:0 0 6px}h2{font:700 20px Manrope,sans-serif;letter-spacing:-.4px;margin:32px 0 8px}
 .upd{color:#6a7d70;font-size:14px;margin:0 0 18px}.lead{font-size:17px;color:#2b4a39}p,li{color:#33463a}ul{padding-left:1.2em}li{margin:6px 0}a{color:#16803c;font-weight:600}
 .lf{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:10px 20px 40px;color:#6a7d70;font-size:14px}.lf a{color:#4d6455;text-decoration:none}.lf a:hover{text-decoration:underline}
+details.more{margin:6px 0 18px;border:1px solid #e3e8df;border-radius:12px;padding:10px 16px}
+details.more summary{cursor:pointer;font-weight:600;color:#16803c;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary:after{content:" +";}
+details.more[open] summary:after{content:" −"}
+details.more[open] summary{margin-bottom:6px}
