@@ -2,16 +2,27 @@
 
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
 
-## Account strategy (Hassen's rule, most important)
+## Account strategy (Hassen's rules, most important)
 The page must NOT feel like an advertisement every day. It should be an account office workers enjoy following even before they become customers.
-- ~4 of 5 posts: no pitch. Office/meeting comedy, coworker types, POV skits, "Meeting Crimes", lesson-learned stories, quick genuinely useful tips (run a 15-min meeting, write a follow-up people read, say no to a meeting, good 1:1s), satisfying/ASMR with an office twist. Only the @marrow.team watermark; optional soft end line like "follow for more office survival". Caption invites tags/comments, no link push.
-- ~1 of 5 posts: features Marrow (feature, story where Marrow fixes it, works-with-Claude). Still hook + story first, Marrow near the end.
-- Rule of thumb: if any of the last 4 posts in POSTED.md has Mix=marrow, this post is Mix=value.
+- Mix: 1 of every 3 posts features Marrow; 2 of 3 are pure value (no pitch). Rule: if either of the last 2 posts in POSTED.md has Mix=marrow, this post is Mix=value; otherwise this post is Mix=marrow.
+- Value posts: office/meeting comedy, coworker types, POV skits, "Meeting Crimes", lesson-learned stories, quick genuinely useful tips (run a 15-min meeting, write a follow-up people read, say no to a meeting, good 1:1s), satisfying/ASMR with an office twist. Only the @marrow.team watermark; optional soft end line like "follow for more office survival". Caption invites tags/comments, no link push.
+- Marrow posts: still hook + story first, Marrow near the end, one clear thing it does.
 - Build recurring series with consistent names ("Meeting Crimes #N", "Office Types", "60-second meeting fix") so people come back.
-- Judge success by shares and saves first, then views.
+- Judge success by shares and saves first, then watch time, then views.
+
+## Make every video watchable and engaging (checklist before posting)
+- Hook in the first second: on-screen text + voice line that creates a question or tension ("Your coworker just did this...", "Stop doing this in meetings"). No logo, no intro, no "hi guys".
+- Something changes on screen every 1-2 seconds (cut, zoom punch, new element, text pop). No static holds longer than 2 s.
+- 18-28 s total. Cut any line that does not move the story or the joke.
+- One clear payoff near the end (punchline, twist, useful answer). End so it loops back into the start or ends on a question people answer in comments.
+- Big readable text (nothing under ~40 px at 1080 wide), word-by-word captions, high contrast, inside safe area (y 250-1650, captions at 1830).
+- Relatable specifics beat generic claims (a real-sounding meeting moment, not "meetings are bad").
+- Sound: music bed + SFX on every cut/pop; voice clearly louder than music; no echo.
+- Caption: first line repeats the hook; second line asks a question or "Tag the coworker who..."; 6-9 hashtags; no emojis.
+- Watch your own keyframes and ask: would I keep watching after 2 seconds? Would I send this to a coworker? If not, rewrite the hook.
 
 ## Queue (use before making a new Marrow post)
-- When the mix rule allows the next Marrow post, do NOT make a new video: post the ready video https://marrow.team/v/works-with-claude.mp4 ("Marrow now works with Claude", 25 s), thumb_offset 7000. Caption (no emojis):
+- When the mix rule says this post is Mix=marrow, do NOT make a new video: post the ready video https://marrow.team/v/works-with-claude.mp4 ("Marrow now works with Claude", 25 s), thumb_offset 7000. Caption (no emojis):
   "Six meetings this week. What did you decide on Tuesday?\n\nMarrow now works with Claude. Ask Claude about your team's meetings and it answers from what was actually said. Setup at marrow.team/claude\n\n#ai #claude #meetings #productivity #startup #worklife #officelife #smallbusiness"
   Then remove this queue entry and log the post with Mix=marrow.
 
