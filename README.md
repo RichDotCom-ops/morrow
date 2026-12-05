@@ -37,9 +37,13 @@ The page must NOT feel like an advertisement every day. It should be an account 
 - 20-30 s long. Word-by-word pop captions at y=1830.
 
 ## What has performed (update this section each run)
-- Best: "Which one are you? Send this to your group chat" (types-of-people format): 1,436 views, 56 shares.
-- Dominoes ASMR hook: 1,185 views but almost no likes/shares (hook works, no connection to Marrow).
-- "Meet Marrow" / "Link in bio" posts: 4-27 views.
+Last checked 2026-12-05 (Reels from the last 14 days):
+- Best: "Which one are you? Send this to your group chat" (types-of-people format): 1,436 views, 56 shares, 3 saves, skip 0.45, avg watch 9.3 s. Only post with real shares so far.
+- Dominoes ASMR "wait for the end": 1,185 views, skip 0.33, but 0 shares/saves (hook works, no connection).
+- Corporate humor "Some meetings just act like they're moving you forward" (tag-a-person caption): 227 views, lowest skip rate 0.30, 0 shares.
+- 2026-12-05 office posts so far are weak: "The meeting went great. Then we lost the client" 111 views, skip 0.51; office "5 types" (Marrow) 78 views, skip 0.57. Both had Marrow at the end.
+- "Meet Marrow" / "Link in bio" posts: 9-30 views, skip 0.58-0.78.
+- Takeaway: relatable "which one are you / tag someone" + low-skip visual hooks win; product endings and ads do not get shared.
 
 ## Pipeline
 ```
