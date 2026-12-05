@@ -7,12 +7,21 @@ var KD=/\b(decid(?:ed|e)?|decision|agreed?|approved?|confirmed?|going with|settl
     PF=/^\s*(decisions?|decided|actions?|action items?|todo|todos|tasks?|blockers?|blocked|risks?|concerns?|objections?)\s*[:\-–]\s*(.+)/i;
 function tidy(r,act){r=toStr(r).replace(/\b(um+|uh+|you know|basically|actually|i guess|kind of|sort of)\b,?\s*/gi,'').replace(/\s+/g,' ').trim();if(act)r=r.replace(/^(?:(?:ok|okay|so|and|also|then|but),?\s+)*(?:(?:we|i|you|someone|they)\s+)?(?:(?:need|needs|have|has|got|gotta|should|must|will)\s+(?:to\s+)?|let['’]?s\s+)/i,'');r=r.replace(/[.!\s]+$/,'');return r.charAt(0).toUpperCase()+r.slice(1)}
 function cls(r){if(KD.test(r))return'd';if(KB.test(r))return'b';if(KA.test(r)||VB.test(tidy(r,1))||/@\w/.test(r))return'a';return null}
+// A heading like "Plans:" or "Next steps:" makes the list under it action items (or decisions / blockers).
+function listCtx(h){h=toStr(h).toLowerCase();if(/decision|decided|agreed/.test(h))return'd';if(/block|risk|concern|issue|question|objection/.test(h))return'b';if(/plan|next|to ?-?dos?|task|goal|follow|action|priorit|step|deliverable|this week|today|tomorrow|homework|assign/.test(h))return'a';return null}
+// Items people wrote as a list under such a heading: the AI must never drop these.
+function listItems(){var out=[],ctx=null;$('#notes').value.split('\n').forEach(function(l){var b=/^\s*(?:[-*•]|\d+[.)]|\[[ xX]?\]|☐)\s*/.test(l),r=l.replace(/^\s*(?:[-*•]|\d+[.)]|\[[ xX]?\]|☐)\s*/,'').trim();if(!r){ctx=null;return}var hd=!b&&r.match(/^([A-Za-z][\w '’/&-]{1,32}):\s*$/);if(hd){ctx=listCtx(hd[1]);return}if(b&&ctx&&r.length>2&&!/^[db]$/.test(cls2(r)))out.push({k:ctx,t:tidy(r.replace(/@\w+/g,''),ctx==='a')||r,o:(r.match(/@\w+/g)||[]).map(function(v){return v.replace(/^@/,'')})})});return out}
+function cls2(r){return cls(r)||''}
 function organizeLocal(shapes,flows,old){
-  var P={d:[],a:[],b:[],f:flows,skip:0},seen={},used={},lines=$('#notes').value.replace(/([.!?])\s+/g,'$1\n').replace(/;\s+/g,'\n').split('\n');
+  var P={d:[],a:[],b:[],f:flows,skip:0},seen={},used={},ctx=null,lines=[];$('#notes').value.split('\n').forEach(function(l){var m=l.match(/^\s*(?:[-*•]|\d+[.)]|\[[ xX]?\]|☐)\s*/),pre=m?m[0]:'';l.slice(pre.length).replace(/([.!?])\s+/g,'$1\n').replace(/;\s+/g,'\n').split('\n').forEach(function(x,i){lines.push(i===0?pre+x:(pre?'- ':'')+x)})});
   function add(raw,tag){
+    var bullet=/^\s*(?:[-*•]|\d+[.)]|\[[ xX]?\]|☐)\s*/.test(toStr(raw));
     var r=toStr(raw).replace(/^\s*(?:[-*•]|\d+[.)]|\[[ xX]?\]|☐)\s*/,'').trim();
+    if(!tag&&!r){ctx=null;return}
+    var hd=!tag&&!bullet&&r.match(/^([A-Za-z][\w '’/&-]{1,32}):\s*$/);
+    if(hd){ctx=listCtx(hd[1]);return}
     if(r.length<3||/^(decisions?|actions?|todos?|tasks?|blockers?|risks?|concerns?|objections?)\s*[:\-–]?\s*$/i.test(r))return;
-    var m=r.match(PF),ty;if(m){var k=m[1].toLowerCase();if(/^decision/.test(k)||k==='decided')ty='d';else if(/^block|^risk|^concern|^objection/.test(k))ty='b';else ty='a';r=m[2]}else ty=cls(r);
+    var m=r.match(PF),ty;if(m){var k=m[1].toLowerCase();if(/^decision/.test(k)||k==='decided')ty='d';else if(/^block|^risk|^concern|^objection/.test(k))ty='b';else ty='a';r=m[2]}else{ty=cls(r);if(ctx&&(bullet||!ty)&&ty!=='d'&&ty!=='b')ty=ctx}
     if(!ty){if(!tag){P.skip++;return}ty='a'}
     var o=r.match(/@\w+/g)||[];var t=tidy(r.replace(/@\w+/g,''),ty==='a')||r;
     var key=ty+t.toLowerCase();if(seen[key])return;seen[key]=1;
@@ -47,10 +56,13 @@ function aiUpgrade(raw,shapes,flows,old,q){
   }
   var why='',lim='';
   call().then(function(j){if(j&&j.ok&&j.plan)return j;why=j&&(j.error||j.message)?toStr(j.error||j.message):'';if(j&&j.error==='limit'){lim=toStr(j.msg);return j}if(j&&(j._s===429||j._s>=500||!j._s))return new Promise(function(res){setTimeout(res,1800)}).then(call);return j})
-  .then(function(j){if(!j||!j.ok||!j.plan){if(lim)why='';else if(j&&j._s===429)why='daily AI limit reached';else if(j&&(j.error||j.message))why=toStr(j.error||j.message);throw 0}if(snap!==$('#notes').value+'|'+objs.length)return;var pb=window.__planBefore||planSnap();cur.plan=mergePlans(sanitizePlan(j.plan),cur.plan);rp();persist();if(!q)toast('Plan organized with AI','Undo',planUndo(pb))})
+  .then(function(j){if(!j||!j.ok||!j.plan){if(lim)why='';else if(j&&j._s===429)why='daily AI limit reached';else if(j&&(j.error||j.message))why=toStr(j.error||j.message);throw 0}if(snap!==$('#notes').value+'|'+objs.length)return;var pb=window.__planBefore||planSnap();cur.plan=keepListItems(mergePlans(sanitizePlan(j.plan),cur.plan));rp();persist();if(!q)toast('Plan organized with AI','Undo',planUndo(pb))})
   .catch(function(){if(lim){toast(lim);return}if(!q)toast('AI did not answer'+(why?' ('+why.slice(0,60)+')':'')+'. Showing the quick plan.')})
   .then(function(){organizing=false;btn.disabled=false;btn.classList.remove('busy')});
 }
+function keepListItems(P){if(!P)return P;try{var norm=function(t){return toStr(t).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()};
+  var has=function(t){var x=norm(t);return['d','a','b'].some(function(k){return(P[k]||[]).some(function(it){var y=norm(it.t);return y&&x&&(y===x||y.indexOf(x)>-1||x.indexOf(y)>-1||x.split(' ').filter(function(w){return w.length>3&&y.indexOf(w)>-1}).length>=Math.max(1,Math.ceil(x.split(' ').filter(function(w){return w.length>3}).length*.6)))})})};
+  listItems().forEach(function(it){if(!has(it.t)&&P[it.k])P[it.k].push({t:it.t,o:it.o,s:[],done:false})});return sanitizePlan(P)}catch(e){return P}}
 // Re-organizing must not throw away what people did by hand: ticked items, assigned owners and items added by Marrow AI.
 function mergePlans(nw,old){
   old=sanitizePlan(old);if(!nw||!old)return nw;
