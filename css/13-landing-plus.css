@@ -117,3 +117,10 @@
 #v-landing .demo-card figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #v-landing .demo-cta{padding:9px 14px;border-radius:99px;background:var(--deep);color:#fff!important;font-size:12.5px;font-weight:800;cursor:pointer;transition:transform .2s}
 #v-landing .demo-cta:hover{transform:translateY(-2px)}
+/* "Works with Claude" badge */
+.wc-badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;border:1px solid #dfe6da;color:#17261d;font:600 14px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:border-color .15s,transform .15s}
+.wc-badge:hover{border-color:#16803c;transform:translateY(-1px)}
+.wc-new{background:#b6f36a;color:#0e2415;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;letter-spacing:.2px}
+[data-theme="dark"] .wc-badge{background:#16201a;border-color:#2c3a30;color:#e8efe9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wc-badge{background:#16201a;border-color:#2c3a30;color:#e8efe9}}
+@media (max-width:520px){.wc-badge{font-size:13px}a.wc-badge .wc-more{display:none}}
