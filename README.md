@@ -2,13 +2,13 @@
 
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
 
-## Account strategy (Hassen's rules, most important)
-The page must NOT feel like an advertisement every day. It should be an account office workers enjoy following even before they become customers.
-- Mix: 1 of every 3 posts features Marrow; 2 of 3 are pure value (no pitch). Rule: if either of the last 2 posts in POSTED.md has Mix=marrow, this post is Mix=value; otherwise this post is Mix=marrow.
-- Value posts: office/meeting comedy, coworker types, POV skits, "Meeting Crimes", lesson-learned stories, quick genuinely useful tips (run a 15-min meeting, write a follow-up people read, say no to a meeting, good 1:1s), satisfying/ASMR with an office twist. Only the @marrow.team watermark; optional soft end line like "follow for more office survival". Caption invites tags/comments, no link push.
-- Marrow posts: still hook + story first, Marrow near the end, one clear thing it does.
-- Build recurring series with consistent names ("Meeting Crimes #N", "Office Types", "60-second meeting fix") so people come back.
-- Judge success by shares and saves first, then watch time, then views.
+## Account strategy (Hassen's rules, most important, latest: Dec 5 1 PM)
+Hassen: "I don't want them office-like or types-like. Normal, good, watchable, actually engaging videos people like. 2 out of 4 about the business, the other 2 any content that's fun to watch, so people follow."
+- Mix: alternate. 2 of every 4 posts are about the business (Marrow), 2 of 4 are fun posts on ANY topic. Rule: if the last post in POSTED.md has Mix=marrow, this one is Mix=fun; otherwise this one is Mix=marrow.
+- Fun posts (Mix=fun): NOT office humor, NOT "types of people", NOT meeting jokes. Pick whatever is genuinely fun to watch for a broad audience: mind-blowing facts, "you've been doing this wrong" life hacks, satisfying/oddly-satisfying visuals, optical illusions, quick riddles/brain teasers with a reveal, "wait for it" twists, tiny mysteries/story-time with a payoff, science/space/history moments, before/after transformations, "rate this" or "can you spot it" challenges, motivation with a real story. Only the @marrow.team watermark, no pitch. Caption asks a question or challenge people answer in comments.
+- Business posts (Mix=marrow): about Marrow and building it. Still entertaining first: a real hook and story, then Marrow. Formats: a problem Marrow fixes told as a story, a feature reveal, "Marrow now works with Claude", building-a-startup moments, a quick demo with a twist. Audience: teams and people who work with others.
+- Avoid: "5 types of...", "POV: your coworker...", "Meeting Crimes", generic office jokes (we already did these; they all look and feel the same).
+- Judge success by watch time, shares and saves. A video only counts as good if people actually watch it to the end and like it.
 
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
@@ -40,7 +40,7 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - Watch your own keyframes and ask: would I keep watching after 2 seconds? Would I send this to a coworker? If not, rewrite the hook.
 
 ## Queue (use before making a new Marrow post)
-- When the mix rule says this post is Mix=marrow, do NOT make a new video: post the ready video https://marrow.team/v/works-with-claude.mp4 ("Marrow now works with Claude", 25 s), thumb_offset 7000. Caption (no emojis):
+- When the mix rule says this post is Mix=marrow (business), do NOT make a new video: post the ready video https://marrow.team/v/works-with-claude.mp4 ("Marrow now works with Claude", 25 s), thumb_offset 7000. Caption (no emojis):
   "Six meetings this week. What did you decide on Tuesday?\n\nMarrow now works with Claude. Ask Claude about your team's meetings and it answers from what was actually said. Setup at marrow.team/claude\n\n#ai #claude #meetings #productivity #startup #worklife #officelife #smallbusiness"
   Then remove this queue entry and log the post with Mix=marrow.
 
