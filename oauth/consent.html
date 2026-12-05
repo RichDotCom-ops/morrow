@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect Marrow · Marrow</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src https://lgqqfnxpvefjwcqyvmxw.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/legal.css">
+<link rel="stylesheet" href="/css/oauth.css">
+</head>
+<body>
+<header class="lh"><a class="brand" href="/"><span class="mk" aria-hidden="true">m</span>marrow</a></header>
+<main class="oc" id="oc">
+  <section id="v-load"><p class="muted">Loading…</p></section>
+
+  <section id="v-login" hidden>
+    <h1>Log in to Marrow</h1>
+    <p class="muted" id="login-why">Log in to connect your Marrow meetings.</p>
+    <label>Email<input id="em" type="email" autocomplete="email" required></label>
+    <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="login-err" hidden></p>
+    <button class="btn" id="login-btn" type="button">Log in</button>
+    <p class="muted small">No account yet? <a href="/" target="_blank" rel="noopener">Create one free on marrow.team</a>, then come back to this page.</p>
+  </section>
+
+  <section id="v-consent" hidden>
+    <div class="pair"><span class="logo" id="c-logo">C</span><span class="dots">⋯</span><span class="mk big">m</span></div>
+    <h1><span id="c-name">An app</span> wants to read your Marrow meetings</h1>
+    <p class="muted">Signed in as <strong id="c-email"></strong>. <a href="#" id="switch">Not you?</a></p>
+    <ul class="perm">
+      <li>See your meetings: titles, notes and transcripts</li>
+      <li>See what was decided, who does what, deadlines and blockers</li>
+      <li>It can only read. It cannot change or delete anything.</li>
+    </ul>
+    <p class="muted small">After you allow it, <span id="c-name2">the app</span> will be sent back to <code id="c-uri"></code>. You can disconnect it anytime from the app's connector settings.</p>
+    <p class="err" id="c-err" hidden></p>
+    <div class="row"><button class="btn ghost" id="deny" type="button">Cancel</button><button class="btn" id="allow" type="button">Allow</button></div>
+  </section>
+
+  <section id="v-msg" hidden><h1 id="m-h">Something went wrong</h1><p class="muted" id="m-p"></p></section>
+</main>
+<script src="/vendor/supabase.js"></script>
+<script src="/js/ui/oauth-consent.js"></script>
+</body>
+</html>

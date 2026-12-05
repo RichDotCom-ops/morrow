@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Use Marrow in Claude · Marrow</title>
+<link rel="canonical" href="https://marrow.team/claude">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<meta name="description" content="Connect Marrow to Claude and ask about your team meetings: what was decided, who does what, deadlines and blockers.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/legal.css">
+<link rel="stylesheet" href="css/oauth.css">
+</head>
+<body>
+<header class="lh"><a class="brand" href="./"><span class="mk" aria-hidden="true">m</span>marrow</a><nav><a class="cta" href="./">Open Marrow</a></nav></header>
+<main class="doc">
+<h1>Use Marrow in Claude</h1>
+<p class="lead">Connect Marrow to Claude and ask about your team's meetings in plain words. Claude reads your Marrow meetings and answers from what was actually said.</p>
+
+<h2>What you can ask</h2>
+<ul>
+<li>"What did we decide in yesterday's client sync?"</li>
+<li>"What's on my plate from this week's meetings?"</li>
+<li>"Is anything blocking the launch?"</li>
+<li>"Turn Monday's meeting into a follow-up email for the client."</li>
+</ul>
+
+<h2>Connect it (2 minutes)</h2>
+<ol>
+<li>In Claude, open <strong>Settings → Connectors</strong> and choose <strong>Add custom connector</strong>.</li>
+<li>Name it <strong>Marrow</strong> and paste this URL:<br><code>https://lgqqfnxpvefjwcqyvmxw.supabase.co/functions/v1/marrow-mcp</code></li>
+<li>Click <strong>Connect</strong>, log in with your Marrow account and press <strong>Allow</strong>.</li>
+<li>In a chat, turn Marrow on from the tools menu and ask about a meeting.</li>
+</ol>
+<p>Custom connectors depend on your Claude plan and, for Team and Enterprise, on your admin. Any app that supports remote MCP servers can use the same URL.</p>
+
+<h2>What Claude can see</h2>
+<ul>
+<li>Only the meetings in the Marrow account you log in with.</li>
+<li>Meeting titles, notes and transcripts, decisions, tasks with owners and due dates, blockers and comments.</li>
+<li>It is read-only: Claude cannot change or delete anything in Marrow.</li>
+<li>Disconnect anytime from Claude's connector settings.</li>
+</ul>
+<p>Questions? See our <a href="privacy.html">privacy policy</a> or use the feedback button inside Marrow.</p>
+</main>
+<footer class="lf"><a href="./">Marrow</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></footer>
+</body>
+</html>
