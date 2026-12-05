@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="data.js"></script><style>@font-face{font-family:PM;src:url(../fonts/pm.woff2)}@font-face{font-family:CAV;src:url(../fonts/cav.woff2)}
+
+*{margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}svg{position:absolute;inset:0}
+</style></head><body>
+<div style="position:absolute;opacity:0;font-family:PM">.</div><div style="position:absolute;opacity:0;font-family:CAV">.</div><svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),pr=(t,a,d)=>cl((t-a)/d);
+const back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const el=(x)=>{x=cl(x);return x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1};
+let o,T;const P=s=>o.push(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function G(tr,fn,op){P(`<g transform="${tr}"${op!=null?` opacity="${op}"`:''}>`);fn();P('</g>')}
+function stk(d,fill,o2={}){ // sticker: shadow, white outline, fill + ink
+ P(`<path d="${d}" transform="translate(12,16)" fill="rgba(0,0,0,.22)"/>`);
+ P(`<path d="${d}" fill="none" stroke="#fff" stroke-width="${o2.ow||26}" stroke-linejoin="round"/>`);
+ P(`<path d="${d}" fill="${fill}" stroke="#111" stroke-width="${o2.w||8}" stroke-linejoin="round" ${o2.op!=null?`opacity="${o2.op}"`:''}/>`)}
+function poly(pts,cl2=true){return 'M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+(cl2?'Z':'')}
+function supe(rx,ry,n=2.6,cx=0,cy=0){const r=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2,c=Math.cos(a),s=Math.sin(a);r.push([cx+rx*Math.sign(c)*Math.pow(Math.abs(c),2/n),cy+ry*Math.sign(s)*Math.pow(Math.abs(s),2/n)])}return poly(r)}
+function rr(x,y,w,h,r){return `M${x+r},${y}H${x+w-r}A${r},${r} 0 0 1 ${x+w},${y+r}V${y+h-r}A${r},${r} 0 0 1 ${x+w-r},${y+h}H${x+r}A${r},${r} 0 0 1 ${x},${y+h-r}V${y+r}A${r},${r} 0 0 1 ${x+r},${y}Z`}
+function line(pts,w=16,c='#111'){const d=poly(pts,false);P(`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w+16}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`)}
+function TX(s,x,y,f){f=Object.assign({size:80,font:'Anton',c:'#fff',anchor:'middle',w:'normal'},f);
+ P(`<text x="${x}" y="${y}" text-anchor="${f.anchor}" font-family="${f.font}" font-weight="${f.w}" font-size="${f.size}" fill="${f.c}" ${f.stroke?`stroke="${f.stroke}" stroke-width="${f.sw||14}" paint-order="stroke" stroke-linejoin="round"`:''} letter-spacing="${f.ls||0}">${esc(s)}</text>`)}
+function popT(s,x,y,t0,f={}){const p=pr(T,t0,.3);if(p<=0)return;G(`translate(${x},${y}) scale(${back(p)}) rotate(${f.rot||0})`,()=>TX(s,0,0,f))}
+// blob character
+function blob(x,y,s,c){c=Object.assign({color:'#ffd23f',eyes:'n',mouth:'smile',sq:0,look:0,shape:'blob',op:1,feat:'#111'},c);
+ G(`translate(${x},${y}) scale(${s*(1+c.sq)},${s*(1-c.sq)})`,()=>{
+  let d;if(c.shape==='ghost'){const r=[];for(let i=0;i<=36;i++){const a=Math.PI+i/36*Math.PI;r.push([Math.cos(a)*150,-40+Math.sin(a)*150])}
+   for(let i=0;i<=40;i++){const xx=150-i/40*300;r.push([xx,150+Math.sin(i/40*Math.PI*6+T*8)*16])}d=poly(r)}
+  else d=supe(150,160,2.6,0,0);
+  stk(d,c.color,{op:c.op});
+  if(c.arms)c.arms();
+  const F=c.feat,lx=c.look*14;
+  if(c.eyes==='cool'){P(`<path d="${rr(-120,-70,105,62,24)}" fill="#111" stroke="#fff" stroke-width="6"/><path d="${rr(15,-70,105,62,24)}" fill="#111" stroke="#fff" stroke-width="6"/><path d="M-15,-50H15" stroke="#111" stroke-width="10"/><path d="M-95,-58l30,0" stroke="${'#b6f36a'}" stroke-width="8" stroke-linecap="round"/>`)}
+  else if(c.eyes==='swirl'){for(const ex of [-52,52]){let pp=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*5+T*10,r=3+i*.85;pp.push([ex+Math.cos(a)*r,-40+Math.sin(a)*r])}P(`<circle cx="${ex}" cy="-40" r="40" fill="#fff" stroke="#111" stroke-width="6"/><path d="${poly(pp,false)}" fill="none" stroke="#111" stroke-width="5"/>`)}}
+  else{const er=c.eyes==='wide'?46:36,pr2=c.eyes==='wide'?14:18;for(const ex of [-52,52]){P(`<circle cx="${ex}" cy="-40" r="${er}" fill="#fff" stroke="#111" stroke-width="6"/>`);
+   if(c.eyes==='closed')P(`<path d="M${ex-24},-38 Q${ex},-20 ${ex+24},-38" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/>`);
+   else P(`<circle cx="${ex+lx}" cy="-36" r="${pr2}" fill="#111"/><circle cx="${ex+lx+6}" cy="-44" r="5" fill="#fff"/>`)}}
+  const m=c.mouth;
+  if(m==='smile')P(`<path d="M-50,40 Q0,90 50,40" stroke="${F}" stroke-width="10" fill="none" stroke-linecap="round"/>`);
+  if(m==='grin')P(`<path d="M-60,34 Q0,120 60,34 Z" fill="${F}" stroke="${F}" stroke-width="8" stroke-linejoin="round"/>`);
+  if(m==='o')P(`<ellipse cx="0" cy="58" rx="24" ry="${30+Math.sin(T*20)*4}" fill="#111"/>`);
+  if(m==='flat')P(`<path d="M-36,56 H36" stroke="${F}" stroke-width="10" stroke-linecap="round"/>`);
+  if(m==='wavy')P(`<path d="M-50,56 q12,-16 25,0 t25,0 t25,0 t25,0" stroke="${F}" stroke-width="9" fill="none" stroke-linecap="round"/>`);
+  if(c.sweat)P(`<path d="M120,-110 q22,40 0,56 q-22,-16 0,-56Z" fill="#7fd3ff" stroke="#111" stroke-width="5" transform="translate(0,${(T*90)%40})"/>`);
+  if(c.blush)P(`<ellipse cx="-90" cy="20" rx="22" ry="12" fill="#ff8fab" opacity=".7"/><ellipse cx="90" cy="20" rx="22" ry="12" fill="#ff8fab" opacity=".7"/>`);
+ })}
+function bubble(x,y,w,h,s,f={}){f=Object.assign({fill:'#fff',c:'#111',size:52,font:'Archivo Black',tail:'l'},f);
+ const tx=f.tail==='l'?x-w/2+60:x+w/2-60;const d=rr(x-w/2,y-h/2,w,h,h/2.2)+`M${tx-24},${y+h/2-4}L${tx+(f.tail==='l'?-30:30)},${y+h/2+44}L${tx+24},${y+h/2-4}Z`;
+ stk(d,f.fill,{w:7,ow:20});P(`<rect x="${tx-22}" y="${y+h/2-12}" width="44" height="14" fill="${f.fill}"/>`);TX(s,x,y+f.size*.36,{size:f.size,font:f.font,c:f.c})}
+function pbubble(x,y,w,h,s,t0,f){const p=pr(T,t0,.3);if(p<=0)return;G(`translate(${x},${y}) scale(${back(p)}) translate(${-x},${-y})`,()=>bubble(x,y,w,h,s,f))}
+function star(x,y,r,c){const pts=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr2=i%2?r*.45:r;pts.push([x+Math.cos(a)*rr2,y+Math.sin(a)*rr2])}stk(poly(pts),c,{w:5,ow:12})}
+function badge(n,t,col){const p=pr(T,t,.35);if(p<=0)return;G(`translate(540,250) scale(${back(p)}) rotate(${-8+Math.sin(T*3)*3})`,()=>{stk(supe(105,105,2.2),col,{w:8});TX('#'+n,0,42,{size:120,c:'#111'})})}
+function title(s,t,col='#fff',size=150){const p=pr(T,t,.35);if(p<=0)return;G(`translate(540,500) scale(${back(p)})`,()=>TX(s,0,0,{size,c:col,stroke:'#111',sw:18,ls:2}))}
+function bg(c,prev,t){P(`<rect width="1080" height="1920" fill="${prev}"/>`);const r=ease(pr(t,0,.38))*2300;P(`<circle cx="1080" cy="1920" r="${r}" fill="${c}"/>`);
+ for(let i=0;i<14;i++){const yy=((i*163+T*40)%2100)-100,xx=(i*271)%1080;P(`<circle cx="${xx}" cy="${yy}" r="${6+(i%3)*4}" fill="#fff" opacity=".12"/>`)}}
+function phone(x,y,s,fn){G(`translate(${x},${y}) scale(${s}) rotate(8)`,()=>{stk(rr(-120,-220,240,440,40),'#111');P(`<path d="${rr(-104,-196,208,392,26)}" fill="#f2f4f7"/>`);fn()})}
+const C=['#7b5cff','#2b2d42','#00b4d8','#ff9f1c','#14183d','#b6f36a','#0e2415'];
+function phoneBig(x,y,s,fn,rot=0){G(`translate(${x},${y}) scale(${s}) rotate(${rot})`,()=>{stk(rr(-170,-300,340,600,50),'#111');P(`<path d="${rr(-150,-275,300,550,34)}" fill="#f2f4f7"/>`);fn()})}
+function wave(x,y,w,t,n=26,c='#fff'){for(let i=0;i<n;i++){const h=12+Math.abs(Math.sin(i*1.7+t*9))*40*(.5+.5*Math.sin(i*.6));P(`<rect x="${x+i*(w/n)}" y="${y-h/2}" width="${w/n*.55}" height="${h}" rx="4" fill="${c}"/>`)}}
