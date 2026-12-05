@@ -10,6 +10,11 @@ The page must NOT feel like an advertisement every day. It should be an account 
 - Build recurring series with consistent names ("Meeting Crimes #N", "Office Types", "60-second meeting fix") so people come back.
 - Judge success by shares and saves first, then views.
 
+## Queue (use before making a new Marrow post)
+- When the mix rule allows the next Marrow post, do NOT make a new video: post the ready video https://marrow.team/v/works-with-claude.mp4 ("Marrow now works with Claude", 25 s), thumb_offset 7000. Caption (no emojis):
+  "Six meetings this week. What did you decide on Tuesday?\n\nMarrow now works with Claude. Ask Claude about your team's meetings and it answers from what was actually said. Setup at marrow.team/claude\n\n#ai #claude #meetings #productivity #startup #worklife #officelife #smallbusiness"
+  Then remove this queue entry and log the post with Mix=marrow.
+
 ## Product, audience, brand rules (must follow)
 - Marrow (https://marrow.team) is a free AI team meeting workspace: a place where teams meet and talk; the AI listens, summarizes, keeps track of the meeting (decisions, who does what, deadlines) and answers questions about it later.
 - Audience: office teams (small agencies, startups, office workers). NOT students, school or group projects.
