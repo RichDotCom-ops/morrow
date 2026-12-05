@@ -54,6 +54,7 @@
 <link rel="stylesheet" href="css/15-dark.css">
 <link rel="stylesheet" href="css/16-mobile-plus.css">
 <link rel="stylesheet" href="css/consent.css">
+<link rel="stylesheet" href="css/claude-connect.css">
 </head>
 <body>
 <script src="js/ui/consent.js"></script>
@@ -184,6 +185,11 @@
   <div class="stat2"><span class="si b"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><div><b id="s2">0</b><span>Open action items</span></div></div>
   <div class="stat2"><span class="si o"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg></span><div><b id="s3">0</b><span>Blockers</span></div></div>
  </section>
+<section class="cc-card cc-dash" aria-label="Use Marrow in Claude">
+  <div class="cc-top"><span class="cc-logo" aria-hidden="true">m</span><div><h3 class="dh3 cc-h">Use Marrow in Claude</h3><p class="cc-p">Ask Claude about your meetings: what was decided, who does what, every deadline. It can only read, never change anything.</p></div></div>
+  <div class="cc-row"><input class="in cc-url" id="ccd-url" readonly aria-label="Connector URL"><button class="btn cc-copy" type="button" data-cc-copy="ccd-url">Copy link</button></div>
+  <p class="cc-steps">In Claude: <b>Settings → Connectors → Add custom connector</b>, paste the link, then log in and press Allow. <a href="claude.html" target="_blank" rel="noopener">Full guide</a></p>
+ </section>
  <section class="quick" aria-label="Start from a template">
   <h3 class="dh3">Start fast</h3>
   <div class="qgrid">
@@ -217,6 +223,11 @@
  <div class="acts sbar"><button class="btn" id="s-save">Save changes</button></div>
  <section class="scard"><div class="shd"><span class="si2 g"><svg class="i"><use href="#i-notes"/></svg></span><div><h3>Your data</h3><p id="s-count">Your canvases are stored in your account.</p></div></div>
   <div class="acts"><button class="btn ghost" id="s-out">Log out</button></div>
+ </section>
+<section class="cc-card scard cc-set" aria-label="Use Marrow in Claude">
+  <div class="cc-top"><span class="cc-logo" aria-hidden="true">m</span><div><h3 class="dh3 cc-h">Use Marrow in Claude</h3><p class="cc-p">Ask Claude about your meetings: what was decided, who does what, every deadline. It can only read, never change anything.</p></div></div>
+  <div class="cc-row"><input class="in cc-url" id="ccs-url" readonly aria-label="Connector URL"><button class="btn cc-copy" type="button" data-cc-copy="ccs-url">Copy link</button></div>
+  <p class="cc-steps">In Claude: <b>Settings → Connectors → Add custom connector</b>, paste the link, then log in and press Allow. <a href="claude.html" target="_blank" rel="noopener">Full guide</a></p>
  </section>
  <section class="scard danger"><div class="shd"><span class="si2 r"><svg class="i"><use href="#i-trash"/></svg></span><div><h3>Danger zone</h3><p>This removes every canvas in your account and cannot be undone.</p></div></div>
   <div class="acts"><button class="btn ghost" id="s-clr">Delete all canvases</button></div>
@@ -317,6 +328,7 @@
 <script src="js/app/16-settings-ui.js"></script>
 <script src="js/app/17-feedback.js"></script>
 <script src="js/app/18-comments.js"></script>
+<script src="js/ui/claude-connect.js"></script>
 <script src="js/ui/tour.js"></script>
 <script src="js/ui/mobile.js"></script>
 <script type="module" src="js/vault.js"></script>
