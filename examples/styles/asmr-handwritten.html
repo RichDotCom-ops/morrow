@@ -1,0 +1,160 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="data.js"></script><style>
+@font-face{font-family:'Caveat';src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'PMarker';src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2) format('woff2')}
+*{margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#2a1a0e}svg{position:absolute;inset:0}text{paint-order:stroke}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5f3b"/><stop offset=".5" stop-color="#6e4a2c"/><stop offset="1" stop-color="#4a3019"/></linearGradient>
+ <radialGradient id="lamp" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".35"/><stop offset=".6" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#b6f36a" stop-opacity=".7"/><stop offset="1" stop-color="#b6f36a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#e3dccb"/></linearGradient>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="30" stdDeviation="26" flood-color="#000" flood-opacity=".55"/></filter>
+ <filter id="sh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".4"/></filter>
+ <clipPath id="mk"><rect id="mkr" x="-260" y="-200" width="0" height="400"/></clipPath>
+</defs><g id="root"></g></svg>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),pr=(t,a,d)=>cl((t-a)/d),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};const lerp=(a,b,k)=>a+(b-a)*k;
+const el=x=>{x=cl(x);if(x===0||x===1)return x;return Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1};
+let o,T;const P=s=>o.push(s);const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const LIME='#b6f36a',DG='#0e2415',GR='#1f8a4c';
+function rr(x,y,w,h,r){r=Math.min(r,h/2,w/2);return `M${x+r},${y}H${x+w-r}A${r},${r} 0 0 1 ${x+w},${y+r}V${y+h-r}A${r},${r} 0 0 1 ${x+w-r},${y+h}H${x+r}A${r},${r} 0 0 1 ${x},${y+h-r}V${y+r}A${r},${r} 0 0 1 ${x+r},${y}Z`}
+function TX(s,x,y,f){f=Object.assign({size:60,font:'Archivo Black',c:'#fff',anchor:'middle',w:'normal'},f);P(`<text x="${x}" y="${y}" text-anchor="${f.anchor}" font-family="${f.font}" font-weight="${f.w}" font-size="${f.size}" fill="${f.c}" ${f.op!=null?`opacity="${f.op}"`:''} ${f.st?`stroke="${f.st}" stroke-width="${f.sw||10}" stroke-linejoin="round"`:''}>${esc(s)}</text>`)}
+function G(tr,fn,op){P(`<g transform="${tr}"${op!=null?` opacity="${op}"`:''}>`);fn();P('</g>')}
+function spark(x,y,s,c,op){P(`<path d="M${x},${y-s*2}L${x+s*.45},${y-s*.45}L${x+s*2},${y}L${x+s*.45},${y+s*.45}L${x},${y+s*2}L${x-s*.45},${y+s*.45}L${x-s*2},${y}L${x-s*.45},${y-s*.45}Z" fill="${c}" opacity="${op}"/>`)}
+const hash=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+
+window.SCT=[[0,4.9],[4.9,9.9],[9.9,12.9],[12.9,17.6],[17.6,21.1],[21.1,25.5]];
+// ---------- captions (soft, lowercase)
+const EMPH={'asmr.':LIME,'notes':'#ffd23f','nobody':'#ff8a8a','plan.':'#ff8a8a','watch':LIME,'this.':LIME,'done.':LIME,'marrow.':LIME,'free,':LIME};
+const EMOJI={asmr:'🎧',notes:'📝',nobody:'🤷',watch:'👀',done:'✅',free:'🎉'};
+let CH=[];(function(){let cur=[];const W=window.WORDS;W.forEach((w,i)=>{cur.push(w);const nx=W[i+1];const brk=!nx||nx.l!==w.l||/[.?!,]$/.test(w.w)||cur.length>=3;if(brk){CH.push(cur);cur=[]}})})();
+const meas=document.createElementNS('http://www.w3.org/2000/svg','text');meas.setAttribute('font-family','DM Sans');meas.setAttribute('font-weight','900');meas.setAttribute('font-size','80');meas.setAttribute('opacity','0');document.getElementById('sv').appendChild(meas);
+const MW={};function mw(s){if(MW[s]==null){meas.textContent=s;MW[s]=meas.getComputedTextLength()}return MW[s]}
+function captions(t,Y){let c=null;for(const ch of CH){if(ch[0].s-.06<=t&&t<ch[ch.length-1].e+.45)c=ch}
+ if(!c)return;const ws=c.map(w=>w.w.toLowerCase().replace(/[.,]$/,''));const sp=26;
+ const tot=ws.reduce((a,s)=>a+mw(s),0)+sp*(ws.length-1);let sc=Math.min(1,960/tot);let x=540-tot*sc/2;
+ const outp=pr(t,c[c.length-1].e+.25,.2);
+ c.forEach((w,i)=>{const s=ws[i];const wd=mw(s)*sc;const p=pr(t,w.s-.06,.22);if(p<=0){x+=wd+sp*sc;return}
+  const act=t>=w.s-.04&&t<w.e+.08;const k=w.w.toLowerCase();const col=act?(EMPH[k]||'#fff'):'#fff';const cx=x+wd/2;
+  G(`translate(${cx},${Y+(1-ease(p))*30}) scale(${(.6+.4*ease(p))*sc*(act?1.08:1)})`,()=>TX(s,0,0,{size:80,font:'DM Sans',w:'900',c:col,st:'#1a0f06',sw:14}),cl(p*1.5)*(1-outp)*(act||EMPH[k]?1:.92));
+  const em=EMOJI[k.replace(/[^a-z]/g,'')];
+  if(em&&t>w.s){const q=pr(t,w.s,.35);G(`translate(${cx+wd/2+8},${Y-80}) rotate(${10+Math.sin(t*4)*5}) scale(${back(q)*(1-outp)*.9})`,()=>TX(em,0,0,{size:76}))}
+  x+=wd+sp*sc});}
+// ---------- desk
+function desk(t){P(`<rect width="1080" height="1920" fill="url(#wood)"/>`);
+ for(let k=0;k<26;k++){const y=k*78+hash(k)*40;P(`<path d="M-20,${y} C300,${y+20*Math.sin(k)} 700,${y-24*Math.cos(k*1.3)} 1100,${y+10}" stroke="#3b2412" stroke-opacity="${.12+hash(k+1)*.12}" stroke-width="${2+hash(k+2)*5}" fill="none"/>`)}
+ P(`<rect width="1080" height="1920" fill="url(#lamp)"/>`);}
+// ---------- keyboard (scene 0)
+const ROWS=['qwertyuiop','asdfghjkl','zxcvbnm'];const TYPE='ok so the meeting... sam deck fri? logo??';
+const KT=[];(function(){let t=.55;for(const ch of TYPE){KT.push([ch,t]);t+=ch===' '?.13:(ch==='.'||ch==='?'?.15:.085+hash(t*99)*.04)}})();
+function keyPos(ch){if(ch===' ')return [0,3];for(let r=0;r<3;r++){const i=ROWS[r].indexOf(ch);if(i>=0)return [i,r]}return [8,2]}
+function keyboard(t){if(t>5.2)return;const out=io(pr(t,4.55,.5));const z=1.0+t*.012;
+ G(`translate(540,${1250+out*1100}) scale(${z}) rotate(${-4})`,()=>{
+  P(`<g filter="url(#sh)"><path d="${rr(-560,-250,1120,520,46)}" fill="#2b2e2c"/></g><path d="${rr(-540,-232,1080,484,34)}" fill="#1f2220"/>`);
+  let pressed={};KT.forEach(([ch,kt])=>{if(t>=kt&&t<kt+.09){pressed[ch]=1-Math.abs((t-kt)/.09-.5)*2}});
+  const draw=(x,y,w,label,pk,accent)=>{const d=pk*7;P(`<path d="${rr(x-w/2,y-42+6,w,88,16)}" fill="${accent?'#6f9a3a':'#b8ae98'}"/>`);
+   P(`<path d="${rr(x-w/2,y-46+d,w,84-d*.3,16)}" fill="${accent?LIME:'url(#key)'}"/><path d="${rr(x-w/2+10,y-40+d,w-20,60,12)}" fill="#fff" opacity="${accent?.12:.35}"/>`);
+   if(label)TX(label,x,y+12+d,{size:30,font:'DM Sans',w:'800',c:accent?DG:'#4a4438'})};
+  ROWS.forEach((row,r)=>{[...row].forEach((ch,i)=>{const x=-450+r*38+i*100,y=-150+r*100;draw(x,y,88,ch.toUpperCase(),pressed[ch]||0,ch==='m')})});
+  draw(470,-50,130,'⏎',0,true);draw(-30,150,520,'',pressed[' ']||0,false);draw(-470,150,110,'esc',0,false);draw(400,150,180,'.?',(pressed['.']||pressed['?']||0),false);
+ });
+ // note card with typed text
+ const shown=KT.filter(([c,kt])=>t>=kt).map(([c])=>c).join('');const ci=back(pr(t,.2,.5));
+ G(`translate(540,${560-out*900}) rotate(${2}) scale(${ci})`,()=>{P(`<g filter="url(#sh2)"><path d="${rr(-430,-130,860,260,26)}" fill="#fffdf7"/></g>`);
+  TX('notes.txt',-390,-78,{size:28,font:'Anonymous Pro',w:'700',c:'#a09a8a',anchor:'start'});
+  const L1=shown.slice(0,20),L2=shown.slice(20);TX(L1,-390,-6,{size:52,font:'Anonymous Pro',w:'700',c:'#2a2a2a',anchor:'start'});TX(L2,-390,64,{size:52,font:'Anonymous Pro',w:'700',c:'#2a2a2a',anchor:'start'});
+  if(Math.floor(t*2.5)%2===0){const ln=shown.length>20?L2:L1;P(`<rect x="${-390+ln.length*26}" y="${shown.length>20?24:-46}" width="6" height="52" fill="#2a2a2a"/>`)}});
+ // asmr sticker
+ G(`translate(540,250) scale(${back(pr(t,.15,.45))*(1-out)}) rotate(-3)`,()=>{P(`<path d="${rr(-250,-50,500,96,48)}" fill="#fff" filter="url(#sh2)"/>`);TX('🎧 meeting ASMR',0,17,{size:48,font:'DM Sans',w:'900',c:'#2a1a0e'})});}
+// ---------- sticky notes
+const NOTES=[{s:'sam → deck by fri?',c:'#ffe066',x:300,y:640,r:-8},{s:'LOGO??',c:'#ff9ecb',x:770,y:600,r:7},{s:'call client tue',c:'#8fd3ff',x:250,y:1000,r:5},
+ {s:'priya: email',c:'#b6f36a',x:760,y:980,r:-6},{s:'budget $$$',c:'#ffb35c',x:520,y:1250,r:3},{s:"who's on design?",c:'#ffe066',x:800,y:1340,r:-4}];
+const PEEL=i=>5.0+i*.72;
+function note(n,s,peel,extra){const W=260;P(`<g filter="url(#sh2)"><path d="M${-W/2},${-W/2} H${W/2} V${W/2-peel*90} L${W/2-peel*90},${W/2} H${-W/2}Z" fill="${n.c}"/></g>`);
+ P(`<rect x="${-W/2}" y="${-W/2}" width="${W}" height="30" fill="#000" opacity=".06"/>`);
+ if(peel>0)P(`<path d="M${W/2},${W/2-peel*90} L${W/2-peel*90},${W/2} L${W/2-peel*100},${W/2-peel*100}Z" fill="${n.c}" stroke="#0002" stroke-width="2" filter="url(#sh2)"/>`);
+ const L=n.s.length>12?[n.s.slice(0,n.s.lastIndexOf(' ',12)),n.s.slice(n.s.lastIndexOf(' ',12)+1)]:[n.s];
+ L.forEach((l,k)=>TX(l,0,-10+k*58-(L.length-1)*24,{size:n.s.length<8?78:56,font:'Caveat',w:'700',c:'#2b2410'}));}
+const PAD={x:860,y:1620};
+function notePose(i,t){const n=NOTES[i];const st=PEEL(i);
+ if(t<st)return null;const pe=pr(t,st,.32),fl=pr(t,st+.3,.36);
+ let x=lerp(PAD.x,n.x,io(fl)),y=lerp(PAD.y,n.y,io(fl))-Math.sin(fl*Math.PI)*160,r=lerp(0,n.r,ease(fl))+Math.sin(fl*Math.PI)*12,s=lerp(1,1,fl)*(1+Math.sin(fl*Math.PI)*.12);
+ if(fl>=1){const sl=pr(t,st+.66,.12);s*=1-.04*Math.sin(sl*Math.PI)}
+ // absorb into portal
+ const ab=pr(t,13.8+i*.32,.42);if(ab>0){const k=io(ab);x=lerp(x,540,k)+Math.sin(k*Math.PI)*(i%2?140:-140);y=lerp(y,1450,k);r+=k*540;s*=1-k*.92}
+ return {x,y,r,s,peel:fl>0?0:pe,gone:ab>=1};}
+function notes(t){if(t<4.9||t>16.5)return;
+ // pad
+ const padIn=back(pr(t,4.8,.4)),padOut=pr(t,9.6,.4);
+ G(`translate(${PAD.x},${PAD.y+padOut*700}) scale(${padIn})`,()=>{for(let k=5;k>=0;k--)P(`<path d="${rr(-130-k,-130+k*5,260,260,4)}" fill="${k?'#e6c94d':'#ffe066'}"/>`);TX('',0,0,{})});
+ const dim=pr(t,9.9,.4)*(1-pr(t,12.9,.4))*.35;
+ NOTES.forEach((n,i)=>{const p=notePose(i,t);if(!p||p.gone)return;G(`translate(${p.x},${p.y}) rotate(${p.r}) scale(${p.s})`,()=>note(n,p.s,p.peel),1-dim*1.6)});}
+// ---------- big PLAN?? note + marker
+function planNote(t){if(t<9.9||t>16.5)return;const q=back(pr(t,9.9,.45));
+ const ab=pr(t,13.8+6*.32,.45);const k=io(ab);if(ab>=1)return;
+ const x=lerp(540,540,k),y=lerp(900,1450,k),s=q*(1-k*.93),r=-3+k*540+(t>12.3&&t<12.9?Math.sin(t*40)*3:0);
+ G(`translate(${x},${y}) rotate(${r}) scale(${s})`,()=>{P(`<g filter="url(#sh)"><path d="M-280,-280 H280 V280 H-280Z" fill="#fff3a8"/></g><rect x="-280" y="-280" width="560" height="40" fill="#000" opacity=".06"/>`);
+  const rv=pr(t,10.35,1.6);document.getElementById('mkr').setAttribute('width',rv*560);
+  P(`<g clip-path="url(#mk)"><text x="0" y="50" text-anchor="middle" font-family="PMarker" font-size="150" fill="#d63a3a" transform="rotate(-4)">PLAN??</text></g>`);
+  if(t<12.2){const mx=-260+rv*540,my=10+Math.sin(t*30)*14*(rv<1?1:0);const lift=rv>=1?pr(t,11.95,.25)*120:0;
+   G(`translate(${mx+60},${my-60-lift}) rotate(-35)`,()=>{P(`<path d="M-16,0 L16,0 L10,40 L-10,40Z" fill="#d63a3a"/><path d="${rr(-30,-260,60,262,14)}" fill="#f4f4f4" stroke="#bbb" stroke-width="2"/><path d="${rr(-32,-260,64,70,14)}" fill="#d63a3a"/><rect x="-30" y="-140" width="60" height="30" fill="#d63a3a" opacity=".85"/>`)})}
+ });}
+// ---------- portal tile
+function portal(t){if(t<12.9||t>17.4)return;const q=back(pr(t,13.0,.5));const out=io(pr(t,16.6,.6));
+ let bump=1;for(let i=0;i<7;i++){const at=13.8+i*.32+.42;if(t>at&&t<at+.2)bump+=.1*Math.sin(pr(t,at,.2)*Math.PI)}
+ const fl=t>16.35&&t<16.6?pr(t,16.35,.25):0;
+ G(`translate(540,${1450+out*700}) scale(${q*bump*(1-out*.5)})`,()=>{P(`<circle r="${300+Math.sin(t*4)*20}" fill="url(#glow)"/>`);
+  for(let k=0;k<3;k++){const r=((t*.9+k/3)%1);P(`<circle r="${120+r*200}" fill="none" stroke="${LIME}" stroke-width="4" opacity="${(1-r)*.7}"/>`)}
+  P(`<g filter="url(#sh)"><path d="${rr(-120,-120,240,240,64)}" fill="${LIME}"/></g>`);TX('m',0,72,{size:220,c:DG});
+  if(fl)P(`<circle r="${130+fl*300}" fill="#fff" opacity="${1-fl}"/>`);});}
+// ---------- plan card
+const ROWS2=[['Send the client deck','@Sam','Fri','#4f7cff'],['Finish the logo','@Alex','Mon','#ffb020'],['Call the client','@Alex','Tue','#ffb020'],['Launch email','@Priya','Wed','#ff7aa8']];
+const TICK=[18.3,18.65,19.0,19.35];
+function plan(t){if(t<16.4||t>21.6)return;const un=back(pr(t,16.4,.55));const out=io(pr(t,21.05,.45));
+ G(`translate(540,${880-out*1500}) rotate(${out*-10})`,()=>{G(`scale(1,${un})`,()=>{
+  P(`<g filter="url(#sh)"><path d="${rr(-440,-420,880,840,44)}" fill="#fffdf7"/></g>`);
+  P(`<path d="${rr(-400,-385,70,70,20)}" fill="${LIME}"/>`);TX('m',-365,-332,{size:62,c:DG});
+  TX("Plan from today's meeting",-310,-357,{size:38,font:'DM Sans',w:'900',c:'#1f1f1f',anchor:'start'});TX('organized by Marrow AI ✨',-310,-318,{size:26,font:'DM Sans',w:'700',c:'#8a8a7a',anchor:'start'});
+  ROWS2.forEach(([task,who,due,c],i)=>{const y=-210+i*130;const ap=pr(t,16.7+i*.12,.3);if(ap<=0)return;const tk=pr(t,TICK[i],.18);
+   G(`translate(${(1-ease(ap))*60},${y})`,()=>{P(`<path d="${rr(-400,-52,800,104,24)}" fill="${tk>0?'#f2fae8':'#f4f2ec'}"/>`);
+    P(`<path d="${rr(-375,-26,52,52,14)}" fill="${tk>0?LIME:'#fff'}" stroke="${tk>0?'#7fb83a':'#cfc9b8'}" stroke-width="4"/>`);
+    if(tk>0)P(`<path d="M-364,0 L-352,13 L-332,-13" stroke="${DG}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="${50*(1-tk)}"/>`);
+    TX(task,-300,12,{size:36,font:'DM Sans',w:'800',c:'#1f1f1f',anchor:'start'});
+    const cp=back(pr(t,TICK[i]+.05,.3));if(cp>0)G(`translate(250,0) scale(${cp})`,()=>{P(`<path d="${rr(-70,-26,140,52,26)}" fill="${c}"/>`);TX(who,0,10,{size:26,font:'DM Sans',w:'900'})});
+    TX(due,385,11,{size:28,font:'DM Sans',w:'800',c:'#8a8a7a',anchor:'end'});
+    if(tk>0&&tk<1)for(let k=0;k<6;k++){const a=k/6*Math.PI*2;spark(-349+Math.cos(a)*(30+tk*50),Math.sin(a)*(30+tk*50),6*(1-tk)+1,k%2?LIME:'#ffd23f',1-tk)}})});
+  // progress
+  const pg=pr(t,17.95,1.6);P(`<path d="${rr(-400,300,800,36,18)}" fill="#ece8dc"/><path d="${rr(-400,300,Math.max(36,800*pg),36,18)}" fill="${LIME}"/>`);
+  TX(`${Math.round(pg*100)}% planned`,0,384,{size:30,font:'DM Sans',w:'900',c:'#5a5a4a'});
+ })});
+ if(t>19.6&&t<21.0){const q=back(pr(t,19.6,.35));G(`translate(790,${470}) rotate(12) scale(${q})`,()=>{P(`<g filter="url(#sh2)"><circle r="96" fill="${LIME}" stroke="${DG}" stroke-width="8"/></g>`);TX('DONE',0,12,{size:44,c:DG});TX('in 2 sec',0,50,{size:22,font:'DM Sans',w:'900',c:DG})});
+  const e=pr(t,19.6,1.0);if(e<1)for(let k=0;k<20;k++){const a=k/20*Math.PI*2;spark(540+Math.cos(a)*(300+e*450),880+Math.sin(a)*(300+e*500),14*(1-e)+2,k%3?LIME:'#fff',1-e)}}}
+// ---------- main
+window.render=async function(t){o=[];
+ const shake=(t>13.0&&t<13.25?Math.sin(t*90)*6*(1-pr(t,13.0,.25)):0);
+ P(`<g transform="translate(${shake},0)">`);desk(t);
+ keyboard(t);notes(t);planNote(t);portal(t);
+ // absorbing notes drawn above portal handled in notes(); plan
+ plan(t);
+ P('</g>');
+ // "now watch" dim
+ if(t>12.9&&t<13.6)P(`<rect width="1080" height="1920" fill="#000" opacity="${Math.sin(pr(t,12.9,.7)*Math.PI)*.35}"/>`);
+ if(t>16.3&&t<16.7)P(`<rect width="1080" height="1920" fill="${LIME}" opacity="${Math.sin(pr(t,16.3,.4)*Math.PI)*.45}"/>`);
+ // end card
+ if(t>21.1){const wr=io(pr(t,21.15,.65))*1350;P(`<circle cx="540" cy="900" r="${wr}" fill="${LIME}"/>`);if(wr>0)P(`<circle cx="540" cy="900" r="${Math.max(0,wr-120)}" fill="#0e2415"/>`);
+  if(t>21.4){G(`translate(540,620) rotate(${(1-el(pr(t,21.4,.9)))*-40}) scale(${el(pr(t,21.4,.9))})`,()=>{P(`<path d="${rr(-130,-130,260,260,70)}" fill="${LIME}" filter="url(#sh2)"/>`);TX('m',0,80,{size:240,c:DG})});
+   G(`translate(540,${920}) scale(${back(pr(t,21.6,.45))})`,()=>TX('marrow',0,0,{size:140}));
+   G(`translate(540,1060) scale(${back(pr(t,22.0,.45))})`,()=>TX('the most satisfying way to end a meeting',0,0,{size:40,font:'DM Sans',w:'800',c:LIME}));
+   const pulse=1+.04*Math.sin(Math.max(0,t-23.4)*7);
+   G(`translate(540,1300) scale(${back(pr(t,22.8,.45))*pulse}) rotate(-2)`,()=>{P(`<path d="${rr(-350,-82,700,154,77)}" fill="${LIME}" filter="url(#sh2)"/>`);TX('marrow.team',0,30,{size:88,c:DG})});
+   G('translate(540,1460)',()=>TX('free · link in bio 🔗',0,0,{size:46,font:'DM Sans',w:'800',c:'#d9f2cf',op:pr(t,23.0,.4)}));
+   for(let i=0;i<14;i++){const e=pr(t,22.8,1.2);if(e>0&&e<1){const ang=i/14*Math.PI*2;spark(540+Math.cos(ang)*(380+e*260),1300+Math.sin(ang)*(120+e*200),12*(1-e)+2,i%2?LIME:'#fff',1-e)}}}}
+ if(t<21.3)P(`<rect width="1080" height="1920" fill="url(#vig)"/>`);
+ captions(t,1770);
+ if(t<.4)P(`<rect width="1080" height="1920" fill="#000" opacity="${1-pr(t,0,.4)}"/>`);
+ if(t>25.0)P(`<rect width="1080" height="1920" fill="#000" opacity="${pr(t,25.0,.5)}"/>`);
+ document.getElementById('root').innerHTML=o.join('');
+};
+</script></body></html>

@@ -1,0 +1,134 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="data.js"></script><style>
+*{margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}svg{position:absolute;inset:0}text{paint-order:stroke}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+ <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".75" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="pool"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></radialGradient>
+ <radialGradient id="lg"><stop offset="0" stop-color="#b6f36a" stop-opacity=".55"/><stop offset="1" stop-color="#b6f36a" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs><g id="root"></g></svg>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),pr=(t,a,d)=>cl((t-a)/d),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};const lerp=(a,b,k)=>a+(b-a)*k;
+const el=x=>{x=cl(x);if(x===0||x===1)return x;return Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1};
+let o,T;const P=s=>o.push(s);const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const LIME='#b6f36a',DG='#0e2415',GR='#1f8a4c';
+function rr(x,y,w,h,r){r=Math.min(r,h/2,w/2);return `M${x+r},${y}H${x+w-r}A${r},${r} 0 0 1 ${x+w},${y+r}V${y+h-r}A${r},${r} 0 0 1 ${x+w-r},${y+h}H${x+r}A${r},${r} 0 0 1 ${x},${y+h-r}V${y+r}A${r},${r} 0 0 1 ${x+r},${y}Z`}
+function TX(s,x,y,f){f=Object.assign({size:60,font:'Archivo Black',c:'#fff',anchor:'middle',w:'normal'},f);P(`<text x="${x}" y="${y}" text-anchor="${f.anchor}" font-family="${f.font}" font-weight="${f.w}" font-size="${f.size}" fill="${f.c}" ${f.op!=null?`opacity="${f.op}"`:''} ${f.st?`stroke="${f.st}" stroke-width="${f.sw||10}" stroke-linejoin="round"`:''}>${esc(s)}</text>`)}
+function G(tr,fn,op){P(`<g transform="${tr}"${op!=null?` opacity="${op}"`:''}>`);fn();P('</g>')}
+function spark(x,y,s,c,op){P(`<path d="M${x},${y-s*2}L${x+s*.45},${y-s*.45}L${x+s*2},${y}L${x+s*.45},${y+s*.45}L${x},${y+s*2}L${x-s*.45},${y+s*.45}L${x-s*2},${y}L${x-s*.45},${y-s*.45}Z" fill="${c}" opacity="${op}"/>`)}
+const hash=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+
+window.SCT=[[0,3.3],[3.3,5.75],[5.75,9.15],[9.15,13.3],[13.3,16.8],[16.8,18.95],[18.95,22.6],[22.6,30.35],[30.35,32.75],[32.75,35.6],[35.6,39.5]];
+const W='#fff',GREY='#8a8a8a';
+// captions: monochrome, active word white, others grey
+let CH=[];(function(){let cur=[];const A=window.WORDS;A.forEach((w,i)=>{cur.push(w);const nx=A[i+1];const brk=!nx||nx.l!==w.l||/[.?!,]$/.test(w.w)||cur.length>=4;if(brk){CH.push(cur);cur=[]}})})();
+const meas=document.createElementNS('http://www.w3.org/2000/svg','text');meas.setAttribute('font-family','DM Sans');meas.setAttribute('font-weight','900');meas.setAttribute('font-size','62');meas.setAttribute('opacity','0');document.getElementById('sv').appendChild(meas);
+const MW={};function mw(s){if(MW[s]==null){meas.textContent=s;MW[s]=meas.getComputedTextLength()}return MW[s]}
+function captions(t,Y){let c=null;for(const ch of CH){if(ch[0].s-.08<=t&&t<ch[ch.length-1].e+.3)c=ch}if(!c)return;
+ const ws=c.map(w=>w.w);const sp=28;const tot=ws.reduce((a,s)=>a+mw(s),0)+sp*(ws.length-1);const sc=Math.min(1,940/tot);let x=540-tot*sc/2;const outp=pr(t,c[c.length-1].e+.15,.15);
+ c.forEach((w,i)=>{const s=ws[i],wd=mw(s)*sc;const p=pr(t,w.s-.08,.2);const act=t>=w.s-.04&&t<w.e+.06;const past=t>=w.e;
+  if(p>0)G(`translate(${x+wd/2},${Y+(1-ease(p))*18}) scale(${sc*(act?1.06:1)})`,()=>TX(s,0,0,{size:62,font:'DM Sans',w:'900',c:act||past?W:'#5a5a5a'}),cl(p*1.5)*(1-outp));x+=wd+sp*sc})}
+// ---- primitives
+function spot(x,floor,w,op){P(`<g opacity="${op}"><path d="M${x-55},-40 L${x+55},-40 L${x+w},${floor} L${x-w},${floor}Z" fill="url(#cone)" filter="url(#soft)"/><ellipse cx="${x}" cy="${floor}" rx="${w*1.1}" ry="${w*.22}" fill="url(#pool)"/></g>`)}
+function ring(x,y,rx,op){P(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.2}" fill="none" stroke="#fff" stroke-opacity="${.35*(op==null?1:op)}" stroke-width="3" stroke-dasharray="10 9"/>`)}
+function man(x,y,s,op,o){o=o||{};G(`translate(${x},${y}) scale(${s})`,()=>{P(`<g filter="url(#glow)" fill="${o.c||W}"><circle cx="0" cy="${-118+(o.bob||0)}" r="30"/><path d="M-46,0 L-46,-34 Q-46,-80 0,-80 Q46,-80 46,-34 L46,0Z"/></g>`);if(o.arm)P(`<path d="M40,-50 L${70},${-80+o.arm}" stroke="${W}" stroke-width="18" stroke-linecap="round" filter="url(#glow)"/>`)},op)}
+function pill(x,y,txt,p,op){if(p<=0)return;const w=mw(txt.toUpperCase())*30/62+64;G(`translate(${x},${y}) scale(${back(p)})`,()=>{P(`<path d="${rr(-w/2,-30,w,60,30)}" fill="#fff" filter="url(#glow)"/>`);TX(txt.toUpperCase(),0,11,{size:30,font:'DM Sans',w:'900',c:'#000'})},op)}
+function small(x,y,txt,op){TX(txt.toUpperCase(),x,y,{size:27,font:'DM Sans',w:'800',c:'#9a9a9a',op})}
+function big(x,y,txt,s,op){G(`translate(${x},${y}) scale(${s||1})`,()=>{P(`<g filter="url(#glow)">`);TX(txt,0,0,{size:130,font:'DM Sans',w:'900',c:W});P('</g>')},op)}
+function dcirc(x,y,r,p,inner){if(p<=0)return;const L=2*Math.PI*r;P(`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="12 10" transform="rotate(${T*20} ${x} ${y})"/>`);if(inner)G(`translate(${x},${y}) scale(${back(pr(T,inner,.35))})`,()=>{})}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function dust(t){for(let k=0;k<26;k++){const x=(hash(k)*1080+Math.sin(t*.3+k)*40),y=((hash(k+5)*1920-t*(10+hash(k+2)*25))%1920+1920)%1920;P(`<circle cx="${x}" cy="${y}" r="${3+hash(k+9)*9}" fill="#fff" opacity="${.03+hash(k+3)*.07}"/>`)}}
+function scene(t,a,b,fn){if(t<a-.01||t>b+.4)return;const fi=a<=0?1:io(pr(t,a,.4)),fo=1-io(pr(t,b-.05,.4));P(`<g opacity="${Math.min(fi,fo)}">`);fn(t-a,t);P('</g>')}
+
+// ---- icons
+function iconTalk(){P(`<path d="M-44,-30 H44 Q56,-30 56,-18 V18 Q56,30 44,30 H-10 L-30,48 L-26,30 H-44 Q-56,30 -56,18 V-18 Q-56,-30 -44,-30Z" fill="#fff"/>`);for(let k=0;k<3;k++)P(`<circle cx="${-22+k*22}" cy="0" r="7" fill="#000"/>`)}
+function iconCheck(){P(`<circle r="54" fill="#fff"/><path d="M-24,0 L-6,18 L26,-16" stroke="#000" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)}
+function iconCal(lbl,num){P(`<path d="${rr(-80,-80,160,160,22)}" fill="#111" stroke="#fff" stroke-width="5"/><path d="M-80,-48 H80" stroke="#fff" stroke-width="5"/><rect x="-46" y="-96" width="10" height="30" rx="5" fill="#fff"/><rect x="36" y="-96" width="10" height="30" rx="5" fill="#fff"/>`);TX(lbl,0,-56,{size:20,font:'DM Sans',w:'900',c:'#fff'});TX(num,0,48,{size:76,font:'DM Sans',w:'900',c:'#fff'})}
+function clock(x,y,r,t){P(`<g filter="url(#glow)"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="6"/><line x1="${x}" y1="${y}" x2="${x+Math.sin(t*3)*r*.75}" y2="${y-Math.cos(t*3)*r*.75}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${x+Math.sin(t*.25)*r*.5}" y2="${y-Math.cos(t*.25)*r*.5}" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>`)}
+// ---- scenes
+function S0(t){scene(t,0,3.3,(lt)=>{spot(540,1240,330,1);ring(540,1240,230);
+ const n=lerp(0,247,ease(pr(lt,.2,2.4)));big(540,420,fmt(n),1);small(540,480,'meetings this year',1);
+ // calendar pages stacking
+ for(let k=0;k<Math.floor(pr(lt,.2,2.4)*9);k++){const q=pr(lt,.2+k*.27,.3);G(`translate(${760+(k%3)*12},${1180-k*34}) rotate(${(hash(k)-.5)*20}) scale(${.55*back(q)})`,()=>iconCal('MEETING',String(k+1)))}
+ man(500,1240,1.4,1,{bob:Math.sin(lt*5)*3});pill(540,1360,'this team',pr(lt,.3,.4),1)});}
+function S1(t){scene(t,3.3,5.75,(lt)=>{spot(540,1260,340,1);ring(540,1265,300);
+ // ladder
+ const ang=-22;G(`translate(300,1250) rotate(${ang})`,()=>{P(`<g filter="url(#glow)"><path d="${rr(0,-28,560,56,28)}" fill="none" stroke="#fff" stroke-width="6"/>`);for(let k=1;k<14;k++)P(`<line x1="${k*40}" y1="-24" x2="${k*40-14}" y2="24" stroke="#fff" stroke-width="5"/>`);P('</g>')});
+ P(`<line x1="820" y1="1270" x2="820" y2="820" stroke="#fff" stroke-width="6" filter="url(#glow)"/><path d="M820,830 H990 L960,880 L990,930 H820Z" fill="#fff" filter="url(#glow)"/>`);TX('DONE',890,895,{size:40,font:'DM Sans',w:'900',c:'#000'});
+ const c=pr(lt,0,2.4);const along=lerp(60,420,c);const a=ang*Math.PI/180;const fx=300+Math.cos(a)*along,fy=1250+Math.sin(a)*along-30;
+ man(fx,fy,1.05,1,{bob:Math.abs(Math.sin(lt*9))*-8});
+ big(540,420,fmt(247+lt*12),1);small(540,480,'meetings this year',1);
+ small(560,1320,`incline ${Math.round(22+lt*4)}°`,1);pill(540,1400,'feels like progress',pr(lt,.2,.4),1)});}
+function S2(t){scene(t,5.75,9.15,(lt,t)=>{spot(540,1300,300,.8);
+ const L=[300,620],R=[780,620];dcirc(...L,130,pr(lt,.1,.3));dcirc(...R,130,pr(lt,.5,.3));
+ G(`translate(${L[0]},${L[1]}) scale(${back(pr(lt,.25,.4))*1.2})`,()=>P(`<g filter="url(#glow)">`)+iconTalk()+P('</g>'));
+ G(`translate(${R[0]},${R[1]}) scale(${back(pr(lt,1.1,.4))*1.2})`,()=>{P(`<g filter="url(#glow)">`);iconCheck();P('</g>')});
+ small(L[0],L[1]+180,'talking',pr(lt,.3,.3));small(R[0],R[1]+180,'getting it done',pr(lt,1.2,.3));
+ if(lt>2.2){G(`translate(540,620) scale(${back(pr(lt,2.2,.35))})`,()=>TX('≠',0,40,{size:150,font:'DM Sans',w:'900',c:'#fff'}));pill(540,880,'completely different',pr(lt,2.4,.35),1)}
+ [-140,0,140].forEach((dx,i)=>{man(540+dx,1300,i===1?.95:.8,i===1?1:.55,{bob:Math.sin(t*4+i)*4});if(lt>.6){for(let k=0;k<3;k++)P(`<circle cx="${540+dx}" cy="${1300-230-k*22-(t*30%22)}" r="${5-k}" fill="#fff" opacity="${.6-k*.15}"/>`)}});ring(540,1300,260)});}
+function S3(t){scene(t,9.15,13.3,(lt,t)=>{spot(540,1280,340,1);ring(540,1290,300);
+ clock(540,420,90,t);small(540,560,'1 hour meeting',1);
+ // table
+ P(`<path d="${rr(320,1150,440,30,15)}" fill="#fff" filter="url(#glow)"/>`);
+ const leave=[10.5,10.85,11.2];[[380,-1],[540,0],[700,1]].forEach(([x,d],i)=>{const q=io(pr(t,leave[i],.7));man(x+d*q*700+(d===0?q*-700:0),1150,.9,1-q*.9)});
+ // plan card on table that disappears
+ const dis=pr(t,12.3,.8);if(dis<1){G(`translate(540,1060) rotate(-4)`,()=>{P(`<g opacity="${1-dis}"><path d="${rr(-120,-80,240,160,16)}" fill="#fff"/><text x="0" y="-36" text-anchor="middle" font-family="DM Sans" font-weight="900" font-size="26">THE PLAN</text>${[0,1,2].map(k=>`<rect x="-90" y="${-10+k*30}" width="${[180,140,160][k]}" height="12" rx="6" fill="#bbb"/>`).join('')}</g>`);
+   if(dis>0)for(let k=0;k<30;k++){const a=hash(k)*Math.PI*2,r=dis*(80+hash(k+1)*260);P(`<rect x="${Math.cos(a)*r-4}" y="${Math.sin(a)*r-dis*200-4}" width="8" height="8" fill="#fff" opacity="${1-dis}"/>`)}})}
+ pill(540,1380,lt<2.6?'everyone leaves':'the plan disappears',pr(lt,1.3,.4),1)});}
+function S4(t){scene(t,13.3,16.8,(lt,t)=>{spot(540,1300,280,.7);ring(540,1300,200);man(540,1300,1,1,{bob:Math.sin(t*3)*3});
+ [['WHO?',13.5],['BY WHEN?',14.47],['DECIDED?',15.16]].forEach(([s,a],i)=>{const q=pr(t,a,.35);if(q<=0)return;const x=[230,540,850][i];
+  G(`translate(${x},${700}) scale(${back(q)}) rotate(${[-4,2,5][i]})`,()=>{P(`<path d="${rr(-130,-150,260,300,26)}" fill="#0b0b0b" stroke="#fff" stroke-width="5" filter="url(#glow)"/>`);TX('?',0,30,{size:150,font:'DM Sans',w:'900',c:'#fff'});TX(s,0,110,{size:30,font:'DM Sans',w:'900',c:'#fff'});
+   const xq=pr(t,16.1+i*.12,.25);if(xq>0)P(`<path d="M-90,-110 L90,110 M90,-110 L-90,110" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="${260*(1-xq)}" filter="url(#glow)"/>`)})});
+ small(540,960,'nobody knows',pr(lt,.6,.4))});}
+function S5(t){scene(t,16.8,18.95,(lt,t)=>{spot(300,1240,240,.8);
+ P(`<g stroke="#fff" stroke-width="4" opacity=".8"><line x1="200" y1="1240" x2="960" y2="1240"/><line x1="200" y1="1240" x2="200" y2="640"/></g>`);small(250,630,'work done',1);small(880,1290,'time',1);
+ const k=pr(lt,.1,1.8);P(`<path d="M200,1236 L${200+760*k},1236" stroke="#fff" stroke-width="8" filter="url(#glow)" stroke-dasharray="20 12"/>`);
+ man(230,1236,.7,1);big(540,460,'0',1.2);small(540,520,'tasks done',1);pill(540,1360,'stays at zero',pr(lt,1.1,.35),1)});}
+function S6(t){scene(t,18.95,22.6,(lt,t)=>{spot(540,1300,300,1);ring(540,1300,220);man(540,1300,1.1,1);
+ const L=[300,650],R=[780,650];dcirc(...L,140,1);dcirc(...R,140,pr(lt,1.8,.3));
+ G(`translate(${L[0]},${L[1]}) scale(${back(pr(lt,.1,.35))})`,()=>{P(`<g filter="url(#glow)"><path d="${rr(-70,-50,140,100,14)}" fill="none" stroke="#fff" stroke-width="7"/>`);[-35,0,35].forEach(x=>P(`<circle cx="${x}" cy="-8" r="13" fill="#fff"/><path d="M${x-18},28 Q${x},5 ${x+18},28" fill="#fff"/>`));P('</g>')});
+ small(L[0],L[1]+190,'meeting problem',1);if(lt>1.3){const q=pr(lt,1.3,.3);P(`<path d="M${L[0]-100},${L[1]-100} L${L[0]+100},${L[1]+100} M${L[0]+100},${L[1]-100} L${L[0]-100},${L[1]+100}" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="290" stroke-dashoffset="${290*(1-q)}" filter="url(#glow)"/>`)}
+ G(`translate(${R[0]},${R[1]}) scale(${back(pr(lt,2.0,.4))})`,()=>{P(`<g filter="url(#glow)"><path d="M0,-60 C-60,-60 -70,10 -40,30 C-40,60 -10,70 0,50 C10,70 40,60 40,30 C70,10 60,-60 0,-60Z" fill="#fff"/><path d="M0,-55 V45" stroke="#000" stroke-width="5"/></g>`)});
+ small(R[0],R[1]+190,'remembering problem',pr(lt,2.1,.3));pill(540,1420,'the real problem',pr(lt,2.6,.35),1)});}
+const TASKS=[['SAM','Send the deck','FRI'],['PRIYA','Launch email','WED'],['ALEX','Book the call','TUE']];
+function S7(t){scene(t,22.6,30.35,(lt,t)=>{
+ const on=pr(lt,.2,.6);spot(540,1300,360,on);P(`<circle cx="540" cy="720" r="${380*on}" fill="url(#lg)" opacity="${on*.6}"/>`);
+ // card
+ G(`translate(540,720) scale(${back(pr(lt,.6,.5))})`,()=>{P(`<path d="${rr(-200,-220,400,440,40)}" fill="#0b0b0b" stroke="#fff" stroke-width="6" filter="url(#glow)"/>`);P(`<path d="${rr(-70,-170,140,140,36)}" fill="#b6f36a" filter="url(#glow)"/>`);TX('m',0,-62,{size:120,font:'DM Sans',w:'900',c:'#0e2415'});
+  TX('MARROW',0,60,{size:62,font:'DM Sans',w:'900',c:'#fff'});TX('LISTENS · PLANS · REMEMBERS',0,110,{size:20,font:'DM Sans',w:'800',c:'#9a9a9a'});
+  const rec=t>25.8&&t<28.3;P(`<circle cx="-150" cy="-180" r="10" fill="${rec?'#ff4d4d':'#444'}" opacity="${rec?.6+.4*Math.sin(t*8):1}"/>`);TX(rec?'LISTENING':'',-128,-172,{size:18,font:'DM Sans',w:'900',c:'#ff8080',anchor:'start'})});
+ // team figures bottom with words flowing into card
+ [-260,-90,90,260].forEach((dx,i)=>{man(540+dx,1300,.75,.9,{bob:Math.sin(t*4+i)*3})});ring(540,1300,330);
+ if(t>25.3&&t<28.4){for(let k=0;k<14;k++){const ph=((t-25.3)*.8+k/14)%1;const sx=540+[-260,-90,90,260][k%4],sy=1100;const x=lerp(sx,540,ease(ph)),y=lerp(sy,780,ease(ph))-Math.sin(ph*Math.PI)*80;P(`<rect x="${x-14}" y="${y-5}" width="${20+hash(k)*30}" height="10" rx="5" fill="#fff" opacity="${(1-ph)*.9}"/>`)}}
+ // task cards out
+ TASKS.forEach(([who,what,when],i)=>{const a=28.35+i*.5;const q=pr(t,a,.4);if(q<=0)return;const y=lerp(720,1000+i*0,ease(q));const x=[250,540,830][i];
+  G(`translate(${lerp(540,x,ease(q))},${lerp(720,1070,ease(q))}) scale(${.4+.6*back(q)})`,()=>{P(`<path d="${rr(-135,-80,270,160,18)}" fill="#fff" filter="url(#glow)"/>`);TX(who,0,-30,{size:30,font:'DM Sans',w:'900',c:'#000'});TX(what,0,10,{size:26,font:'DM Sans',w:'700',c:'#333'});P(`<path d="${rr(-44,28,88,36,18)}" fill="#000"/>`);TX(when,0,54,{size:22,font:'DM Sans',w:'900',c:'#fff'})})});
+ small(540,330,'meet marrow',pr(lt,.5,.4))});}
+function S8(t){scene(t,30.35,32.75,(lt,t)=>{spot(540,1300,280,1);ring(540,1300,200);man(540,1300,1.05,1,{arm:Math.sin(t*6)*10});
+ const day=['MON','TUE','WED','THU','FRI'][Math.min(4,Math.floor(pr(lt,.05,.6)*5))];G(`translate(540,420) scale(${back(pr(lt,0,.3))})`,()=>{P(`<g filter="url(#glow)">`);iconCal('NEXT WEEK',day);P('</g>')});
+ if(lt>1.0){G(`translate(540,720) scale(${back(pr(lt,1.0,.3))})`,()=>{P(`<path d="${rr(-300,-50,600,100,50)}" fill="#fff" filter="url(#glow)"/><path d="M-20,46 L-40,84 L20,48Z" fill="#fff"/>`);TX('what did we promise?',0,14,{size:40,font:'DM Sans',w:'900',c:'#000'})})}
+ if(lt>1.7){G(`translate(540,900) scale(${back(pr(lt,1.7,.3))})`,()=>{P(`<path d="${rr(-330,-56,660,112,24)}" fill="#0b0b0b" stroke="#b6f36a" stroke-width="5" filter="url(#glow)"/>`);TX('Deck to the client by Friday · Sam',0,14,{size:34,font:'DM Sans',w:'900',c:'#fff'})})}});}
+function S9(t){scene(t,32.75,35.6,(lt,t)=>{
+ P(`<g stroke="#fff" stroke-width="4" opacity=".8"><line x1="200" y1="1240" x2="960" y2="1240"/><line x1="200" y1="1240" x2="200" y2="640"/></g>`);small(250,630,'work done',1);
+ P(`<path d="M200,1230 L960,1222" stroke="#666" stroke-width="7" stroke-dasharray="18 12"/>`);small(860,1200,'before',1);
+ const k=io(pr(lt,.1,2.2));let d='M200,1230';for(let i=1;i<=40;i++){const x=200+760*i/40*k,y=1230-560*Math.pow(i/40*k,1.6);d+=` L${x},${y}`}P(`<path d="${d}" fill="none" stroke="#fff" stroke-width="9" filter="url(#glow)" stroke-linecap="round"/>`);
+ const ex=200+760*k,ey=1230-560*Math.pow(k,1.6);man(ex,ey,.45,1);if(k>.95)small(870,700,'with marrow',1);
+ big(540,420,fmt(lerp(0,186,k)),1);small(540,480,'tasks done',1);pill(540,1380,'same meetings',pr(lt,.1,.35),1);if(lt>1.3)pill(540,1450,'different results',pr(lt,1.3,.35),1)});}
+function S10(t){scene(t,35.6,40,(lt,t)=>{spot(540,1200,300,1);
+ G(`translate(540,760) scale(${back(pr(lt,.1,.5))})`,()=>{P(`<path d="${rr(-130,-130,260,260,70)}" fill="#b6f36a" filter="url(#glow)"/>`);TX('m',0,80,{size:240,font:'DM Sans',w:'900',c:'#0e2415'})});
+ G(`translate(540,1040) scale(${back(pr(lt,.35,.4))})`,()=>{P('<g filter="url(#glow)">');TX('marrow',0,0,{size:120,font:'DM Sans',w:'900',c:'#fff'});P('</g>')});
+ pill(540,1150,'free · marrow.team',pr(lt,.9,.4),1);small(540,1230,'link in bio',pr(lt,1.3,.4))});}
+window.render=async function(t){o=[];T=t;
+ P(`<rect width="1080" height="1920" fill="#000"/>`);dust(t);
+ S0(t);S1(t);S2(t);S3(t);S4(t);S5(t);S6(t);S7(t);S8(t);S9(t);S10(t);
+ P(`<rect width="1080" height="1920" fill="url(#vig)"/>`);
+ // watermark like the reference (top-right)
+ G('translate(960,250)',()=>{P(`<path d="${rr(-22,-22,44,44,12)}" fill="none" stroke="#fff" stroke-width="4"/>`);TX('m',0,10,{size:28,font:'DM Sans',w:'900',c:'#fff'});TX('MARROW.TEAM',0,52,{size:15,font:'DM Sans',w:'900',c:'#bbb'})},t<35.6?.8:0);
+ captions(t,1700);
+ if(t>39.0)P(`<rect width="1080" height="1920" fill="#000" opacity="${pr(t,39.0,.5)}"/>`);
+ document.getElementById('root').innerHTML=o.join('');
+};
+</script></body></html>

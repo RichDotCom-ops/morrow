@@ -10,6 +10,23 @@ The page must NOT feel like an advertisement every day. It should be an account 
 - Build recurring series with consistent names ("Meeting Crimes #N", "Office Types", "60-second meeting fix") so people come back.
 - Judge success by shares and saves first, then watch time, then views.
 
+## Visual style rotation (Hassen: "stop making every video look the same")
+Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
+1. sticker - colorful blobs + sticker text (head.part, examples/*.body.part). Max 1 in 4.
+2. kinetic-type - text only: huge bold words slamming in on black/white or one bold color, fast cuts on every word, no characters.
+3. chat-screen - the story told as a fake phone chat (iMessage/Slack/Teams-like but unbranded): bubbles appear, typing dots, read receipts, notification pops.
+4. desktop-ui - a fake computer screen: calendar filling up, inbox, cursor clicking, windows popping (examples/styles/desktop-ui.html).
+5. handwritten - marker/whiteboard or notebook paper, lines drawing on, Caveat/Permanent Marker fonts (fonts/), sticky notes (examples/styles/asmr-handwritten.html).
+6. mono-spotlight - black and white, one spotlight, dramatic serif type, slow push-ins (examples/styles/mono-spotlight.html).
+7. cinematic-gold - dark cinematic, gold glow, particles, big serif titles (examples/styles/cinematic-gold.html).
+8. sepia-cartoon - vintage sepia cartoon scene, film grain (examples/styles/sepia-cartoon.html).
+9. news-broadcast - fake breaking-news show: lower thirds, ticker, "BREAKING: this meeting could have been an email".
+10. retro-game - 8-bit pixel look: "Meeting Boss Fight", health bars, level up, pixel font made of rects.
+11. red-arrow-screenshots - real screenshots with red arrows/circles and zooms (examples/styles/red-arrow-screenshots.html).
+12. comic-panels - comic strip panels, halftone dots, speech balloons, POW sound words.
+Also vary: color palette, caption style (position, font, color), music mood, and voice (ryan/lessac, pitch). Never reuse the same opening layout twice in a row.
+The styles/ examples are full pages using examples/styles/helpers.js; copy techniques, not layouts.
+
 ## Make every video watchable and engaging (checklist before posting)
 - Hook in the first second: on-screen text + voice line that creates a question or tension ("Your coworker just did this...", "Stop doing this in meetings"). No logo, no intro, no "hi guys".
 - Something changes on screen every 1-2 seconds (cut, zoom punch, new element, text pop). No static holds longer than 2 s.
@@ -19,6 +36,7 @@ The page must NOT feel like an advertisement every day. It should be an account 
 - Relatable specifics beat generic claims (a real-sounding meeting moment, not "meetings are bad").
 - Sound: music bed + SFX on every cut/pop; voice clearly louder than music; no echo.
 - Caption: first line repeats the hook; second line asks a question or "Tag the coworker who..."; 6-9 hashtags; no emojis.
+- Style differs from the last 3 posts (Visual style rotation).
 - Watch your own keyframes and ask: would I keep watching after 2 seconds? Would I send this to a coworker? If not, rewrite the hook.
 
 ## Queue (use before making a new Marrow post)

@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Caveat';src:url(../ad28/node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2) format('woff2');font-weight:700}
+*{margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#d8bf9a}svg{position:absolute;inset:0}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+ <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .10 0"/></filter>
+ <filter id="blotch"><feTurbulence type="fractalNoise" baseFrequency=".004" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .28  0 0 0 0 .15  0 0 0 .22 0"/></filter>
+ <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="14" stroke="#3a2e24" stroke-width="2.2" opacity=".55"/></pattern>
+ <pattern id="hatch2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><line x1="0" y1="0" x2="0" y2="9" stroke="#2b2119" stroke-width="2" opacity=".5"/></pattern>
+ <radialGradient id="vig" cx=".5" cy=".45" r=".8"><stop offset=".55" stop-color="#3b2614" stop-opacity="0"/><stop offset="1" stop-color="#3b2614" stop-opacity=".45"/></radialGradient>
+ <clipPath id="cliffclip"><path id="cliffp" d="M-20,600 L120,585 L230,598 L330,575 L470,590 L560,580 L650,592 L740,575 L812,590 L830,650 L815,760 L842,880 L818,1010 L850,1140 L826,1280 L860,1420 L835,1560 L870,1700 L850,1940 L-20,1940Z"/></clipPath>
+</defs>
+<rect width="1080" height="1920" fill="#d8bf9a"/><rect width="1080" height="1920" filter="url(#blotch)"/><rect width="1080" height="1920" filter="url(#paper)"/>
+<g id="root" filter="url(#ink)"></g><g id="txt"></g></svg>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),pr=(t,a,d)=>cl((t-a)/d),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};const lerp=(a,b,k)=>a+(b-a)*k;
+const el=x=>{x=cl(x);if(x===0||x===1)return x;return Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1};
+let o,T;const P=s=>o.push(s);const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const LIME='#b6f36a',DG='#0e2415',GR='#1f8a4c';
+function rr(x,y,w,h,r){r=Math.min(r,h/2,w/2);return `M${x+r},${y}H${x+w-r}A${r},${r} 0 0 1 ${x+w},${y+r}V${y+h-r}A${r},${r} 0 0 1 ${x+w-r},${y+h}H${x+r}A${r},${r} 0 0 1 ${x},${y+h-r}V${y+r}A${r},${r} 0 0 1 ${x+r},${y}Z`}
+function TX(s,x,y,f){f=Object.assign({size:60,font:'Archivo Black',c:'#fff',anchor:'middle',w:'normal'},f);P(`<text x="${x}" y="${y}" text-anchor="${f.anchor}" font-family="${f.font}" font-weight="${f.w}" font-size="${f.size}" fill="${f.c}" ${f.op!=null?`opacity="${f.op}"`:''} ${f.st?`stroke="${f.st}" stroke-width="${f.sw||10}" stroke-linejoin="round"`:''}>${esc(s)}</text>`)}
+function G(tr,fn,op){P(`<g transform="${tr}"${op!=null?` opacity="${op}"`:''}>`);fn();P('</g>')}
+function spark(x,y,s,c,op){P(`<path d="M${x},${y-s*2}L${x+s*.45},${y-s*.45}L${x+s*2},${y}L${x+s*.45},${y+s*.45}L${x},${y+s*2}L${x-s*.45},${y+s*.45}L${x-s*2},${y}L${x-s*.45},${y-s*.45}Z" fill="${c}" opacity="${op}"/>`)}
+const hash=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+
+window.SCT=[[0,8.6],[8.6,15.2],[15.2,18.0]];
+const INK='#2b2119',SKIN='#efe2cc',RED='#a3201b';
+let oo;
+function stroke(d,w,c){P(`<path d="${d}" fill="none" stroke="${c||INK}" stroke-width="${w||5}" stroke-linecap="round" stroke-linejoin="round"/>`)}
+function cliff(){P(`<path d="M-20,600 L120,585 L230,598 L330,575 L470,590 L560,580 L650,592 L740,575 L812,590 L830,650 L815,760 L842,880 L818,1010 L850,1140 L826,1280 L860,1420 L835,1560 L870,1700 L850,1940 L-20,1940Z" fill="#a8907a"/>`);
+ P(`<g clip-path="url(#cliffclip)"><rect x="-20" y="560" width="1100" height="1400" fill="url(#hatch)" opacity=".55"/><path d="M560,600 L870,600 L870,1940 L600,1940 Z" fill="url(#hatch2)" opacity=".8"/>`);
+ // cracks and strata
+ [[60,700,300,760],[200,900,520,880],[40,1100,380,1150],[300,1300,640,1260],[80,1500,420,1560],[500,1000,760,1060],[460,1650,760,1620]].forEach(([a,b,c,d])=>stroke(`M${a},${b} Q${(a+c)/2},${b+30} ${c},${d}`,3,'#3a2e24'));
+ for(let k=0;k<26;k++){const x=hash(k)*780,y=640+hash(k+3)*1260;stroke(`M${x},${y} l${10+hash(k+1)*30},${-8+hash(k+2)*16}`,2.5,'#3a2e24')}
+ P('</g>');stroke('M-20,600 L120,585 L230,598 L330,575 L470,590 L560,580 L650,592 L740,575 L812,590 L830,650 L815,760 L842,880 L818,1010 L850,1140 L826,1280 L860,1420 L835,1560 L870,1700 L850,1940',6);
+ // grass tufts / pebbles on top
+ for(let k=0;k<10;k++){const x=40+k*80;stroke(`M${x},${590} l6,-14 M${x+8},${590} l2,-18 M${x+14},${590} l-4,-12`,2.5)}}
+function mannequin(x,y,s,pose){G(`translate(${x},${y}) scale(${s})`,()=>{const L=pose;
+ const limb=(pts,w)=>{P(`<path d="M${pts.map(p=>p.join(',')).join(' L')}" fill="none" stroke="${INK}" stroke-width="${w+7}" stroke-linecap="round" stroke-linejoin="round"/><path d="M${pts.map(p=>p.join(',')).join(' L')}" fill="none" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`)};
+ (L.back||[]).forEach(p=>limb(p,26));
+ P(`<path d="${L.torso}" fill="${SKIN}" stroke="${INK}" stroke-width="5"/>`);
+ P(`<ellipse cx="${L.head[0]}" cy="${L.head[1]}" rx="34" ry="40" fill="${SKIN}" stroke="${INK}" stroke-width="5" transform="rotate(${L.hr||0} ${L.head[0]} ${L.head[1]})"/>`);
+ if(L.face)P(L.face);
+ (L.front||[]).forEach(p=>limb(p,26));
+ if(L.label)P(L.label)})}
+// winch
+function winch(x,y,ang,isM){G(`translate(${x},${y})`,()=>{
+ if(!isM){P(`<path d="M-150,150 L-120,-30 L120,-30 L150,150Z" fill="#6b5a4a" stroke="${INK}" stroke-width="6"/><rect x="-150" y="140" width="300" height="24" fill="#4e4034" stroke="${INK}" stroke-width="5"/>`);
+  P(`<ellipse cx="-110" cy="-40" rx="40" ry="110" fill="#7a6858" stroke="${INK}" stroke-width="6"/><rect x="-110" y="-150" width="220" height="220" fill="#5e4d3f" stroke="${INK}" stroke-width="6"/><ellipse cx="110" cy="-40" rx="40" ry="110" fill="#8a7666" stroke="${INK}" stroke-width="6"/>`);
+  for(let k=0;k<11;k++){const yy=-140+k*20+((ang*8)%20);if(yy<-145||yy>65)continue;stroke(`M-108,${yy} Q0,${yy+8} 108,${yy}`,4,'#2b2119')}
+  for(let k=0;k<8;k++){const a=k/8*Math.PI*2+ang;P(`<circle cx="${110+Math.cos(a)*26}" cy="${-40+Math.sin(a)*80}" r="6" fill="${INK}"/>`)}
+  const cx=110+Math.cos(ang)*0,cy=-40;P(`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(ang)*120}" y2="${cy+Math.sin(ang)*120}" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><circle cx="${cx+Math.cos(ang)*120}" cy="${cy+Math.sin(ang)*120}" r="16" fill="#4e4034" stroke="${INK}" stroke-width="5"/>`);
+  G('translate(0,-40) rotate(-4)',()=>{P(`<path d="${rr(-95,-30,190,60,6)}" fill="#efe2cc" stroke="${INK}" stroke-width="4"/>`);TX('MEETING',0,12,{size:34,font:'Crimson Text',w:'700',c:RED})})}
+ else{P(`<rect x="-26" y="-120" width="52" height="270" fill="#6b5a4a" stroke="${INK}" stroke-width="6"/><path d="${rr(-80,-260,160,160,42)}" fill="#b6f36a" stroke="${INK}" stroke-width="7"/>`);TX('m',0,-140,{size:130,font:'Archivo Black',c:'#0e2415'})}})}
+// ladder: hangs from (680..780, 590) down; offset moves rungs upward
+function ladder(off,topY,botY){const x1=690,x2=790;stroke(`M${x1},${topY} Q${x1-6},${(topY+botY)/2} ${x1+4},${botY}`,7,'#5a3f28');stroke(`M${x2},${topY} Q${x2+8},${(topY+botY)/2} ${x2-2},${botY}`,7,'#5a3f28');
+ for(let y=topY+((-off)%70+70)%70;y<botY;y+=70)P(`<path d="M${x1},${y} L${x2},${y+4}" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M${x1},${y} L${x2},${y+4}" stroke="#8a6440" stroke-width="7" stroke-linecap="round"/>`)}
+function climberPose(ph,label){const a=Math.sin(ph*Math.PI*2),b=-a;
+ return {torso:'M-40,-60 Q-48,40 -34,110 L34,110 Q48,40 40,-60 Q0,-80 -40,-60Z',head:[0,-110],hr:-8,
+  back:[[[-34,-40],[-70,-120-a*40],[-60,-210-a*40]],[[ -20,100],[-50,170+b*30],[-40,250+b*30]]],
+  front:[[[34,-40],[70,-120-b*40],[60,-210-b*40]],[[20,100],[50,170+a*30],[40,250+a*30]]],
+  label:label?`<g transform="translate(0,20) rotate(-6)"><text x="0" y="10" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="34" fill="${RED}">${label}</text></g>`:''}}
+function helperPose(reach,crank,smile){return {torso:'M-50,-40 Q-60,40 -40,120 L50,120 Q70,40 60,-40 Q0,-70 -50,-40Z',head:[10,-95],hr:14,
+ back:[[[-40,-10],[-110,40],[-150,20+crank]],[[-30,115],[-80,170],[-150,175]]],
+ front:[[[50,-10],[120,40+reach*30],[190,60+reach*40]],[[40,115],[110,150],[160,175]]],
+ face:smile?'<path d="M-4,-80 Q12,-70 28,-82" fill="none" stroke="#2b2119" stroke-width="4" stroke-linecap="round"/><circle cx="2" cy="-104" r="4" fill="#2b2119"/><circle cx="30" cy="-104" r="4" fill="#2b2119"/>':''}}
+function bubble(x,y,s,txt,p){if(p<=0)return;G(`translate(${x},${y}) scale(${back(p)})`,()=>{const w=txt.length*17+60;P(`<path d="${rr(-w/2,-42,w,84,40)}" fill="#f6ecd9" stroke="${INK}" stroke-width="5"/><path d="M${w/2-60},40 L${w/2-30},80 L${w/2-90},40Z" fill="#f6ecd9" stroke="${INK}" stroke-width="5"/><rect x="${w/2-92}" y="34" width="66" height="10" fill="#f6ecd9"/>`);TX(txt,0,14,{size:40,font:'Caveat',w:'700',c:INK})})}
+function redText(lines,x,y,op,size){lines.forEach((l,i)=>TX(l,x,y+i*(size*1.1),{size,font:'Crimson Text',w:'600',c:RED,op}))}
+window.render=async function(t){o=[];T=t;
+ const B=t>=9.0; // after switch
+ cliff();
+ if(!B){const ang=t*2.4;winch(330,470,ang,false);
+  stroke('M440,420 Q560,480 690,590',6,'#5a3f28');stroke('M440,420 Q600,470 790,594',6,'#5a3f28');ladder(t*150,590,1960);
+  // climber climbs but stays in place (ladder pulled up at same speed)
+  mannequin(740,1450,1.05,climberPose(t*150/140,'your project'));
+  mannequin(600,430,1.0,helperPose(Math.sin(t*2)*.5,Math.sin(ang)*40,true));
+  bubble(800,250,1,"let's circle back 🙂",pr(t,3.6,.35)*(1-pr(t,6.0,.2)));bubble(780,250,1,"same time next week?",pr(t,6.3,.35)*(1-pr(t,8.4,.2)));
+ }else{const k=io(pr(t,9.2,4.0));winch(330,470,0,true);
+  // rope from m post to ladder top
+  stroke('M356,400 Q520,470 690,590',6,'#5a3f28');ladder(0,590,1960);
+  const cy=lerp(1450,700,k);const ph=t<13.2?(t-9.2)*1.4:0;mannequin(740,cy,1.05,climberPose(ph,k<.95?'your project':''));
+  mannequin(600,430,1.0,helperPose(1,0,true));
+  // plan rungs labels
+  [['✓ deck · Sam · Fri',1650],['✓ email · Priya · Wed',1300],['✓ call · Alex · Tue',950]].forEach(([s,y],i)=>{const q=pr(t,9.6+i*1.1,.4);if(q>0)G(`translate(560,${y}) scale(${back(q)}) rotate(-3)`,()=>{P(`<path d="${rr(-200,-34,400,68,12)}" fill="#f6ecd9" stroke="${INK}" stroke-width="4"/>`);TX(s,0,12,{size:38,font:'Caveat',w:'700',c:'#2f6b2a'})})});
+  if(t>13.4){const q=pr(t,13.4,.4);G(`translate(800,300) scale(${back(q)})`,()=>{P(`<path d="${rr(-150,-46,300,92,46)}" fill="#b6f36a" stroke="${INK}" stroke-width="5"/>`);TX('DONE ✓',0,16,{size:48,font:'Archivo Black',c:'#0e2415'})})}}
+ // ink-blot transition 8.6-9.2
+ const tr=t>8.6&&t<9.4;
+ const root=o.join('');o=[];
+ // text layer (not displaced)
+ if(!B)redText(['Some meetings just','act like they’re','moving you forward.'],330,740,pr(t,.3,.6),66);
+ else redText(['Marrow makes them','actually go','somewhere.'],330,740,pr(t,9.4,.6),66);
+ if(B&&t>13.9){TX('marrow.team',330,1020,{size:64,font:'Archivo Black',c:'#0e2415',op:pr(t,13.9,.5)})}
+ TX('@marrow.team',1040,1870,{size:26,font:'DM Sans',w:'900',c:'#f6ecd9',anchor:'end',st:'#2b2119',sw:6,op:t<15.2?1:0});
+ if(tr){const q=pr(t,8.6,.8);const r=Math.sin(q*Math.PI)*1500;P(`<circle cx="540" cy="900" r="${r}" fill="#2b2119"/>`);for(let k=0;k<14;k++){const a=k/14*Math.PI*2;P(`<circle cx="${540+Math.cos(a)*r*1.02}" cy="${900+Math.sin(a)*r*1.02}" r="${r*.12+hash(k)*40}" fill="#2b2119"/>`)}}
+ // outro like reference
+ if(t>15.2){const q=pr(t,15.2,.5);P(`<rect width="1080" height="1920" fill="#241a12" opacity="${.85*q}"/>`);
+  G(`translate(540,900) scale(${back(pr(t,15.4,.5))})`,()=>{P(`<path d="${rr(-80,-80,160,160,42)}" fill="#b6f36a"/>`);TX('m',0,48,{size:140,font:'Archivo Black',c:'#0e2415'})});
+  TX('@marrow.team',540,1060,{size:52,font:'DM Sans',w:'900',c:'#f6ecd9',op:pr(t,15.6,.4)});TX('free · link in bio',540,1130,{size:34,font:'DM Sans',w:'700',c:'#cbb89a',op:pr(t,15.9,.4)})}
+ P(`<rect width="1080" height="1920" fill="url(#vig)"/>`);
+ document.getElementById('root').innerHTML=root;document.getElementById('txt').innerHTML=o.join('');
+};
+</script></body></html>
