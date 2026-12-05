@@ -2,6 +2,14 @@
 
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
 
+## Account strategy (Hassen's rule, most important)
+The page must NOT feel like an advertisement every day. It should be an account office workers enjoy following even before they become customers.
+- ~4 of 5 posts: no pitch. Office/meeting comedy, coworker types, POV skits, "Meeting Crimes", lesson-learned stories, quick genuinely useful tips (run a 15-min meeting, write a follow-up people read, say no to a meeting, good 1:1s), satisfying/ASMR with an office twist. Only the @marrow.team watermark; optional soft end line like "follow for more office survival". Caption invites tags/comments, no link push.
+- ~1 of 5 posts: features Marrow (feature, story where Marrow fixes it, works-with-Claude). Still hook + story first, Marrow near the end.
+- Rule of thumb: if any of the last 4 posts in POSTED.md has Mix=marrow, this post is Mix=value.
+- Build recurring series with consistent names ("Meeting Crimes #N", "Office Types", "60-second meeting fix") so people come back.
+- Judge success by shares and saves first, then views.
+
 ## Product, audience, brand rules (must follow)
 - Marrow (https://marrow.team) is a free AI team meeting workspace: a place where teams meet and talk; the AI listens, summarizes, keeps track of the meeting (decisions, who does what, deadlines) and answers questions about it later.
 - Audience: office teams (small agencies, startups, office workers). NOT students, school or group projects.
