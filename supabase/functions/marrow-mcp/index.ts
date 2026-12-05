@@ -6,7 +6,8 @@ const SB_URL = Deno.env.get("SUPABASE_URL") ?? "https://lgqqfnxpvefjwcqyvmxw.sup
 const ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
 const FN_URL = `${SB_URL}/functions/v1/marrow-mcp`;
 const ISSUER = `${SB_URL}/auth/v1`;
-const META_URL = `${FN_URL}/.well-known/oauth-protected-resource`;
+const PUBLIC_URL = "https://mcp.marrow.team"; // relay on our own domain (shows the Marrow icon in Claude)
+const ICON = "https://marrow.team/img/icon-512.png";
 const VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const TABLE = "aveniq_cv_canvases";
 
@@ -19,9 +20,9 @@ const CORS: Record<string, string> = {
 const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json", ...extra } });
 
-const unauthorized = () =>
+const unauthorized = (base: string) =>
   json({ error: "unauthorized", error_description: "Sign in to Marrow to use this connector." }, 401, {
-    "WWW-Authenticate": `Bearer realm="marrow", resource_metadata="${META_URL}"`,
+    "WWW-Authenticate": `Bearer realm="marrow", resource_metadata="${base}/.well-known/oauth-protected-resource"`,
   });
 
 // ---------- auth ----------
@@ -192,7 +193,7 @@ async function handle(msg: any, token: string): Promise<any | null> {
         return ok({
           protocolVersion: VERSIONS.includes(want) ? want : VERSIONS[0],
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: "marrow", title: "Marrow", version: "1.0.0", websiteUrl: "https://marrow.team" },
+          serverInfo: { name: "marrow", title: "Marrow", version: "1.1.0", websiteUrl: "https://marrow.team", icons: [{ src: ICON, mimeType: "image/png", sizes: ["512x512"] }] },
           instructions: "Marrow is the user's team meeting workspace. Use these tools to answer questions about their meetings: what was decided, who owns which task, deadlines, blockers, and what was said. Find meetings with list_meetings or search_meetings, then read one with get_meeting. Quote what the meeting actually says; do not invent decisions or owners.",
         });
       }
@@ -217,10 +218,12 @@ async function handle(msg: any, token: string): Promise<any | null> {
 
 Deno.serve(async (req) => {
   const url = new URL(req.url);
+  // Requests that come through mcp.marrow.team are forwarded to /marrow-mcp/via-mcp/...
+  const base = url.pathname.includes("/via-mcp") ? PUBLIC_URL : FN_URL;
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (url.pathname.endsWith("/.well-known/oauth-protected-resource")) {
     return json({
-      resource: FN_URL,
+      resource: base,
       authorization_servers: [ISSUER],
       bearer_methods_supported: ["header"],
       scopes_supported: ["email"],
@@ -236,16 +239,19 @@ Deno.serve(async (req) => {
       return json({ oauth_status: r.status, authorization_endpoint: d?.authorization_endpoint ?? null, registration_endpoint: d?.registration_endpoint ?? null, raw: d ? undefined : t.slice(0, 300) });
     }
     if ((req.headers.get("accept") ?? "").includes("text/event-stream")) return new Response("SSE stream not supported", { status: 405, headers: { ...CORS, Allow: "POST" } });
-    return json({ name: "Marrow MCP server", info: "Add this URL as a custom connector in Claude: " + FN_URL, docs: "https://marrow.team/claude" });
+    if ((req.headers.get("accept") ?? "").includes("text/html")) {
+      return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Marrow connector</title><link rel="icon" type="image/png" sizes="512x512" href="${ICON}"><link rel="apple-touch-icon" href="${ICON}"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:system-ui,sans-serif;max-width:560px;margin:60px auto;padding:0 20px;color:#17261d"><img src="${ICON}" width="64" height="64" alt="Marrow" style="border-radius:16px"><h1>Marrow connector</h1><p>Add this address as a custom connector in Claude to ask about your Marrow meetings:</p><p><code>${base}</code></p><p><a href="https://marrow.team/claude">How to connect</a></p></body></html>`, { headers: { ...CORS, "Content-Type": "text/html; charset=utf-8" } });
+    }
+    return json({ name: "Marrow MCP server", info: "Add this URL as a custom connector in Claude: " + base, docs: "https://marrow.team/claude" });
   }
   if (req.method === "DELETE") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405, headers: CORS });
 
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.toLowerCase().startsWith("bearer ") ? auth.slice(7).trim() : "";
-  if (!token || token === ANON) return unauthorized();
+  if (!token || token === ANON) return unauthorized(base);
   const user = await userFor(token);
-  if (!user) return unauthorized();
+  if (!user) return unauthorized(base);
 
   let body: any;
   try { body = await req.json(); } catch { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
