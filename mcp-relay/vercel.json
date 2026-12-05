@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "https://lgqqfnxpvefjwcqyvmxw.supabase.co/functions/v1/marrow-mcp/via-mcp" },
+    { "source": "/:path*", "destination": "https://lgqqfnxpvefjwcqyvmxw.supabase.co/functions/v1/marrow-mcp/via-mcp/:path*" }
+  ]
+}
