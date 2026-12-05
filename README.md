@@ -10,6 +10,12 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 - Avoid: "5 types of...", "POV: your coworker...", "Meeting Crimes", generic office jokes (we already did these; they all look and feel the same).
 - Judge success by watch time, shares and saves. A video only counts as good if people actually watch it to the end and like it.
 
+## Hashtags and captions for reach (Hassen: "stronger hashtags so we get more views")
+- Instagram now allows at most 5 hashtags per post (since Dec 2025). Use exactly 5, never more.
+- Make them specific and relevant, not generic: no #fyp, #explorepage, #viral, #reels, #trending (they don't help reach). Mix: 1 broad topic tag (e.g. #productivity, #sciencefacts, #lifehacks), 2 mid-size niche tags that match the exact subject (e.g. #meetingtips, #brainteaser, #opticalillusion), 1-2 specific tags (e.g. #aitools, #claudeai, #startuplife).
+- Instagram ranks by keywords too: put 2-3 plain search words in the first caption line and on screen in the first seconds (e.g. "AI meeting notes", "brain teaser", "life hack").
+- Caption: line 1 = hook with keywords; line 2 = a question or challenge for comments; then the 5 hashtags. No emojis.
+
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
 1. sticker - colorful blobs + sticker text (head.part, examples/*.body.part). Max 1 in 4.
@@ -35,13 +41,13 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - Big readable text (nothing under ~40 px at 1080 wide), word-by-word captions, high contrast, inside safe area (y 250-1650, captions at 1830).
 - Relatable specifics beat generic claims (a real-sounding meeting moment, not "meetings are bad").
 - Sound: music bed + SFX on every cut/pop; voice clearly louder than music; no echo.
-- Caption: first line repeats the hook; second line asks a question or "Tag the coworker who..."; 6-9 hashtags; no emojis.
+- Caption: see "Hashtags and captions for reach" (exactly 5 hashtags, keywords in line 1, no emojis).
 - Style differs from the last 3 posts (Visual style rotation).
 - Watch your own keyframes and ask: would I keep watching after 2 seconds? Would I send this to a coworker? If not, rewrite the hook.
 
 ## Queue (use before making a new Marrow post)
 - When the mix rule says this post is Mix=marrow (business), do NOT make a new video: post the ready video https://marrow.team/v/works-with-claude.mp4 ("Marrow now works with Claude", 25 s), thumb_offset 7000. Caption (no emojis):
-  "Six meetings this week. What did you decide on Tuesday?\n\nMarrow now works with Claude. Ask Claude about your team's meetings and it answers from what was actually said. Setup at marrow.team/claude\n\n#ai #claude #meetings #productivity #startup #worklife #officelife #smallbusiness"
+  "Six meetings this week. What did you decide on Tuesday? Now you can ask Claude about your team meetings.\n\nWhat would you ask it first? Marrow now works with Claude, free at marrow.team\n\n#claudeai #aitools #productivity #meetingtips #startuplife"
   Then remove this queue entry and log the post with Mix=marrow.
 
 ## Product, audience, brand rules (must follow)
