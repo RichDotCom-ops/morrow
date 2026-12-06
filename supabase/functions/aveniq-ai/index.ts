@@ -10,8 +10,8 @@ const ALLOW = [
   "http://127.0.0.1:5500",
 ];
 const MODELS = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b", "llama-3.1-8b-instant"];
-// Daily AI plans per person (UTC day). Guests are counted by IP, signed-in people by account.
-const LIMIT_USER = 50, LIMIT_GUEST = 6, LIMIT_ALL = 2500;
+// Daily AI requests per person (UTC day). Guests are counted by IP, signed-in people by account.
+const LIMIT_USER = 50, LIMIT_GUEST = 20, LIMIT_ALL = 2500;
 const hits = new Map<string, number[]>();
 let cachedKey = "";
 let lastKeyErr = "";
@@ -206,8 +206,8 @@ Deno.serve(async (req) => {
   if (left === -2) return json({ ok: false, error: "limit", msg: "Marrow's AI is very busy today. Try again tomorrow, the quick plan still works." }, 429, origin);
   if (left === -1) {
     const msg = me.scope === "guest"
-      ? `You used all ${LIMIT_GUEST} free AI plans for today. Sign up free for ${LIMIT_USER} a day.`
-      : `You used all ${LIMIT_USER} AI plans for today. They reset at midnight UTC.`;
+      ? `You used today's ${LIMIT_GUEST} free AI requests as a guest. Sign up free to get ${LIMIT_USER} a day.`
+      : `You used today's ${LIMIT_USER} AI requests. They reset at midnight UTC.`;
     return json({ ok: false, error: "limit", msg, scope: me.scope, limit: me.limit }, 429, origin);
   }
 
@@ -215,7 +215,7 @@ Deno.serve(async (req) => {
   if (!key) { console.error("key lookup failed:", lastKeyErr); return json({ ok: false, error: "ai not configured", why: lastKeyErr }, 500, origin); }
 
   const user = assist
-    ? `NOW (asker's local time): ${clip(body?.now, 40) || "unknown"}\nFROM: ${clip(body?.from, 30) || "Someone"}\nPEOPLE: ${JSON.stringify(list(body?.people, 20, 30))}\n\nNOTES:\n${String(body?.notes ?? "").slice(0, 5000) || "None"}\n\nPLAN:\n${String(body?.plan ?? "").slice(0, 2500) || "None"}\n\nSKETCH:\n${String(body?.sketch ?? "").slice(0, 1500) || "None"}\n\nCALL TRANSCRIPT:\n${String(body?.transcript ?? "").slice(-5000) || "None (captions were not on)"}\n\nRECENT CHAT:\n${String(body?.chat ?? "").slice(-1800) || "None"}\n\nQUESTION:\n${question}`
+    ? `NOW (asker's local time): ${clip(body?.now, 40) || "unknown"}\nFROM: ${clip(body?.from, 30) || "Someone"}\nPEOPLE: ${JSON.stringify(list(body?.people, 20, 30))}\n\nNOTES:\n${String(body?.notes ?? "").slice(0, 5000) || "None"}\n\nPLAN:\n${String(body?.plan ?? "").slice(0, 2500) || "None"}\n\nSKETCH:\n${String(body?.sketch ?? "").slice(0, 1500) || "None"}\n\nCALL TRANSCRIPT:\n${String(body?.transcript ?? "").slice(-5000) || "None yet (Marrow has not heard anyone in the meeting)"}\n\nRECENT CHAT:\n${String(body?.chat ?? "").slice(-1800) || "None"}\n\nQUESTION:\n${question}`
     : summary
     ? `CALL CAPTIONS:\n${transcript}`
     : refine
