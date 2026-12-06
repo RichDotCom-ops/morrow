@@ -28,7 +28,10 @@ curl -sL -o k.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tt
 python3 tts/kokoro.py "line text" 6 v0.wav 1.0     # args: text, speaker id, out wav, speed. Writes 24 kHz mono.
 ```
 Speaker ids (reference only, Hassen chose 6): 6 am_michael (warm US male), 5 am_adam (energetic US male), 9 bm_george (British, documentary), 1 af_bella (bright US female), 3 af_sarah (calm US female).
-HASSEN LOCKED THE VOICE (Dec 6): use 6 am_michael for EVERY video, always. One consistent voice = the account's recognizable narrator. Only change the delivery to fit the content: documentary topics (space, ocean, science) speed 0.95 with short pauses before reveals; Marrow videos warm and clear at 1.0; upbeat fun at 1.05. Do not use other speakers. Edit tts/kokoro.py's model path (kokoro-en-v0_19/) to wherever you extracted it.
+HASSEN LOCKED THE VOICE (Dec 6, final): use the SAME voice as the "Earth is tiny" 3D space video for EVERY video: Piper ryan, then a slightly deeper pitch:
+  echo "$line" | piper -m voices/en-us-ryan-medium.onnx --length_scale 1.0 -f r$i.wav
+  ffmpeg -y -i r$i.wav -af "asetrate=22050*0.95,aresample=22050,atempo=1/0.95*1.04" v$i.wav
+Do NOT use Kokoro/Michael (Hassen changed his mind). Write lines the way a person talks (contractions, short sentences).
 Write lines the way a person talks: contractions, short sentences, a question now and then ("And Jupiter? Eleven Earths fit across it."). Do NOT pitch-shift Kokoro. Voice line wavs are 24 kHz: snd scripts must resample when loading (ffmpeg -ar). Still no echo/reverb.
 
 ## 3D topic variety (not just space)
