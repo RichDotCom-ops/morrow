@@ -46,9 +46,7 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - Watch your own keyframes and ask: would I keep watching after 2 seconds? Would I send this to a coworker? If not, rewrite the hook.
 
 ## Queue (use before making a new Marrow post)
-- When the mix rule says this post is Mix=marrow (business), do NOT make a new video: post the ready video https://marrow.team/v/works-with-claude.mp4 ("Marrow now works with Claude", 25 s), thumb_offset 7000. Caption (no emojis):
-  "Six meetings this week. What did you decide on Tuesday? Now you can ask Claude about your team meetings.\n\nWhat would you ask it first? Marrow now works with Claude, free at marrow.team\n\n#claudeai #aitools #productivity #meetingtips #startuplife"
-  Then remove this queue entry and log the post with Mix=marrow.
+- (empty) Make a new business video when the mix rule says Mix=marrow.
 
 ## Product, audience, brand rules (must follow)
 - Marrow (https://marrow.team) is a free AI team meeting workspace: a place where teams meet and talk; the AI listens, summarizes, keeps track of the meeting (decisions, who does what, deadlines) and answers questions about it later.
@@ -61,13 +59,13 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - 20-30 s long. Word-by-word pop captions at y=1830.
 
 ## What has performed (update this section each run)
-Last checked 2026-12-05 (Reels from the last 14 days):
-- Best: "Which one are you? Send this to your group chat" (types-of-people format): 1,436 views, 56 shares, 3 saves, skip 0.45, avg watch 9.3 s. Only post with real shares so far.
-- Dominoes ASMR "wait for the end": 1,185 views, skip 0.33, but 0 shares/saves (hook works, no connection).
-- Corporate humor "Some meetings just act like they're moving you forward" (tag-a-person caption): 227 views, lowest skip rate 0.30, 0 shares.
-- 2026-12-05 office posts so far are weak: "The meeting went great. Then we lost the client" 111 views, skip 0.51; office "5 types" (Marrow) 78 views, skip 0.57. Both had Marrow at the end.
-- "Meet Marrow" / "Link in bio" posts: 9-30 views, skip 0.58-0.78.
-- Takeaway: relatable "which one are you / tag someone" + low-skip visual hooks win; product endings and ads do not get shared.
+Last checked 2026-12-06 00:20 UTC (Reels from the last 14 days; Windsor cache ~7 h old, so the newest posts are undercounted):
+- Best: "Which one are you? Send this to your group chat" (types-of-people format): 1,436 views, 56 shares, 3 saves, 32 likes, skip 0.45, avg watch 9.3 s. Only post with real shares.
+- Dominoes ASMR "wait for the end": 1,185 views, skip 0.33, avg watch 6.7 s, 0 shares/saves (visual hook holds people, no connection).
+- Corporate humor "Some meetings just act like they're moving you forward": 426 views, skip 0.37, 0 shares.
+- 2026-12-05 sticker-style posts all stalled at ~110-117 views, skip 0.49-0.59, 0 shares: Meeting Crimes (117, skip 0.49), The lesson (113, skip 0.53), office 5 types (112, skip 0.59).
+- "Meet Marrow" / "Link in bio" posts: 11-42 views, skip 0.53-0.78.
+- Takeaway: lowest skip comes from pure visual hooks (dominoes, 0.33); shares come only from "send this to someone" relatable content. The office/sticker look has stopped working; fun posts should go for strong visual or curiosity hooks, business posts need a story before Marrow.
 
 ## Pipeline
 ```
