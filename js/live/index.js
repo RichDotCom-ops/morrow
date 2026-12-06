@@ -127,13 +127,26 @@ function connect(room,isHost){
 
   function applyRemote(s){
     if(typeof s!=='string'||s.length>MAX_B64)return false;
-    try{Y.applyUpdate(doc,unb64(s),'remote');return true}catch{return false}
+    try{Y.applyUpdate(doc,unb64(s),'remote')}catch{return false}
+    collapseCopies();return true;
+  }
+  // If the same notes got seeded twice (two tabs or a reconnect each filled an empty room from their own saved copy),
+  // the shared text becomes the same notes 2-4 times glued together. Keep one copy.
+  function collapseCopies(){
+    const v=ytext.toString(),n=v.length;if(n<40)return;
+    for(let k=2;k<=8;k++){
+      if(n%k)continue;const L=n/k,x=v.slice(0,L);
+      if(L>=20&&x.repeat(k)===v){
+        try{doc.transact(()=>ytext.delete(L,n-L),'local');sess.t.toTextarea();ta.dispatchEvent(new Event('input',{bubbles:true}))}catch{}
+        return;
+      }
+    }
   }
   const later={};
   function evLater(key,ms,text){clearTimeout(later[key]);later[key]=setTimeout(()=>{if(S===sess)logEvent(text)},ms)}
   function becomeSynced(){
     if(sess.synced)return;
-    sess.synced=true;clearInterval(sess.reqT);
+    sess.synced=true;clearInterval(sess.reqT);collapseCopies();
     ta.readOnly=mode!=='edit';ti.readOnly=mode!=='edit';document.body.classList.toggle('ro-view',mode!=='edit');
     refreshUI();sess.lastNotes=ta.value;sess.lastCount=AQ.state().objs.length;logEvent('joined');status('Live');ui.render();
   }
@@ -251,7 +264,7 @@ function connect(room,isHost){
             if(isHost&&!AQ.state().cur.liveSeeded){AQ.state().cur.liveSeeded=true;seed()}
             else{
               requestState();
-              if(isHost)setTimeout(()=>{if(S===sess&&!sess.synced)seed()},1500); // alone: our saved copy is the truth
+              if(isHost)setTimeout(()=>{if(S===sess&&!sess.synced)seed()},3000); // alone: our saved copy is the truth
               else{
                 status('Waiting for the host…');
                 sess.reqT=setInterval(()=>{if(S!==sess){return}if(sess.synced){clearInterval(sess.reqT);return}

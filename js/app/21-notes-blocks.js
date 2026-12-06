@@ -21,7 +21,8 @@
   // put text into the notes: replace the first summary block (and drop any extra copies), or add it at the end
   window.mwPutSummary=function(text){
     var ta=$('#notes');if(!ta)return false;
-    var lines=(ta.value||'').split('\n'),bl=blocks(lines),nt=String(text||'').trim().split('\n');
+    var v0=(ta.value||'').replace(/([^\n])((meeting (notes|summary|recap)|call summary) · )/gi,'$1\n\n$2'); // copies glued onto the end of a line
+    var lines=v0.split('\n'),bl=blocks(lines),nt=String(text||'').trim().split('\n');
     if(bl.length){
       for(var b=bl.length-1;b>=1;b--){var x=bl[b];var e=x[1];while(e<lines.length&&!lines[e].trim())e++;lines.splice(x[0],e-x[0])}
       var f=bl[0];lines.splice(f[0],f[1]-f[0],...nt);

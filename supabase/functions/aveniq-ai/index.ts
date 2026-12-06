@@ -41,6 +41,8 @@ const SUMMARY_SYSTEM = `You summarize a team call from live captions (auto-gener
 - summary: 3 to 6 short, plain sentences anyone can read quickly: what the meeting was about, what happened, and where it ended.
 - points: the main things discussed, 3 to 10 short lines. Start a line with the person's name when it is clear who raised it ("Hassen: plans to email 60 agencies tomorrow").
 - decisions: things agreed. actions: work someone must do, verb first, max 12 words, owners only if a name is clear. open: unresolved questions or blockers.
+- Count the speakers. If only one person spoke, never write "the team" or "they discussed": write what that person said, by name ("Hassen went over..."). Name the people, not "the team", when it is clear who spoke.
+- Captions mishear words. When a phrase makes no sense in context, use the most likely meaning if it is obvious, otherwise leave it out. Never repeat a garbled phrase as if it were real.
 - Use only what is in the captions. Never invent names, dates or decisions. Skip small talk. If there is almost nothing useful, say so in summary and leave the lists empty.
 Return ONLY valid JSON: {"summary":"string","points":["string"],"decisions":["string"],"actions":[{"task":"string","owners":["name"]}],"open":["string"]}`;
 
