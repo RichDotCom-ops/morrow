@@ -23,7 +23,12 @@ pip install "sherpa-onnx==1.10.46" --break-system-packages   # newer versions ne
 curl -sL -o k.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2 && tar xjf k.tar.bz2   # ~320 MB, from GitHub
 python3 tts/kokoro.py "line text" 6 v0.wav 1.0     # args: text, speaker id, out wav, speed. Writes 24 kHz mono.
 ```
-Speaker ids: 6 am_michael (default, warm US male), 5 am_adam, 9 bm_george (British), 1 af_bella, 3 af_sarah. Edit tts/kokoro.py's model path (kokoro-en-v0_19/) to wherever you extracted it.
+Speaker ids: 6 am_michael (warm US male), 5 am_adam (energetic US male), 9 bm_george (British, documentary), 1 af_bella (bright US female), 3 af_sarah (calm US female).
+Hassen: "use whichever you want, just make sure it matches the content and the style." Match voice to the video:
+- Space, ocean, history, science scale/documentary videos: 9 bm_george (calm narrator, speed 0.95) or 6 am_michael.
+- Marrow business videos (meetings, teams, product): 6 am_michael (friendly, trustworthy) or 3 af_sarah.
+- Upbeat fun (satisfying, speed races, "what if", challenges): 5 am_adam or 1 af_bella, speed 1.05.
+Also match the delivery: documentary = slower with pauses before reveals; product = warm and clear; upbeat = quicker. Don't use the same voice 3 posts in a row; log the voice in POSTED.md (Style column, e.g. "3d / george"). Edit tts/kokoro.py's model path (kokoro-en-v0_19/) to wherever you extracted it.
 Write lines the way a person talks: contractions, short sentences, a question now and then ("And Jupiter? Eleven Earths fit across it."). Do NOT pitch-shift Kokoro. Voice line wavs are 24 kHz: snd scripts must resample when loading (ffmpeg -ar). Still no echo/reverb.
 
 ## 3D topic variety (not just space)
