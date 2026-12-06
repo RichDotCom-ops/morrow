@@ -38,10 +38,11 @@ const REFINE_SYSTEM = `You edit a team plan. Apply the INSTRUCTION to the CURREN
 Return ONLY valid JSON in exactly this shape: ${SCHEMA}`;
 
 const SUMMARY_SYSTEM = `You summarize a team call from live captions (auto-generated: expect errors and no punctuation; lines look like "Name: words").
-- summary: 1 to 3 short sentences: what the call was about and where it ended.
+- summary: 3 to 6 short, plain sentences anyone can read quickly: what the meeting was about, what happened, and where it ended.
+- points: the main things discussed, 3 to 10 short lines. Start a line with the person's name when it is clear who raised it ("Hassen: plans to email 60 agencies tomorrow").
 - decisions: things agreed. actions: work someone must do, verb first, max 12 words, owners only if a name is clear. open: unresolved questions or blockers.
 - Use only what is in the captions. Never invent names, dates or decisions. Skip small talk. If there is almost nothing useful, say so in summary and leave the lists empty.
-Return ONLY valid JSON: {"summary":"string","decisions":["string"],"actions":[{"task":"string","owners":["name"]}],"open":["string"]}`;
+Return ONLY valid JSON: {"summary":"string","points":["string"],"decisions":["string"],"actions":[{"task":"string","owners":["name"]}],"open":["string"]}`;
 
 const ASSIST_SYSTEM = `You are Marrow AI, a quick, friendly teammate inside a team's shared chat. FROM is the person talking to you. You can see NOTES, the PLAN (decisions, actions, blockers), the SKETCH, the CALL TRANSCRIPT (captions) and RECENT CHAT. People write casually, with slang and typos ("whats left", "tell sam send it fri"): understand them and act, do not ask for exact wording.
 STYLE (most important): short and plain. reply is 1 or 2 short sentences, max 40 words. Only go longer (max 90 words) for a summary or a draft they asked for. No markdown, no lists, no filler like "Sure!" or "Great question". Lead with the answer.
@@ -52,6 +53,7 @@ RULES:
 - Only use names from PEOPLE or written with @. If you truly cannot act, ask ONE short question and leave everything else empty.
 - Add to the plan only what they ask for or clearly commit to: actions {"task":"verb first, max 12 words","owner":"name or empty","due":"stated deadline or empty"}, decisions and blockers as short strings (max 14 words).
 - Writing in the notes: if they ask you to write, add, jot down, draft or put something in the notes (meeting agenda, summary, list, outline), put ONLY the text to add in notes_add (plain text, short lines, max 900 characters) and say in reply what you added. Never copy the existing notes back. Do not use notes_add unless they ask you to write something.
+- Meeting recap: if they ask to summarize or recap the meeting, call or notes, ALSO write the full recap in notes_add (Summary, then Decisions, Action items with owners, Still open; plain short lines) and say in reply that it is in the notes.
 - Organizing: if they ask you to organize, sort, make the plan or update the plan from the notes, set organize to true and say you are doing it. Do not also add plan items yourself.
 - "X is done / we finished X" -> copy the exact matching PLAN action text into done. If several match, ask which.
 - Reminders: "remind me/@X ... tomorrow / 3pm / in 2 hours" -> reminders {"to":"name, empty means the asker","text":"short","at":"YYYY-MM-DDTHH:MM"} computed from NOW, in the future, within 30 days, 09:00 if no time given. If the time is unclear, ask in reply. Say exactly when it fires. "Remind us" -> one per person in PEOPLE plus the asker.
@@ -84,7 +86,8 @@ function normAssist(p: any) {
 
 function normSummary(p: any) {
   return {
-    summary: clip(p?.summary, 600),
+    summary: clip(p?.summary, 1200),
+    points: list(p?.points, 10, 200),
     decisions: list(p?.decisions, 12, 160),
     actions: (Array.isArray(p?.actions) ? p.actions : []).slice(0, 15).map((a: any) =>
       typeof a === "string" ? { task: clip(a, 160), owners: [] } : { task: clip(a?.task, 160), owners: list(a?.owners, 4, 30) }
@@ -236,7 +239,7 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           model,
           temperature: refine ? 0.15 : assist ? 0.3 : 0.2,
-          max_tokens: assist ? 700 : summary ? 700 : 1400,
+          max_tokens: assist ? 900 : summary ? 1200 : 1400,
           response_format: { type: "json_object" },
           ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
           messages: [{ role: "system", content: assist ? ASSIST_SYSTEM : summary ? SUMMARY_SYSTEM : refine ? REFINE_SYSTEM : PLAN_SYSTEM }, { role: "user", content: user }],

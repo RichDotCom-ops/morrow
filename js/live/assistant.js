@@ -50,6 +50,8 @@ export function createAssistant(AQ,{solo,typing,post,people,myName,canEdit,recen
     const q=text.replace(ASK_RE,'$1').trim();
     if(!q){post('Hi! What do you need? Try "what is left?", "write an agenda in the notes" or "remind me tomorrow at 9".');return}
     if(/^(help|\?|what can you do\??|commands)$/i.test(q)){post(HELP);return}
+    // "summarize the meeting" -> write full meeting notes straight into the notes (no need to ask twice)
+    if(/\b(sum+ar+i[sz]e|summary|recap|notes? (from|of) the (call|meeting))\b/i.test(q)&&!/\b(plan|notes? (so far|above))\b/i.test(q)&&AQ.hooks.callSummarize&&AQ.hooks.callSummarize())return;
     if(busy){AQ.toast('Marrow AI is still working on your last request.');return}
     busy=true;if(typing)typing(true);else AQ.toast('Marrow AI is on it…');
     try{

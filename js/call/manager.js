@@ -53,17 +53,31 @@ export function createCall(AQ){
       const r=await fetch(AQ.cfg.stt.replace('aveniq-stt','aveniq-ai'),{method:'POST',headers:{'Content-Type':'application/json',apikey:AQ.cfg.key,Authorization:'Bearer '+tok},body:JSON.stringify({mode:'summary',transcript:text})});
       const j=await r.json().catch(()=>({}));
       if(!j.ok||!j.summary){AQ.toast(j&&j.error==='limit'&&j.msg?j.msg:'The AI could not summarize the call right now.');return}
-      const S=j.summary,out=['Call summary (AI)',S.summary||'Not much was said.'];
-      if(S.decisions.length)out.push('','Decisions',...S.decisions.map(x=>'• '+x));
-      if(S.actions.length)out.push('','Action items',...S.actions.map(a=>'• '+a.task+(a.owners.length?' ('+a.owners.map(o=>'@'+o.replace(/^@/,'')).join(', ')+')':'')));
-      if(S.open.length)out.push('','Still open',...S.open.map(x=>'• '+x));
-      out.push('','Made from auto-generated captions, so check the details.');
+      const S=j.summary,b=x=>'• '+x;
+      const own=a=>a.task+(a.owners.length?' ('+a.owners.map(o=>'@'+o.replace(/^@/,'')).join(', ')+')':'');
+      // who was there: everyone who spoke, plus everyone in the room
+      const names=[];const addN=n=>{n=String(n||'').trim();if(n&&!names.includes(n))names.push(n)};
+      transcript.forEach(l=>addN(l.n));try{const w=H.liveWho&&H.liveWho();(w&&w.people||[]).forEach(p=>addN(p.name))}catch{}
+      const d=new Date();
+      const notesOut=['Meeting notes · '+d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})+', '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),
+        'People: '+(names.length?names.join(', '):'Just you'),'','Summary',S.summary||'Not much was said.'];
+      if((S.points||[]).length)notesOut.push('','What we talked about',...S.points.map(b));
+      if(S.decisions.length)notesOut.push('','Decisions',...S.decisions.map(b));
+      if(S.actions.length)notesOut.push('','Action items',...S.actions.map(a=>b(own(a))));
+      if(S.open.length)notesOut.push('','Still open',...S.open.map(b));
+      let wrote=false;
+      const ta=AQ.$('#notes');const canWrite=!(H.liveCanEdit&&!H.liveCanEdit());
+      if(ta&&canWrite&&!ta.readOnly&&!ta.disabled){const cur=ta.value||'';ta.value=cur+(cur.trim()?(/\n$/.test(cur)?'\n':'\n\n'):'')+notesOut.join('\n');ta.dispatchEvent(new Event('input',{bubbles:true}));wrote=true}
+      const out=['Meeting summary',S.summary||'Not much was said.'];
+      if(S.actions.length)out.push('','Action items',...S.actions.map(a=>b(own(a))));
+      out.push('',wrote?'I wrote the full meeting notes into the notes, with everyone who was there.':'Made from the meeting captions, so check the details.');
       H.liveSummary(out.join('\n'));summarized=true;
-      AQ.toast('Summary posted to the chat.');
+      AQ.toast(wrote?'Meeting notes written into your notes.':'Summary posted to the chat.');
     }catch{AQ.toast('Could not reach the AI. Try again in a moment.')}
     finally{summarizing=false;ui.summaryBusy(false)}
   }
   H.callSumSeen=()=>{summarized=true};
+  H.callSummarize=()=>{if(!words()){return false}summarize(false);return true};
   H.callTranscript=()=>transcript.map(l=>l.n+': '+l.t).join('\n').slice(-5000);
   const state=()=>({mic:!!(local&&local.audio&&local.audio.enabled),cam:!!camTrack,share:!!screenTrack});
   const myKey=()=>H.liveKey&&H.liveKey();
