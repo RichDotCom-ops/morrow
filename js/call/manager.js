@@ -5,11 +5,13 @@ import {createSender,createPlayer,audioCtx,canOpus} from './wsaudio.js';
 import {createFrameSender,createFrameView} from './wsvideo.js';
 import {createCaptions,createServerCaptions,captionsSupported} from './captions.js';
 import {createRecorder} from './recorder.js';
+import {newRecId,isRecId,joinRec,uploadRec,signedIn,roomOf} from './cloudrec.js';
 const clip=(s,n)=>String(s==null?'':s).slice(0,n);
 export function createCall(AQ){
   const H=AQ.hooks,peers=new Map(),names=new Map();
   let local=null,screenTrack=null,camTrack=null,inCall=false,ui;
-  const rec=createRecorder(),peerStreams=new Map();let recAuto=0;
+  window.mwUploadRec=r=>uploadRec(AQ,r,r&&r.room);
+  const rec=createRecorder(),peerStreams=new Map();let recAuto=0,recId='',recRoom='';
   // captions + transcript (kept only in memory, for the summary)
   let relaysAt=0,ccOn=false,listenOn=false,caps=null,lastInterim=0,transcript=[],summarized=false,summarizing=false;
   const MAX_LINES=500;
@@ -179,14 +181,23 @@ export function createCall(AQ){
     if(!rec.supported()){AQ.toast('This browser cannot record meetings. Try Chrome, Edge or Safari.');return}
     const streams=[local&&local.stream,...peerStreams.values()],nodes=[...players.values()].map(p=>p.node);
     if(!rec.start(streams,nodes)){AQ.toast('Could not start recording.');return}
-    ui.setRec(true);window.dispatchEvent(new CustomEvent('mw-rec',{detail:true}));raw('crec',{on:1});if(H.liveEvent)H.liveEvent('started recording the meeting');
-    AQ.toast('Recording the meeting audio. Everyone in the call can see it.');
+    recId=newRecId();recRoom=roomOf(AQ);joinRec(AQ,recId,recRoom);
+    ui.setRec(true);window.dispatchEvent(new CustomEvent('mw-rec',{detail:true}));raw('crec',{on:1,id:recId});if(H.liveEvent)H.liveEvent('started recording the meeting');
+    AQ.toast(signedIn(AQ)?'Recording the meeting audio. It will be saved to the account of everyone signed in.':'Recording the meeting audio. Sign in to save it to your account.');
     clearTimeout(recAuto);recAuto=setTimeout(()=>{if(rec.on()){stopRec(false);AQ.toast('Recording stopped after 2 hours.')}},rec.maxMs);
   }
   async function stopRec(quiet){
     if(!rec.on())return;clearTimeout(recAuto);ui.setRec(false);window.dispatchEvent(new CustomEvent('mw-rec',{detail:false}));raw('crec',{on:0});
-    const r=await rec.stop(recTitle());
-    if(r){if(H.liveEvent)H.liveEvent('saved a meeting recording');AQ.toast('Recording saved. Find it on your dashboard under Recordings.');if(window.mwRecsChanged)window.mwRecsChanged()}
+    const r=await rec.stop(recTitle(),recId,recRoom),room=recRoom;recId='';recRoom='';
+    if(r){
+      if(H.liveEvent)H.liveEvent('saved a meeting recording');
+      if(signedIn(AQ)&&room){
+        AQ.toast('Saving the recording to everyone\'s account…');
+        const ok=await uploadRec(AQ,r,room);
+        AQ.toast(ok?'Recording saved to your account and shared with everyone signed in who was in the meeting.':'Saved on this device. Could not upload it to your account right now.');
+      }else AQ.toast('Recording saved on this device. Sign in to keep recordings in your account.');
+      if(window.mwRecsChanged)window.mwRecsChanged();
+    }
     else if(!quiet)AQ.toast('The recording was too short to save.');
   }
   const setVideo=()=>{peers.forEach(p=>{p.setTrack('video',camTrack).catch(()=>{});p.setTrack('screen',screenTrack).catch(()=>{})});ensureSender()};
@@ -226,7 +237,7 @@ export function createCall(AQ){
     join,leave,inCall:()=>inCall,recOn:()=>rec.on(),toggleRec:()=>api.toggleRec(),
     onMessage(p,who){
       const k=p.k;
-      if(k==='chi'){if(inCall){raw('chere',{to:who.id});maybeOffer(who);if(rec.on())setTimeout(()=>raw('crec',{on:1}),800)}}
+      if(k==='chi'){if(inCall){raw('chere',{to:who.id});maybeOffer(who);if(rec.on())setTimeout(()=>raw('crec',{on:1,id:recId}),800)}}
       else if(k==='chere'){if(p.to===myKey())maybeOffer(who)}
       else if(k==='sig'){
         if(p.to!==myKey()||!inCall||relay.has(who.id))return;
@@ -244,7 +255,7 @@ export function createCall(AQ){
       else if(k==='crelay'){if(p.to===myKey())goRelay(who.id,false)}
       else if(k==='vf'){if(inCall&&relay.has(who.id)&&(p.s===0||p.s===1)){view(who.id,p.s).push(p.d);if(p.s===1){const st=remoteState.get(who.id);if(st&&st.share)ui.setScreen(who.id,who.name,who.color,remoteScreens.get(who.id))}}}
       else if(k==='aud'){if(inCall&&relay.has(who.id)){const pl=players.get(who.id);if(pl)pl.push(p.d,p.c==='o'?'o':'m')}}
-      else if(k==='crec'){if(inCall){ui.setRemoteRec(who.id,p.on===1);AQ.toast(who.name+(p.on===1?' started recording this meeting.':' stopped recording.'))}}
+      else if(k==='crec'){if(inCall){ui.setRemoteRec(who.id,p.on===1);if(p.on===1&&isRecId(p.id))joinRec(AQ,p.id,roomOf(AQ));if(p.on!==1&&window.mwRecsChanged)setTimeout(window.mwRecsChanged,8000);AQ.toast(who.name+(p.on===1?' started recording this meeting.'+(signedIn(AQ)?' You\'ll get a copy in your account.':' Sign in to get a copy in your account.'):' stopped recording.'))}}
       else if(k==='cbye')drop(who.id);
     }
   };

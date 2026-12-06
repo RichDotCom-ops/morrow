@@ -1,31 +1,59 @@
-// Dashboard list of meeting recordings saved in this browser (IndexedDB "marrow-rec"). Play, download or delete.
+// Dashboard list of meeting recordings: the ones in your account (shared with everyone signed in who was in the meeting)
+// plus any still only on this device (IndexedDB "marrow-rec"). Play, download or delete.
 (function(){
-  var DB='marrow-rec',ST='recs',urls=[];
+  var DB='marrow-rec',ST='recs',urls=[],busy=false,again=false,tried={};
+  var UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   function open(){return new Promise(function(res,rej){if(!window.indexedDB){rej();return}var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST,{keyPath:'id'})};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
   function all(){return open().then(function(d){return new Promise(function(res){var out=[],t=d.transaction(ST,'readonly'),c=t.objectStore(ST).openCursor();c.onsuccess=function(){var k=c.result;if(k){out.push(k.value);k.continue()}else res(out)};c.onerror=function(){res(out)}})}).catch(function(){return[]})}
-  function del(id){return open().then(function(d){return new Promise(function(res){var t=d.transaction(ST,'readwrite');t.objectStore(ST).delete(id);t.oncomplete=res;t.onerror=res})})}
+  function delLocal(id){return open().then(function(d){return new Promise(function(res){var t=d.transaction(ST,'readwrite');t.objectStore(ST).delete(id);t.oncomplete=res;t.onerror=res})}).catch(function(){})}
+  function client(){try{return (typeof me!=='undefined'&&me&&typeof sb!=='undefined'&&sb)?sb:null}catch(e){return null}}
+  // recordings in my account (RLS only returns the ones I was in)
+  function cloud(){
+    var c=client();if(!c)return Promise.resolve({uid:'',rows:[]});
+    return c.auth.getSession().then(function(s){
+      var uid=s&&s.data&&s.data.session&&s.data.session.user&&s.data.session.user.id||'';if(!uid)return {uid:'',rows:[]};
+      return c.from('morrow_recordings').select('id,room,title,at,dur,size,mime,path,created_by').order('at',{ascending:false}).limit(100)
+        .then(function(r){return {uid:uid,rows:(r&&r.data)||[]}});
+    }).catch(function(){return {uid:'',rows:[]}});
+  }
   function fmtDur(s){var m=Math.floor(s/60),h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m?m+' min '+(s%60)+'s':s+'s'}
   function fmtSize(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB'}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function fileName(r,d){var ext=/mp4/.test(r.type)?'m4a':/ogg/.test(r.type)?'ogg':'webm';return (String(r.title||'').replace(/[^\w .-]+/g,'').trim()||'Meeting')+' '+d.toISOString().slice(0,10)+'.'+ext}
+  function arm(b,label,fn){b.onclick=function(){if(b.dataset.arm){fn()}else{b.dataset.arm='1';b.textContent='Tap again to '+label.toLowerCase();setTimeout(function(){if(b.isConnected){delete b.dataset.arm;b.textContent=label}},3000)}}}
   function render(){
-    var box=document.getElementById('d-recs'),list=document.getElementById('rec-list');if(!box||!list)return;
-    all().then(function(rs){
-      urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
-      rs.sort(function(a,b){return b.at-a.at});box.hidden=!rs.length;list.textContent='';
-      var lastDay='';
-      rs.forEach(function(r){
-        var d=new Date(r.at),day=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
-        if(day!==lastDay){var h=document.createElement('div');h.className='rec-day';h.textContent=day;list.appendChild(h);lastDay=day}
-        var u=URL.createObjectURL(r.blob);urls.push(u);
-        var row=document.createElement('div');row.className='rec-row';
-        var ext=/mp4/.test(r.type)?'m4a':/ogg/.test(r.type)?'ogg':'webm';
-        row.innerHTML='<div class="rec-meta"><b>'+esc(r.title)+'</b><span>'+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+fmtDur(r.dur)+' · '+fmtSize(r.size)+'</span></div>'+
-          '<audio controls preload="none" src="'+u+'"></audio>'+
-          '<div class="rec-act"><a class="btn ghost sm" download="'+esc(r.title.replace(/[^\w .-]+/g,'').trim()||'Meeting')+' '+d.toISOString().slice(0,10)+'.'+ext+'" href="'+u+'" title="Download">Download</a><button class="btn ghost sm rec-del" type="button" title="Delete this recording">Delete</button></div>';
-        var b=row.querySelector('.rec-del');b.onclick=function(){if(b.dataset.arm){del(r.id).then(render)}else{b.dataset.arm='1';b.textContent='Tap again to delete';setTimeout(function(){if(b.isConnected){delete b.dataset.arm;b.textContent='Delete'}},3000)}};
-        list.appendChild(row);
+    if(busy){again=true;return}busy=true;
+    var box=document.getElementById('d-recs'),list=document.getElementById('rec-list');if(!box||!list){busy=false;return}
+    Promise.all([all(),cloud()]).then(function(x){
+      var local=x[0],uid=x[1].uid,rows=x[1].rows,byId={},c=client();
+      local.forEach(function(r){byId[r.id]=r});
+      // a recording that never made it to the account (tab closed, offline): try uploading it again once
+      if(uid&&window.mwUploadRec)local.forEach(function(r){if(UUID.test(r.id)&&r.room&&!tried[r.id]&&!rows.some(function(k){return k.id===r.id})){tried[r.id]=1;window.mwUploadRec(r).then(function(ok){if(ok)render()})}});
+      var items=rows.map(function(k){return {id:k.id,at:Date.parse(k.at),title:k.title,dur:k.dur,size:k.size,type:k.mime,path:k.path,mine:k.created_by===uid,cloud:true,blob:byId[k.id]&&byId[k.id].blob}});
+      local.forEach(function(r){if(!rows.some(function(k){return k.id===r.id}))items.push({id:r.id,at:r.at,title:r.title,dur:r.dur,size:r.size,type:r.type,blob:r.blob,cloud:false,mine:true})});
+      items.sort(function(a,b){return b.at-a.at});
+      var paths=items.filter(function(i){return i.cloud&&!i.blob}).map(function(i){return i.path});
+      return (paths.length&&c?c.storage.from('recordings').createSignedUrls(paths,3600).then(function(r){var m={};((r&&r.data)||[]).forEach(function(s){if(s&&s.signedUrl)m[s.path]=s.signedUrl});return m}).catch(function(){return {}}):Promise.resolve({})).then(function(signed){
+        urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
+        box.hidden=!items.length;list.textContent='';var lastDay='';
+        items.forEach(function(r){
+          var d=new Date(r.at),day=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
+          if(day!==lastDay){var h=document.createElement('div');h.className='rec-day';h.textContent=day;list.appendChild(h);lastDay=day}
+          var u='';if(r.blob){u=URL.createObjectURL(r.blob);urls.push(u)}else u=signed[r.path]||'';
+          var tag=r.cloud?(r.mine?'In your account · shared with the meeting':'Shared with you'):'Only on this device';
+          var row=document.createElement('div');row.className='rec-row';
+          row.innerHTML='<div class="rec-meta"><b>'+esc(r.title)+'</b><span>'+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+fmtDur(r.dur)+' · '+fmtSize(r.size)+'</span><span class="rec-tag'+(r.cloud?' on':'')+'">'+esc(tag)+'</span></div>'+
+            (u?'<audio controls preload="none" src="'+esc(u)+'"></audio>':'<span class="rec-tag">Could not load. Refresh to try again.</span>')+
+            '<div class="rec-act">'+(u?'<a class="btn ghost sm" download="'+esc(fileName(r,d))+'" href="'+esc(u)+'" title="Download">Download</a>':'')+
+            '<button class="btn ghost sm rec-del" type="button">'+(r.cloud&&!r.mine?'Remove':'Delete')+'</button></div>';
+          var b=row.querySelector('.rec-del');
+          if(r.cloud&&!r.mine){b.title='Remove it from your account (others keep it)';arm(b,'Remove',function(){c.from('morrow_recording_access').delete().eq('rec_id',r.id).eq('user_id',uid).then(function(){return delLocal(r.id)}).then(render)})}
+          else if(r.cloud){b.title='Delete it for everyone in the meeting';arm(b,'Delete',function(){c.storage.from('recordings').remove([r.path]).then(function(){return c.from('morrow_recordings').delete().eq('id',r.id)}).then(function(){return delLocal(r.id)}).then(render)})}
+          else{b.title='Delete this recording';arm(b,'Delete',function(){delLocal(r.id).then(render)})}
+          list.appendChild(row);
+        });
       });
-    });
+    }).catch(function(){}).then(function(){busy=false;if(again){again=false;render()}});
   }
   window.mwRecsChanged=render;
   if(typeof go==='function'){var g0=go;go=function(v,a){g0(v,a);if(v==='dash')render()}}

@@ -1,5 +1,5 @@
 // Small meeting recorder: audio only (voices of everyone in the call), Opus at 24 kbps (~11 MB an hour).
-// Saved only in this browser (IndexedDB), listed on the dashboard by date. Nothing is uploaded.
+// Saved in this browser (IndexedDB); signed-in people also get it in their account (cloudrec.js).
 import {audioCtx} from './wsaudio.js';
 const DB='marrow-rec',ST='recs',MAX_MS=2*3600e3;
 function db(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(ST,{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -29,7 +29,7 @@ export function createRecorder(){
     },
     add,addNode,
     // stop and save; returns the saved record (or null)
-    stop(title){
+    stop(title,id,room){
       return new Promise(res=>{
         if(!mr){res(null);return}
         const m=mr;mr=null;clearTimeout(stopT);
@@ -39,7 +39,7 @@ export function createRecorder(){
           const blob=new Blob(chunks,{type});chunks=[];
           const dur=Math.round((Date.now()-startedAt)/1000);
           if(dur<2||!blob.size){res(null);return}
-          const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:startedAt,title:String(title||'Meeting').slice(0,80),dur,size:blob.size,type,blob};
+          const rec={id:id||(Date.now().toString(36)+Math.random().toString(36).slice(2,6)),at:startedAt,title:String(title||'Meeting').slice(0,80),room:room||'',dur,size:blob.size,type,blob};
           try{await saveRec(rec);res(rec)}catch{res(null)}
         };
         try{m.stop()}catch{res(null)}
