@@ -178,12 +178,12 @@ export function createCall(AQ){
     if(!rec.supported()){AQ.toast('This browser cannot record meetings. Try Chrome, Edge or Safari.');return}
     const streams=[local&&local.stream,...peerStreams.values()],nodes=[...players.values()].map(p=>p.node);
     if(!rec.start(streams,nodes)){AQ.toast('Could not start recording.');return}
-    ui.setRec(true);raw('crec',{on:1});if(H.liveEvent)H.liveEvent('started recording the meeting');
+    ui.setRec(true);window.dispatchEvent(new CustomEvent('mw-rec',{detail:true}));raw('crec',{on:1});if(H.liveEvent)H.liveEvent('started recording the meeting');
     AQ.toast('Recording the meeting audio. Everyone in the call can see it.');
     clearTimeout(recAuto);recAuto=setTimeout(()=>{if(rec.on()){stopRec(false);AQ.toast('Recording stopped after 2 hours.')}},rec.maxMs);
   }
   async function stopRec(quiet){
-    if(!rec.on())return;clearTimeout(recAuto);ui.setRec(false);raw('crec',{on:0});
+    if(!rec.on())return;clearTimeout(recAuto);ui.setRec(false);window.dispatchEvent(new CustomEvent('mw-rec',{detail:false}));raw('crec',{on:0});
     const r=await rec.stop(recTitle());
     if(r){if(H.liveEvent)H.liveEvent('saved a meeting recording');AQ.toast('Recording saved. Find it on your dashboard under Recordings.');if(window.mwRecsChanged)window.mwRecsChanged()}
     else if(!quiet)AQ.toast('The recording was too short to save.');
@@ -222,7 +222,7 @@ export function createCall(AQ){
   function showLocal(){const m=me(),v=camTrack;ui.setLocal(myKey(),m.name,m.color,v?new MediaStream([v]):local.stream);ui.setState(myKey(),state());ui.setScreen(myKey(),m.name+' (you)',m.color,screenTrack?new MediaStream([screenTrack]):null)}
   ui=createUI(AQ,api);
   return {
-    join,leave,inCall:()=>inCall,
+    join,leave,inCall:()=>inCall,recOn:()=>rec.on(),toggleRec:()=>api.toggleRec(),
     onMessage(p,who){
       const k=p.k;
       if(k==='chi'){if(inCall){raw('chere',{to:who.id});maybeOffer(who);if(rec.on())setTimeout(()=>raw('crec',{on:1}),800)}}
