@@ -16,6 +16,10 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 - Instagram ranks by keywords too: put 2-3 plain search words in the first caption line and on screen in the first seconds (e.g. "AI meeting notes", "brain teaser", "life hack").
 - Caption: line 1 = hook with keywords; line 2 = a question or challenge for comments; then the 5 hashtags. No emojis.
 
+## Posting schedule (Hassen, Dec 6): 4 videos a day at 5:17 AM, 8:17 AM, 12:17 PM, 8:17 PM Louisville time.
+SKIP: 2026-12-06 early (5:17) slot was already made and posted by hand ("One tap later", curiosity 3D product video). If today is 2026-12-06 and this is the 5:17 run, do nothing and stop.
+Curiosity rule for Marrow videos (Hassen): make people think "wait, what is this?" - show the real product doing something impressive (messy talk in, clean plan out) with little explanation, premium 3D look, lots of motion and sound effects, end on marrow.team. Use DESKTOP screenshots of the site (1280x800+), never phone-size.
+
 ## Voice: sound like a real person (Hassen, Dec 6)
 Piper ryan/lessac sound robotic. Use Kokoro (much more human) for every voiceover:
 ```
@@ -59,7 +63,7 @@ USE THIS EXACT SCRIPT (approved by Hassen). Voice lines (Kokoro speaker 6, speed
 Caption: "What did your team actually decide in that meeting?\nWhere do your meeting decisions end up? Marrow is free at marrow.team\n\n#meetings #teamwork #productivity #smallbusiness #aitools"
 ### 2026-12-06 lunch (12:17) - Mix=fun, Style=3d: "How deep is the ocean really?"
 Same scale-reveal energy as the Betelgeuse video but DESCENDING. Hook: "The ocean is deeper than you think." 3D dive with a depth meter: scuba diver depth, Burj Khalifa (828 m) underwater, Titanic wreck (~3,800 m), then Mount Everest (8,849 m) dropped into the Mariana Trench (Challenger Deep ~10,935 m) with ~2 km of water still above its peak. Verify every number with a web search first. Darkening water, particles, sonar pings, deep boom at the trench. End: "Would you go down there?" then the smart ending card: "Some things are hard to find. What your team decided shouldn't be. Marrow, free at marrow.team" (see "Fun videos: smart ending"). Hashtags e.g. #ocean #marianatrench #deepsea #sizecomparison #titanic.
-### 2026-12-06 night (19:17) - Mix=marrow, Style=3d: "Marrow in 3D"
+### 2026-12-06 night (20:17) - Mix=marrow, Style=3d: "Marrow in 3D"
 Hook: "This is what a meeting should leave behind." Real screenshots of Marrow (take them with Playwright from https://marrow.team/ : landing hero, the demo canvas via "Start a free meeting", the plan view, the Claude page marrow.team/claude.html) mapped onto floating 3D glass panels that fly past the camera with depth of field / glow: a call, notes, the plan building itself, asking Claude. Premium product-launch feel, upbeat music. End: "Free at marrow.team". Remove each entry from this section after posting it.
 
 ## Visual style rotation (Hassen: "stop making every video look the same")
