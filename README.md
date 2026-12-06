@@ -16,6 +16,14 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 - Instagram ranks by keywords too: put 2-3 plain search words in the first caption line and on screen in the first seconds (e.g. "AI meeting notes", "brain teaser", "life hack").
 - Caption: line 1 = hook with keywords; line 2 = a question or challenge for comments; then the 5 hashtags. No emojis.
 
+## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
+### 2026-12-06 morning (8:17) - Mix=marrow, Style=3d: "Where did that decision go?"
+Hook (first second, on screen + voice): "Your team decided something in that meeting. Where is it now?" 3D (three.js, see examples/styles/3d-space.html): glowing 3D cards ("Decided: price $49", "Sam: deck by Friday", "Client call Tuesday") float out of a stylized 3D meeting table, then drift apart and fall into darkness. Beat. The Marrow "m" orb (lime-green glossy sphere) appears and pulls the cards back, snapping them into a clean plan panel (Decided / Who does what / Blocking). Then a chat bubble: someone asks Claude "What did we promise the client?" and the answer appears. End card: "Marrow. Free at marrow.team". 20-26 s. Caption line 2 question e.g. "What gets lost after your meetings?". Never "notes taker".
+### 2026-12-06 lunch (12:17) - Mix=fun, Style=3d: "How deep is the ocean really?"
+Same scale-reveal energy as the Betelgeuse video but DESCENDING. Hook: "The ocean is deeper than you think." 3D dive with a depth meter: scuba diver depth, Burj Khalifa (828 m) underwater, Titanic wreck (~3,800 m), then Mount Everest (8,849 m) dropped into the Mariana Trench (Challenger Deep ~10,935 m) with ~2 km of water still above its peak. Verify every number with a web search first. Darkening water, particles, sonar pings, deep boom at the trench. End: "Would you go down there?" Only the @marrow.team watermark, no pitch. Hashtags e.g. #ocean #marianatrench #deepsea #sizecomparison #titanic.
+### 2026-12-06 night (19:17) - Mix=marrow, Style=3d: "Marrow in 3D"
+Hook: "This is what a meeting should leave behind." Real screenshots of Marrow (take them with Playwright from https://marrow.team/ : landing hero, the demo canvas via "Start a free meeting", the plan view, the Claude page marrow.team/claude.html) mapped onto floating 3D glass panels that fly past the camera with depth of field / glow: a call, notes, the plan building itself, asking Claude. Premium product-launch feel, upbeat music. End: "Free at marrow.team". Remove each entry from this section after posting it.
+
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
 1. sticker - colorful blobs + sticker text (head.part, examples/*.body.part). Max 1 in 4.
