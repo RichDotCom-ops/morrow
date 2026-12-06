@@ -176,3 +176,6 @@ h1,h2,h3,h4,.logo,.brand{font-family:var(--hf)}
 :root[data-theme="dark"] .ico-o.on .ico-b,:root[data-theme="dark"] .ico-o.on .ico-l{outline-color:#b6f36a}
 :root[data-theme="dark"] #s-ico-hint{color:#b6f36a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ico-o.on .ico-b,:root:not([data-theme="light"]) .ico-o.on .ico-l{outline-color:#b6f36a}:root:not([data-theme="light"]) #s-ico-hint{color:#b6f36a}}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font:400 13.5px/1.45 var(--bf);color:var(--mut);cursor:pointer;text-align:left}
+.agree input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#2f7648}
+.agree a{color:var(--g,#2f7648);font-weight:600}

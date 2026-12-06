@@ -5,7 +5,7 @@ function setMode(m){
   mode=m;var r=m==='reset';
   $('.tabs').style.display=r?'none':'flex';
   $('#t-login').className=m==='login'?'on':'';$('#t-signup').className=m==='signup'?'on':'';
-  $('#nmw').style.display=m==='signup'?'block':'none';
+  $('#nmw').style.display=m==='signup'?'block':'none';var agw=$('#agw');if(agw)agw.style.display=m==='signup'?'flex':'none';
   $('#emw').style.display=r?'none':'block';
   $('#forgot').style.display=m==='login'?'inline':'none';
   $('#a-go').textContent=r?'Set new password':m==='signup'?'Create account':'Log in';msg('');
@@ -22,11 +22,12 @@ $('#a-go').onclick=async function(){
   if(mode!=='reset'&&!/^\S+@\S+\.\S+$/.test(em)){msg('Enter a valid email.');return}
   if(pw.length<8){msg('Password needs at least 8 characters.');return}
   if(mode==='signup'&&!(/[A-Za-z]/.test(pw)&&/\d/.test(pw))){msg('Use both letters and numbers in your password.');return}
+  if(mode==='signup'&&$('#a-agree')&&!$('#a-agree').checked){msg('Please confirm you\'re 13 or older (16 in the EU/UK) and agree to the Terms.');return}
   if(Date.now()<lockUntil){msg('Too many tries. Wait '+Math.ceil((lockUntil-Date.now())/1000)+' seconds.');return}
   var lab=b.textContent;b.textContent='Please wait…';b.disabled=true;msg('');
   try{
     if(mode==='reset'){r=await sb.auth.updateUser({password:pw});if(!r.error){toast('Password updated');go('dash')}}
-    else if(mode==='signup'){r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:$('#a-name').value.trim()},emailRedirectTo:location.origin+location.pathname}});if(!r.error&&window.mtrack)mtrack('signup');if(!r.error&&!r.data.session){msg('Check your email to confirm your account, then log in.',1);b.disabled=false;b.textContent=lab;return}}
+    else if(mode==='signup'){r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:$('#a-name').value.trim(),agreed_at:new Date().toISOString()},emailRedirectTo:location.origin+location.pathname}});if(!r.error&&window.mtrack)mtrack('signup');if(!r.error&&!r.data.session){msg('Check your email to confirm your account, then log in.',1);b.disabled=false;b.textContent=lab;return}}
     else r=await sb.auth.signInWithPassword({email:em,password:pw});
   }catch(e){r={error:{message:'Network problem. Try again.'}}}
   b.disabled=false;b.textContent=lab;
