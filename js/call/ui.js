@@ -18,7 +18,7 @@ const ico=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColo
 export function createUI(AQ,api){
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   const box=el('div','');box.id='call';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','Call');
-  const head=el('div','call-h'),title=el('strong','','Call');
+  const head=el('div','call-h'),title=el('strong','','Meeting');
   const modes=el('div','call-m');
   const MODE_KEY='aq_callmode';let mode='float';
   try{const m=sessionStorage.getItem(MODE_KEY);if(m==='split'||m==='full')mode=m}catch{}
@@ -31,7 +31,8 @@ export function createUI(AQ,api){
   const sumb=el('button','cm sm2');sumb.type='button';sumb.title='Summarize the call with AI and post it to the chat';sumb.setAttribute('aria-label','Summarize call');sumb.innerHTML=ico('sum')+'<span>Summarize</span>';sumb.onclick=()=>api.summarize();
   const chb=el('button','cm');chb.type='button';chb.title='Open the chat';chb.setAttribute('aria-label','Chat');chb.innerHTML='<svg class="i"><use href="#i-chat"/></svg><span>Chat</span>';
   chb.onclick=()=>{const b=document.getElementById('chat-btn');if(b)b.click()};
-  tools.append(ccb,sumb,chb);
+  const aib=el('button','cm ai-l');aib.type='button';aib.title='Marrow AI listens to the meeting so it can write the plan. Tap to pause.';aib.setAttribute('aria-label','Marrow AI listening');aib.setAttribute('aria-pressed','false');aib.innerHTML='<i class="ai-dot" aria-hidden="true"></i><span>AI</span>';aib.onclick=()=>api.toggleListen();
+  tools.append(aib,ccb,sumb,chb);
   // collapse: shrink the meeting to a small bar so the document gets the whole screen (the call keeps going)
   let mini=false;try{mini=sessionStorage.getItem('aq_callmini')==='1'}catch{}
   const minb=el('button','cm cmin');minb.type='button';
@@ -114,6 +115,7 @@ apply()};
     clearTimeout(c.t);c.t=setTimeout(()=>{c.row.remove();capLines.delete(id);if(!capLines.size)ccBox.hidden=true},fin?5500:9000);
   }
   function clearCaptions(){capLines.forEach(c=>{clearTimeout(c.t);c.row.remove()});capLines.clear();ccBox.hidden=true}
+  function setListen(on){aib.classList.toggle('on',on);aib.setAttribute('aria-pressed',on?'true':'false');aib.title=on?'Marrow AI is listening. Tap to pause.':'Marrow AI is paused. Tap to let it listen.'}
   function setCC(on){ccShow=on;ccb.classList.toggle('on',on);ccb.setAttribute('aria-pressed',on?'true':'false');if(!on)clearCaptions()}
   function summaryBusy(b){sumb.disabled=b;sumb.classList.toggle('busy',b);sumb.querySelector('span').textContent=b?'Summarizing…':'Summarize'}
   let offerEl=null;
@@ -150,7 +152,7 @@ apply()};
     open(){box.hidden=false;loadW();apply();if(mode==='full'&&!mini&&box.requestFullscreen&&!document.fullscreenElement)box.requestFullscreen().catch(()=>{})},
     close(){box.hidden=true;grid.textContent='';tiles.clear();count();apply();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},
     isOpen:()=>!box.hidden,
-    setCaption,clearCaptions,setCC,summaryBusy,offerSummary,
+    setCaption,clearCaptions,setCC,setListen,summaryBusy,offerSummary,
     setLocal(id,name,color,stream){const t=tile(id,name+' (you)',color,true);if(stream&&t.v.srcObject!==stream)t.v.srcObject=stream},
     setStream(id,name,color,stream){const t=tile(id,name,color,false);if(t.v.srcObject!==stream)t.v.srcObject=stream;t.v.play&&t.v.play().catch(()=>{});
       const at=stream.getAudioTracks(),key=at.map(x=>x.id).join();

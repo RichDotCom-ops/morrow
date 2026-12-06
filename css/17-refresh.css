@@ -112,3 +112,7 @@ h1,h2,h3,h4,.logo,.brand{font-family:var(--hf)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dh-acts .dh-new{background:#17211b!important;color:#e5efe7!important;border-color:#2c3a30!important}}
 :root[data-theme="dark"] .dh-acts .dh-new{background:#17211b!important;color:#e5efe7!important;border-color:#2c3a30!important}
 .meet-btn svg{width:17px!important;height:17px!important}
+.cm.ai-l{width:auto;padding:0 9px;gap:6px;grid-auto-flow:column;font:700 12px var(--bf);white-space:nowrap;color:#cfe3d4}
+.cm.ai-l .ai-dot{width:8px;height:8px;border-radius:50%;background:#7c8a80}
+.cm.ai-l.on{background:#1f5a34;color:#e9ffd6}
+.cm.ai-l.on .ai-dot{background:#7ee08a;box-shadow:0 0 0 0 rgba(126,224,138,.6);animation:hkp 1.6s infinite}

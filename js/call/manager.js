@@ -9,7 +9,7 @@ export function createCall(AQ){
   const H=AQ.hooks,peers=new Map(),names=new Map();
   let local=null,screenTrack=null,camTrack=null,inCall=false,ui;
   // captions + transcript (kept only in memory, for the summary)
-  let relaysAt=0,ccOn=false,caps=null,lastInterim=0,transcript=[],summarized=false,summarizing=false;
+  let relaysAt=0,ccOn=false,listenOn=false,caps=null,lastInterim=0,transcript=[],summarized=false,summarizing=false;
   const MAX_LINES=500;
   const words=()=>transcript.reduce((n,l)=>n+l.t.split(/\s+/).length,0);
   function addLine(id,name,color,t){
@@ -21,29 +21,29 @@ export function createCall(AQ){
     const onText=(t,fin)=>{
       const m=me(),k=myKey();
       t=t.slice(0,300);
-      ui.setCaption(k,m.name,m.color,t,fin);
+      if(ccOn)ui.setCaption(k,m.name,m.color,t,fin);
       if(fin){addLine(k,m.name,m.color,t);raw('cap',{t,fin:1})}
       else if(Date.now()-lastInterim>350){lastInterim=Date.now();raw('cap',{t,fin:0})}
     };
     const useServer=()=>{
       if(!(local&&local.stream)||!window.MediaRecorder){AQ.toast('This browser cannot caption your voice. You will still see everyone else\'s captions.');return false}
       if(caps)caps.stop();
-      caps=createServerCaptions(AQ,{stream:local.stream,onText,onError:()=>{ccOn=false;ui.setCC(false);AQ.toast('Captions could not reach the speech service.')}});
+      caps=createServerCaptions(AQ,{stream:local.stream,onText,onError:()=>{listenOn=false;ui.setListen(false);if(ccOn){ccOn=false;ui.setCC(false)}AQ.toast('Marrow AI could not reach the speech service. Tap AI to try again.')}});
       return caps.start();
     };
     if(!captionsSupported())return useServer();
     if(!caps)caps=createCaptions({
       onText,
       onError:why=>{
-        if(why==='network'&&ccOn){useServer();return}  // browser speech service unreachable: transcribe on our server instead
-        ccOn=false;ui.setCC(false);AQ.toast(why==='blocked'?'Microphone access for captions was blocked.':'Captions lost their connection to the speech service.');
+        if(why==='network'&&listenOn){useServer();return}  // browser speech service unreachable: transcribe on our server instead
+        listenOn=false;ui.setListen(false);if(ccOn){ccOn=false;ui.setCC(false)}AQ.toast(why==='blocked'?'Microphone access for Marrow AI was blocked.':'Marrow AI lost its connection to the speech service. Tap AI to try again.');
       }
     });
     return caps.start();
   }
   async function summarize(auto){
     if(summarizing)return;
-    if(words()<20){AQ.toast(ccOn||transcript.length?'Not enough captions yet. Keep talking, then try again.':'Turn on captions (CC) so Marrow can hear the call.');return}
+    if(words()<20){AQ.toast(listenOn||transcript.length?'Marrow has not heard enough yet. Keep talking, then try again.':'Turn on AI so Marrow can hear the meeting.');return}
     if(!(H.liveSummary)){AQ.toast('Summaries need a live session.');return}
     summarizing=true;ui.summaryBusy(true);
     try{
@@ -135,12 +135,18 @@ export function createCall(AQ){
     if(!relaysAt||Date.now()-relaysAt>3e6){relaysAt=Date.now();await fetch(AQ.cfg.stt.replace('aveniq-stt','aveniq-turn'),{method:'POST',headers:{'Content-Type':'application/json',apikey:AQ.cfg.key,Authorization:'Bearer '+AQ.cfg.key},body:'{}',signal:AbortSignal.timeout?AbortSignal.timeout(4000):undefined}).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.iceServers))setRelays(j.iceServers)}).catch(()=>{relaysAt=0})}
     inCall=true;transcript=[];summarized=false;ui.open();
     const m=me();ui.setLocal(myKey(),m.name,m.color,local.stream);announce();
+    // Marrow AI listens from the start, so nobody has to turn captions on first. CC only shows the words on screen.
+    listenOn=true;ui.setListen(true);startCaps();
+    let seenAi=false;try{seenAi=sessionStorage.getItem('aq_ai_note')==='1'}catch{}
+    if(!seenAi){AQ.toast('Marrow AI is listening so it can write your plan. Tap AI to pause it.');try{sessionStorage.setItem('aq_ai_note','1')}catch{}}
     raw('chi',{});if(H.liveEvent)H.liveEvent('joined the call');
+    // first one in: Marrow says hi in the chat so everyone knows it is listening
+    setTimeout(()=>{if(inCall&&listenOn&&!peers.size&&!relay.size&&H.liveSummary)H.liveSummary('Meeting started. I\'m listening.\nWhen you\'re done, I\'ll turn it into a plan. Need something during the meeting? Type @marrow, like "@marrow summarize what we decided so far".')},2500);
   }
   function leave(tell=true){
     if(!inCall)return;
     inCall=false;
-    if(caps){caps.stop()}ccOn=false;ui.setCC(false);ui.clearCaptions();
+    if(caps){caps.stop();caps=null}ccOn=false;listenOn=false;ui.setCC(false);ui.setListen(false);ui.clearCaptions();
     const offer=tell&&!summarized&&words()>=40&&H.liveSummary;
     if(tell)raw('cbye',{});
     peers.forEach(p=>p.close());peers.clear();
@@ -168,11 +174,13 @@ export function createCall(AQ){
     toggleCaptions(){
       if(!inCall)return;
       ccOn=!ccOn;ui.setCC(ccOn);
-      if(ccOn){
-        let seen=false;try{seen=sessionStorage.getItem('aq_cc_note')==='1'}catch{}
-        if(!seen){AQ.toast('Captions on. Your browser turns your voice into text and shares the words with this call.');try{sessionStorage.setItem('aq_cc_note','1')}catch{}}
-        startCaps();
-      }else{if(caps)caps.stop();caps=null;ui.clearCaptions()}
+      if(ccOn){if(!listenOn){listenOn=true;ui.setListen(true);startCaps()}}
+      else ui.clearCaptions();
+    },
+    toggleListen(){
+      if(!inCall)return;
+      if(listenOn){listenOn=false;ui.setListen(false);if(caps){caps.stop();caps=null}AQ.toast('Marrow AI paused. It is not hearing you now.')}
+      else{listenOn=true;ui.setListen(true);startCaps();AQ.toast('Marrow AI is listening again.')}
     },
     summarize:()=>summarize(false),
     leave:()=>leave(true)
