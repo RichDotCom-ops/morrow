@@ -3,7 +3,7 @@ import postgres from "npm:postgres@3.4.4";
 
 // Hands the browser short-lived relay (TURN) credentials so calls connect on phone data and strict office networks.
 // Uses Metered (metered.ca, free tier). Secrets: env or rows in aveniq_cv_secrets named metered_app (the subdomain) and metered_key.
-const ALLOW = ["https://richdotcom-ops.github.io", "http://localhost:3000", "http://localhost:5173", "http://127.0.0.1:5500"];
+const ALLOW = ["https://richdotcom-ops.github.io", "https://marrow.team", "https://www.marrow.team", "http://localhost:3000", "http://localhost:5173", "http://127.0.0.1:5500"];
 const cors = (o: string) => ({ "Access-Control-Allow-Origin": o, "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" });
 const json = (b: unknown, s: number, o: string) => new Response(JSON.stringify(b), { status: s, headers: { ...cors(o), "Content-Type": "application/json" } });
 let cache: { at: number; servers: unknown[] } | null = null;
