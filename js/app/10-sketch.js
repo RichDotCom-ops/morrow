@@ -8,7 +8,7 @@ function ink(){return getComputedStyle(document.documentElement).getPropertyValu
 function wrap(t,x,y,w,lh){var s=toStr(t);var ws=s.split(' '),l='',ls=[];ws.forEach(function(wd){var n=l?l+' '+wd:wd;if(cx.measureText(n).width>w&&l){ls.push(l);l=wd}else l=n});ls.push(l);ls.forEach(function(s,i){cx.fillText(s,x,y+i*lh)})}
 function one(o){
   if(!o||typeof o!=='object')return;
-  var c=inkc||ink();cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=o.wd||2.5;cx.lineCap='round';cx.lineJoin='round';cx.font='600 14px Inter,sans-serif';cx.textAlign='center';cx.textBaseline='middle';
+  var c=inkc||ink();cx.strokeStyle=c;cx.fillStyle=c;cx.lineWidth=o.wd||2.5;cx.lineCap='round';cx.lineJoin='round';cx.font='600 14px Geist,Inter,sans-serif';cx.textAlign='center';cx.textBaseline='middle';
   if(o.t==='pen'&&Array.isArray(o.p)){cx.beginPath();o.p.forEach(function(p,i){i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.stroke()}
   else if(o.t==='box'){cx.beginPath();cx.roundRect?cx.roundRect(o.x,o.y,o.w,o.h,8):cx.rect(o.x,o.y,o.w,o.h);cx.stroke();if(o.l)wrap(o.l,o.x+o.w/2,o.y+o.h/2,Math.abs(o.w)-12,17)}
   else if(o.t==='circ'){cx.beginPath();cx.ellipse(o.x+o.w/2,o.y+o.h/2,Math.abs(o.w/2),Math.abs(o.h/2),0,0,7);cx.stroke();if(o.l)wrap(o.l,o.x+o.w/2,o.y+o.h/2,Math.abs(o.w)*.7,17)}

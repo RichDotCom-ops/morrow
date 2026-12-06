@@ -21,7 +21,7 @@ export function createCursors(AQ,send,me){
       if(now-p.t>6000)return;
       const x=p.x*v.vs+v.vx,y=p.y*v.vs+v.vy;
       cx.fillStyle=p.color;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,y+17);cx.lineTo(x+5,y+13);cx.lineTo(x+10,y+22);cx.lineTo(x+13,y+20);cx.lineTo(x+8,y+12);cx.lineTo(x+14,y+12);cx.closePath();cx.fill();
-      cx.font='600 11px Inter,sans-serif';const w=cx.measureText(p.name).width+12;
+      cx.font='600 11px Geist,Inter,sans-serif';const w=cx.measureText(p.name).width+12;
       cx.fillRect(x+12,y+20,w,18);cx.fillStyle='#fff';cx.textBaseline='middle';cx.textAlign='left';cx.fillText(p.name,x+18,y+29);
     });
     cx.restore();

@@ -130,7 +130,7 @@ apply()};
     let t=tiles.get(id);if(t)return t;
     const root=el('div','tile'),v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.muted=true;
     const av=el('div','av',(name||'?').trim().charAt(0).toUpperCase());av.style.background=color||'#16803c';
-    const nm=el('span','nm',name||'Guest'),flag=el('span','fl'),conn=el('span','cn');conn.style.cssText='position:absolute;left:8px;top:8px;font:600 11px Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:3px 8px;z-index:2';conn.hidden=true;
+    const nm=el('span','nm',name||'Guest'),flag=el('span','fl'),conn=el('span','cn');conn.style.cssText='position:absolute;left:8px;top:8px;font:600 11px Geist,Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:3px 8px;z-index:2';conn.hidden=true;
     const au=document.createElement('audio');au.autoplay=true;if(muted)au.muted=true;
     root.append(v,au,av,nm,flag,conn);grid.appendChild(root);
     root.title='Click to spotlight';root.onclick=()=>root.classList.toggle('spot');
@@ -138,7 +138,7 @@ apply()};
   }
   const pending=new Set();
   const unlock=el('button','tap','Tap to turn on sound');unlock.type='button';unlock.hidden=true;
-  unlock.style.cssText='position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:#16803c;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 13px Inter,sans-serif;cursor:pointer';
+  unlock.style.cssText='position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;background:#16803c;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 13px Geist,Inter,sans-serif;cursor:pointer';
   unlock.onclick=()=>{[...pending].forEach(playAudio)};
   box.appendChild(unlock);
   function playAudio(t){

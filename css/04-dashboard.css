@@ -1,4 +1,4 @@
-.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:99px;padding:8px 14px;font:600 13px var(--bf);cursor:pointer;min-height:36px}
 .chip:hover{border-color:var(--g)}
 .mic-live{font-size:12px;color:var(--r);font-weight:600;margin-left:4px}
 #cv-zoom{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--soft)}
@@ -12,7 +12,7 @@
 body.fs-open{overflow:hidden}
 #presence{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));right:16px;z-index:35;display:flex;align-items:center;gap:8px;pointer-events:none}
 #presence .stack{display:flex;flex-direction:row-reverse;pointer-events:auto}
-#presence .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px "Plus Jakarta Sans";text-transform:uppercase;letter-spacing:.5px;border:2px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);margin-left:-8px;position:relative;transition:transform .15s}
+#presence .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px var(--bf);text-transform:uppercase;letter-spacing:.5px;border:2px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);margin-left:-8px;position:relative;transition:transform .15s}
 #presence .av:first-child{margin-left:0}
 #presence .av:hover{transform:translateY(-2px);z-index:2}
 #presence .av .dot{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:var(--g2);border:2px solid var(--card)}

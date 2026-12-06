@@ -260,7 +260,7 @@ body.call-split #presence{display:none}
 /* share dialog */
 .shr .shr-ppl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
 .shr .shr-p{display:flex;align-items:center;gap:10px;min-height:44px}
-.shr .shr-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Inter,sans-serif;flex:none}
+.shr .shr-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px var(--bf);flex:none}
 .shr .shr-n{flex:1;min-width:0;display:flex;flex-direction:column}
 .shr .shr-n b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shr .shr-n small{color:var(--mut);font-size:12px}

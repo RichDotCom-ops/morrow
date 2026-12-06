@@ -30,7 +30,7 @@
   .z.act{display:flex}
   .z.fs{display:flex;height:100dvh}
   #tabbar{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:var(--bg)}
-  #tabbar button{border:0;background:transparent;color:var(--mut);font:600 12px "Plus Jakarta Sans",sans-serif;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;cursor:pointer}
+  #tabbar button{border:0;background:transparent;color:var(--mut);font:600 12px var(--bf);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;cursor:pointer}
   #tabbar button span{font-size:21px;line-height:1}
   #tabbar button.on{color:var(--g);background:var(--soft)}
   #tabbar .go{background:var(--g);color:#fff}

@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
 <meta name="description" content="Connect Marrow to Claude and ask about your team meetings: what was decided, who does what, deadlines and blockers.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/legal.css">
 <link rel="stylesheet" href="css/oauth.css">
 </head>
@@ -18,7 +18,7 @@
 <h1>Use Marrow in Claude</h1>
 <p class="lead">Connect Marrow to Claude and ask about your team's meetings in plain words. Claude reads your Marrow meetings and answers from what was actually said.</p>
 
-<h2>What you can ask</h2>
+<h2 class="h-wi"><span class="h-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>What you can ask</h2>
 <ul>
 <li>"What did we decide in yesterday's client sync?"</li>
 <li>"What's on my plate from this week's meetings?"</li>
@@ -26,7 +26,7 @@
 <li>"Turn Monday's meeting into a follow-up email for the client."</li>
 </ul>
 
-<h2>Connect it (2 minutes)</h2>
+<h2 class="h-wi"><span class="h-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg></span>Connect it (2 minutes)</h2>
 <ol>
 <li>In Claude, open <strong>Settings → Connectors</strong> and choose <strong>Add custom connector</strong>.</li>
 <li>Name it <strong>Marrow</strong> and paste this URL:<br><code>https://lgqqfnxpvefjwcqyvmxw.supabase.co/functions/v1/marrow-mcp</code></li>
@@ -35,7 +35,7 @@
 </ol>
 <p>Custom connectors depend on your Claude plan and, for Team and Enterprise, on your admin. Any app that supports remote MCP servers can use the same URL.</p>
 
-<h2>What Claude can see</h2>
+<h2 class="h-wi"><span class="h-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>What Claude can see</h2>
 <ul>
 <li>Only the meetings in the Marrow account you log in with.</li>
 <li>Meeting titles, notes and transcripts, decisions, tasks with owners and due dates, blockers and comments.</li>

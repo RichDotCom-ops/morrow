@@ -1,6 +1,6 @@
 // Page layout: font/size choices, headings outline, word count, paper-style page view.
 const AQ=window.AQ;
-const FONTS={Inter:'Inter,system-ui,sans-serif','Plus Jakarta':'"Plus Jakarta Sans",Inter,sans-serif',Serif:'Georgia,"Times New Roman",serif',Mono:'ui-monospace,Menlo,Consolas,monospace',Handwriting:'"Segoe Print","Bradley Hand",cursive'};
+const FONTS={Geist:'Geist,Inter,system-ui,sans-serif',Inter:'Inter,system-ui,sans-serif','Plus Jakarta':'"Plus Jakarta Sans",Inter,sans-serif',Bricolage:'"Bricolage Grotesque",Inter,sans-serif',Serif:'Georgia,"Times New Roman",serif',Mono:'ui-monospace,Menlo,Consolas,monospace',Handwriting:'"Segoe Print","Bradley Hand",cursive'};
 const SIZES=[13,14,15,16,18,20,22,24];
 const KEY='aq_page';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
@@ -10,7 +10,7 @@ function init(){
   if(!notes||!tpls||!app||notes.dataset.pg)return;
   notes.dataset.pg='1';
   const zone=notes.parentNode;
-  const prefs=Object.assign({font:'Inter',size:15,outline:false,page:false},load());
+  const prefs=Object.assign({font:'Geist',size:15,outline:false,page:false},load());
   const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   const bar=mk('div','pgbar');
   const fs=mk('select','pgsel');fs.title='Font';fs.setAttribute('aria-label','Font');
@@ -45,7 +45,7 @@ function init(){
     if(!n)side.appendChild(mk('p','empty muted','Start a line with # or ## to build an outline.'));
   }
   function apply(){
-    notes.style.fontFamily=FONTS[prefs.font]||FONTS.Inter;notes.style.fontSize=prefs.size+'px';
+    notes.style.fontFamily=FONTS[prefs.font]||FONTS.Geist;notes.style.fontSize=prefs.size+'px';
     fs.value=prefs.font;ss.value=prefs.size;
     side.classList.toggle('show',!!prefs.outline);ob.classList.toggle('on',!!prefs.outline);
     app.classList.toggle('ws-doc',!!prefs.page);pb.classList.toggle('on',!!prefs.page);

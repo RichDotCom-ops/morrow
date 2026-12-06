@@ -1,7 +1,8 @@
+:root{--hf:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;--bf:"Geist",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .cc-card{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:18px;margin:18px 0 22px}
 .cc-card.scard{margin:0 0 14px}
 .cc-top{display:flex;gap:14px;align-items:flex-start}
-.cc-logo{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#b6f36a;color:#0e2415;font:800 26px/1 Manrope,sans-serif}
+.cc-logo{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#b6f36a;color:#0e2415;font:800 26px/1 var(--hf)}
 .cc-h{margin:2px 0 4px}.cc-p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
 .cc-row{display:flex;gap:8px;margin:14px 0 8px}.cc-row .in{flex:1;min-width:0;font:500 13px ui-monospace,Menlo,monospace;margin:0}
 .cc-copy{white-space:nowrap;margin:0}.cc-copy.ok{background:#16803c}
