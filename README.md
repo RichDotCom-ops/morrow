@@ -54,8 +54,8 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-06 morning (8:17) - Mix=marrow, Style=3d, voice Michael: "Where did that decision go?"
-USE THIS EXACT SCRIPT (approved by Hassen). Voice lines (Kokoro speaker 6, speed 1.0, natural):
+### 2026-12-06 morning (8:17) - Mix=marrow, Style=3d, voice = Earth video voice (Piper ryan 0.95): "Where did that decision go?"
+USE THIS EXACT SCRIPT (approved by Hassen). Voice lines (Piper ryan + pitch 0.95, the Earth video voice):
 1. "You just had a great meeting. Quick question... what did you actually decide?"   [3D: dark room, a glowing meeting table; big on-screen text "WHAT DID YOU DECIDE?" slams in at 0.3 s]
 2. "Monday's call. Three big decisions. Sam's doing the deck. The client wants it Friday."   [three glowing 3D cards rise from the table: "Decided: launch Jan 15", "Sam: deck by Friday", "Client: wants it Friday"]
 3. "By Wednesday? Gone. Nobody remembers who said what."   [cards crack and drift apart, falling into darkness; "WEDNESDAY" label; low boom]
