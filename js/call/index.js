@@ -5,7 +5,7 @@ if(AQ&&AQ.hooks){
   const btn=AQ.$('#call-btn'),call=createCall(AQ);
   if(btn){
     // always visible so people can find it; starting a call with nobody else starts a live session and copies the invite link
-    const sync=()=>{btn.hidden=false;btn.classList.toggle('live-on',call.inCall());const t=document.getElementById('call-t');if(t)t.textContent=call.inCall()?'Leave call':'Call'};
+    const sync=()=>{btn.hidden=false;btn.classList.toggle('live-on',call.inCall());const t=document.getElementById('call-t');if(t)t.textContent=call.inCall()?'End meeting':'Start meeting'};
     AQ.hooks.callActive=on=>{if(!on)call.leave(false);sync()};
     AQ.hooks.callMessage=(p,who)=>call.onMessage(p,who);
     btn.addEventListener('click',()=>{
