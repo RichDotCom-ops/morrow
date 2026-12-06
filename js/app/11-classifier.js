@@ -56,7 +56,7 @@ function aiUpgrade(raw,shapes,flows,old,q){
   }
   var why='',lim='';
   call().then(function(j){if(j&&j.ok&&j.plan)return j;why=j&&(j.error||j.message)?toStr(j.error||j.message):'';if(j&&j.error==='limit'){lim=toStr(j.msg);return j}if(j&&(j._s===429||j._s>=500||!j._s))return new Promise(function(res){setTimeout(res,1800)}).then(call);return j})
-  .then(function(j){if(!j||!j.ok||!j.plan){if(lim)why='';else if(j&&j._s===429)why='daily AI limit reached';else if(j&&(j.error||j.message))why=toStr(j.error||j.message);throw 0}if(snap!==$('#notes').value+'|'+objs.length)return;var pb=window.__planBefore||planSnap();cur.plan=keepListItems(mergePlans(sanitizePlan(j.plan),cur.plan));rp();persist();if(!q)toast('Plan organized with AI','Undo',planUndo(pb))})
+  .then(function(j){if(!j||!j.ok||!j.plan){if(lim)why='';else if(j&&j._s===429)why='daily AI limit reached';else if(j&&(j.error||j.message))why=toStr(j.error||j.message);throw 0}if(snap!==$('#notes').value+'|'+objs.length)return;var pb=window.__planBefore||planSnap();cur.plan=keepListItems(mergePlans(sanitizePlan(j.plan),cur.plan));rp();persist();if(!q&&window.planSketchAuto)setTimeout(planSketchAuto,300);if(!q)toast('Plan organized with AI','Undo',planUndo(pb))})
   .catch(function(){if(lim){toast(lim);return}if(!q)toast('AI did not answer'+(why?' ('+why.slice(0,60)+')':'')+'. Showing the quick plan.')})
   .then(function(){organizing=false;btn.disabled=false;btn.classList.remove('busy')});
 }
