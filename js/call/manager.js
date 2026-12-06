@@ -1,7 +1,7 @@
 // Mesh call: everyone connects directly to everyone else. Signals travel over the live room channel.
 import {createPeer,setRelays,hasRelays} from './peer.js';
 import {createUI} from './ui.js';
-import {createSender,createPlayer,audioCtx} from './wsaudio.js';
+import {createSender,createPlayer,audioCtx,canOpus} from './wsaudio.js';
 import {createFrameSender,createFrameView} from './wsvideo.js';
 import {createCaptions,createServerCaptions,captionsSupported} from './captions.js';
 import {createRecorder} from './recorder.js';
@@ -85,14 +85,14 @@ export function createCall(AQ){
   const myKey=()=>H.liveKey&&H.liveKey();
   const raw=(k,d)=>H.liveSend&&H.liveSend(k,d);
   const me=()=>H.liveMe?H.liveMe():{name:'You',color:'#16803c'};
-  function announce(to){raw('cstate',Object.assign({to},state()));ui.buttons(state());ui.setState(myKey(),state())}
+  function announce(to){raw('cstate',Object.assign({to},state(),{op:canOpus()?1:0}));ui.buttons(state());ui.setState(myKey(),state())}
   function videoTrack(){return camTrack||null}
-  const remoteScreens=new Map(),remoteState=new Map();
+  const remoteScreens=new Map(),remoteState=new Map(),remoteOpus=new Map();
   const joinedSound=new Set(),slow=new Map();
   // When a direct connection is blocked (different networks), audio goes through the live room instead.
   const relay=new Set(),players=new Map(),views=new Map();let sender=null,relayNote=false,fsCam=null,fsScr=null;
   function ensureSender(){
-    if(!sender&&relay.size&&local)sender=createSender(local.stream,d=>raw('aud',{d}),()=>!!(local&&local.audio&&local.audio.enabled));
+    if(!sender&&relay.size&&local)sender=createSender(local.stream,(d,c)=>raw('aud',c==='o'?{d,c}:{d}),()=>!!(local&&local.audio&&local.audio.enabled),()=>canOpus()&&[...relay].every(id=>remoteOpus.get(id)===true));
     // camera / screen snapshots only while someone is on the room route
     const want=relay.size>0;
     if(want&&camTrack&&!fsCam)fsCam=createFrameSender(camTrack,'cam',d=>raw('vf',{s:0,d}));
@@ -108,6 +108,7 @@ export function createCall(AQ){
     const p=peers.get(id);if(p){p.close();peers.delete(id)}
     remoteScreens.delete(id);ui.setScreen(id,'','',null);
     if(tell)raw('crelay',{to:id});
+    announce(id); // tell them again whether we can play Opus, so both sides pick the best sound
     if(!players.has(id)){const pl=createPlayer();players.set(id,pl);if(rec.on())rec.addNode(pl.node)}
     audioCtx();ensureSender();ui.setConn(id,'relay');
     if(!joinedSound.has(id)){joinedSound.add(id);if(AQ.sound)AQ.sound('join')}
@@ -130,7 +131,7 @@ export function createCall(AQ){
     slow.set(who.id,setTimeout(()=>{slow.delete(who.id);if(peers.get(who.id)===peer)goRelay(who.id,true)},hasRelays()?12000:6000));
     return peer;
   }
-  function drop(id){peerStreams.delete(id);if(ui&&ui.setRemoteRec)ui.setRemoteRec(id,false);const sl=slow.get(id);if(sl){clearTimeout(sl);slow.delete(id)}relay.delete(id);const pl=players.get(id);if(pl){pl.stop();players.delete(id)}stopViews(id);remoteScreens.delete(id);remoteState.delete(id);if(!relay.size&&sender){sender.stop();sender=null}ensureSender();joinedSound.delete(id);if(AQ.sound)AQ.sound('leave');const p=peers.get(id);if(p){p.close();peers.delete(id)}ui.drop(id)}
+  function drop(id){peerStreams.delete(id);if(ui&&ui.setRemoteRec)ui.setRemoteRec(id,false);const sl=slow.get(id);if(sl){clearTimeout(sl);slow.delete(id)}relay.delete(id);const pl=players.get(id);if(pl){pl.stop();players.delete(id)}stopViews(id);remoteScreens.delete(id);remoteState.delete(id);remoteOpus.delete(id);if(!relay.size&&sender){sender.stop();sender=null}ensureSender();joinedSound.delete(id);if(AQ.sound)AQ.sound('leave');const p=peers.get(id);if(p){p.close();peers.delete(id)}ui.drop(id)}
   function maybeOffer(who){
     if(!inCall||peers.has(who.id)||relay.has(who.id))return;
     if(String(myKey())<String(who.id)){const p=connectTo(who,true);p.offer().catch(()=>drop(who.id));announce(who.id)} // lower key starts, so two people never both offer
@@ -233,7 +234,7 @@ export function createCall(AQ){
         const peer=connectTo(who);peer.onSignal(d).catch(()=>{});
         if(d.t==='offer')announce(who.id);
       }
-      else if(k==='cstate'){if(p.to&&p.to!==myKey())return;if(inCall&&(peers.has(who.id)||relay.has(who.id))){const st={mic:p.mic!==false,cam:!!p.cam,share:!!p.share};remoteState.set(who.id,st);ui.setState(who.id,st);ui.setScreen(who.id,who.name,who.color,st.share?remoteScreens.get(who.id)||null:null)}}
+      else if(k==='cstate'){if(p.to&&p.to!==myKey())return;if(inCall&&(p.op===1||p.op===0))remoteOpus.set(who.id,p.op===1);if(inCall&&(peers.has(who.id)||relay.has(who.id))){const st={mic:p.mic!==false,cam:!!p.cam,share:!!p.share};remoteState.set(who.id,st);ui.setState(who.id,st);ui.setScreen(who.id,who.name,who.color,st.share?remoteScreens.get(who.id)||null:null)}}
       else if(k==='cap'){
         if(!inCall||typeof p.t!=='string')return;
         const t=clip(p.t,300).trim();if(!t)return;
@@ -242,7 +243,7 @@ export function createCall(AQ){
       }
       else if(k==='crelay'){if(p.to===myKey())goRelay(who.id,false)}
       else if(k==='vf'){if(inCall&&relay.has(who.id)&&(p.s===0||p.s===1)){view(who.id,p.s).push(p.d);if(p.s===1){const st=remoteState.get(who.id);if(st&&st.share)ui.setScreen(who.id,who.name,who.color,remoteScreens.get(who.id))}}}
-      else if(k==='aud'){if(inCall&&relay.has(who.id)){const pl=players.get(who.id);if(pl)pl.push(p.d)}}
+      else if(k==='aud'){if(inCall&&relay.has(who.id)){const pl=players.get(who.id);if(pl)pl.push(p.d,p.c==='o'?'o':'m')}}
       else if(k==='crec'){if(inCall){ui.setRemoteRec(who.id,p.on===1);AQ.toast(who.name+(p.on===1?' started recording this meeting.':' stopped recording.'))}}
       else if(k==='cbye')drop(who.id);
     }
