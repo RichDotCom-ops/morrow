@@ -16,6 +16,28 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 - Instagram ranks by keywords too: put 2-3 plain search words in the first caption line and on screen in the first seconds (e.g. "AI meeting notes", "brain teaser", "life hack").
 - Caption: line 1 = hook with keywords; line 2 = a question or challenge for comments; then the 5 hashtags. No emojis.
 
+## Voice: sound like a real person (Hassen, Dec 6)
+Piper ryan/lessac sound robotic. Use Kokoro (much more human) for every voiceover:
+```
+pip install "sherpa-onnx==1.10.46" --break-system-packages   # newer versions need a lexicon for this model
+curl -sL -o k.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2 && tar xjf k.tar.bz2   # ~320 MB, from GitHub
+python3 tts/kokoro.py "line text" 6 v0.wav 1.0     # args: text, speaker id, out wav, speed. Writes 24 kHz mono.
+```
+Speaker ids: 6 am_michael (default, warm US male), 5 am_adam, 9 bm_george (British), 1 af_bella, 3 af_sarah. Edit tts/kokoro.py's model path (kokoro-en-v0_19/) to wherever you extracted it.
+Write lines the way a person talks: contractions, short sentences, a question now and then ("And Jupiter? Eleven Earths fit across it."). Do NOT pitch-shift Kokoro. Voice line wavs are 24 kHz: snd scripts must resample when loading (ffmpeg -ar). Still no echo/reverb.
+
+## 3D topic variety (not just space)
+Hassen: "make sure it's not just space... 3D but nice and watchable stuff people will actually watch". Never two space videos in a row; rotate themes. Ideas (verify every number):
+- Ocean depth dive (Burj Khalifa, Titanic ~3,800 m, Everest in the Mariana Trench)
+- Deepest hole humans dug (Kola Superdeep Borehole ~12.2 km) vs Everest / ocean
+- Biggest animals ever side by side (human, elephant, T. rex, megalodon estimates, blue whale)
+- Fastest things race (cheetah, F1 car, jet, bullet, Earth's orbit, light)
+- Tallest buildings stacked (house, Statue of Liberty, Eiffel Tower, Burj Khalifa, Jeddah Tower plan)
+- Tsunami and wave heights vs buildings; volcano/eruption scale
+- Oddly satisfying 3D: marble runs, domino chain reactions (dominoes got 1,185 views), perfect-fit puzzles, color sorting
+- Inside things: zoom from your hand down to a cell, DNA, an atom
+- "What if" scenarios with a reveal (all 8 billion people stood together: how much space)
+
 ## Fun videos: smart ending (Hassen's rule, Dec 6)
 Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card that ties the topic to Marrow with a clever twist, spoken + on screen, then "marrow.team" (and "Free for teams"). The line must connect to the video's topic, not be a generic ad. Examples:
 - Space scale: "The universe is huge. Your team's to-do list shouldn't feel like it. Marrow, free at marrow.team"
@@ -90,7 +112,7 @@ pip install piper-tts --break-system-packages   # if `piper` missing
 ```
 1. Write `tts.txt` (one voice line per row; say "Marrow dot team" for the URL) and `lines2.txt` (same lines as shown in captions, e.g. `marrow.team`).
 2. Voices (Piper):
-   - ryan (male, 22050 Hz): `voices/en-us-ryan-medium.onnx`
+   - (old, robotic; prefer Kokoro, see "Voice: sound like a real person") ryan (male, 22050 Hz): `voices/en-us-ryan-medium.onnx`
    - lessac (female, 16000 Hz): `voices/en-us-lessac-medium.onnx`
    - `echo "$line" | piper -m voices/en-us-ryan-medium.onnx --length_scale 1.02 -f r$i.wav`
    - optional pitch: `ffmpeg -i r$i.wav -af "asetrate=SR*P,aresample=SR,atempo=1/P" v$i.wav` (SR = voice's real rate, P e.g. 0.97). Output must be v0.wav, v1.wav, ...
