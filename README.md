@@ -36,7 +36,7 @@ Write lines the way a person talks: contractions, short sentences, a question no
 
 ## 3D topic variety (not just space)
 Hassen: "make sure it's not just space... 3D but nice and watchable stuff people will actually watch". Never two space videos in a row; rotate themes.
-Hassen LOVED the ocean depth dive (Dec 6 lunch, "it really good"): use it as the model for fun videos: a 3D journey with a live meter (depth/height/size counter), real objects for scale (diver, Burj Khalifa, Titanic, Everest), a big final reveal, and a question at the end. Ideas (verify every number):
+Hassen LOVED the ocean depth dive (Dec 6 lunch, "it really good"; "I want this style but different subject"): use it as the model for fun videos: a 3D journey with a live meter (depth/height/size counter), real objects for scale (diver, Burj Khalifa, Titanic, Everest), a big final reveal, and a question at the end. Ideas (verify every number):
 - Ocean depth dive (Burj Khalifa, Titanic ~3,800 m, Everest in the Mariana Trench)
 - Deepest hole humans dug (Kola Superdeep Borehole ~12.2 km) vs Everest / ocean
 - Biggest animals ever side by side (human, elephant, T. rex, megalodon estimates, blue whale)
@@ -69,6 +69,12 @@ SCRIPT (voice lines / on-screen):
 7. End card 2 s: "A meeting room with a memory" + "Free at marrow.team". VO: "Free at marrow.team."
 CAPTION: line 1 "What if Claude and Miro were one app? An AI meeting whiteboard that draws your plan while you talk" / line 2 "What would you use it for first? Free at marrow.team" / hashtags: #claudeai #miro #whiteboard #aitools #productivity
 Remove each entry from this section after posting it.
+
+### 2026-12-07 early (5:17) - Mix=fun, Style=3d "scale journey" (same format as the ocean dive, Hassen: "this style but different subject")
+"How high is space really?" Camera rides UP from the ground with a live ALTITUDE meter counting in the corner (meters + feet): skydivers jump (~4 km), Everest summit (8,849 m), passenger jets cruise (~11 km), Concorde flew (~18 km), weather balloons pop (~35 km), the highest skydive ever (Alan Eustace, ~41 km, 2014), the edge of space / Karman line (100 km), the ISS (~400 km). Each object passes the camera in 3D with a whoosh. Big reveal: "Space is closer than a drive from Louisville to Lexington" (~120 km; verify the drive distance) then pull back to show the whole column. End question: "How high would you jump from?" + smart ending card. Verify every number with a web search before rendering.
+
+### 2026-12-07 lunch (12:17) - Mix=fun, Style=3d "scale journey"
+"The biggest animals that ever lived, side by side." Camera slides along a line-up on a ground plane with a live LENGTH meter: human (1.7 m), giraffe (~5.5 m tall), African elephant, great white shark (~6 m), T. rex (~12 m), megalodon (estimates ~15-18 m, say "estimated"), blue whale (up to ~30 m), then the reveal: Argentinosaurus (estimated ~35 m) towering over everything, pull back. End question: "Which one would you not want to meet?" + smart ending card. Verify numbers; label estimates as estimates.
 
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
