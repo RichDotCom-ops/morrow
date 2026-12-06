@@ -8,9 +8,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
 <meta name="description" content="How Marrow collects, uses and protects your data.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23b6f36a'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' font-family='Georgia,serif' font-style='italic' fill='%23123'%3Em%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/legal.css">
 <link rel="stylesheet" href="css/15-dark.css">
 <script>try{var t=localStorage.getItem("aq_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -20,7 +20,7 @@
 <header class="lh"><a class="brand" href="./"><span class="mk" aria-hidden="true">m</span>marrow</a><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a class="cta" href="./">Back to Marrow</a></nav></header>
 <main class="doc">
 <h1>Privacy policy</h1>
-<p class="upd">Last updated 5 December 2026</p>
+<p class="upd">Last updated 6 December 2026</p>
 <p class="lead">Marrow is a shared workspace for notes, sketches and plans. This page explains, in plain words, what we collect, why, who else touches it, and what you can control. Marrow is a young project run by a small team, and we keep data collection to what the product needs.</p>
 
 <h2 class="h-wi"><span class="h-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>What we collect</h2>
@@ -45,18 +45,17 @@
 <p>We do not sell your data and we do not use your content to show ads.</p>
 
 <h2 class="h-wi"><span class="h-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 1.7 4.5 4.5"/></svg></span>Who else handles your data</h2>
-<p>A few trusted services help run Marrow (hosting, sign-in, AI and calls), plus the people you choose to share with.</p>
-<details class="more">
-<summary>See the full list</summary>
-<ul>
-<li><strong>Supabase</strong> hosts our database, accounts, live-session messaging and server functions.</li>
-<li><strong>GitHub Pages</strong> serves the website files.</li>
-<li><strong>Groq</strong> (AI provider). When you tap Organize Plan or use voice features, the text or audio needed for that request is sent through our server function to Groq to produce the result. Do not put information in a canvas that you are not comfortable sending to an AI provider.</li>
-<li><strong>Google Fonts and Google STUN servers.</strong> Your browser loads fonts from Google, and calls use Google STUN servers to find a connection path. Google can see your IP address when this happens.</li>
-<li><strong>The people you share with.</strong> Anyone with a live-session link can see and edit that canvas, and anyone with a plan share link can read that plan. Calls connect directly between participants, so participants can see each other's IP addresses.</li>
+<p>We don't sell your data and we don't use ad trackers. These are the only companies that handle your data to make Marrow work, plus the people you choose to share with:</p>
+<ul class="share-list">
+<li><strong>Supabase</strong> (USA) · database and hosting. Stores your account, canvases, plans, chat and signed-in meeting recordings, runs our server functions, and carries live sessions (edits, chat, and call audio when people can't connect directly).</li>
+<li><strong>Groq</strong> (USA) · AI. When you make a plan, ask Marrow AI, or get a meeting summary, the notes, plan, chat and meeting captions needed for that request go to Groq through our server. If your browser can't make captions itself, short pieces of meeting audio are sent to Groq to turn into text. Groq returns the result. Don't put anything in Marrow you aren't comfortable sending to an AI provider.</li>
+<li><strong>Your browser's speech service</strong> · live captions. When Marrow AI listens in a meeting, it first uses your browser's built-in speech recognition. In Chrome and Edge this sends your voice to Google or Microsoft to turn it into text. Tap AI in the meeting to pause listening.</li>
+<li><strong>GitHub Pages</strong> (USA) · serves the website files. GitHub sees your IP address when your browser loads the site.</li>
+<li><strong>Google STUN servers</strong> · help calls find a connection path. Google sees your IP address when a call starts. Fonts are served from marrow.team itself, not Google.</li>
+<li><strong>A call relay (TURN), if we add one</strong> · passes call audio and video between people on networks that block direct calls. It sees your IP address but the call stays encrypted.</li>
+<li><strong>The people you share with.</strong> Anyone with a live-session link can see and edit that canvas, and anyone with a plan share link can read that plan. Direct calls connect between participants, so they can see each other's IP addresses. Meeting recordings are shared with the signed-in people who were in that meeting.</li>
 <li><strong>Apps you connect (optional).</strong> If you connect Marrow to Claude or another AI app, that app can read the meetings in your account after you press Allow. It cannot change anything, and you can disconnect it anytime in that app.</li>
 </ul>
-</details>
 
 <h2 class="h-wi"><span class="h-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3z"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="14" cy="15" r="1" fill="currentColor"/><circle cx="9" cy="15.5" r="1" fill="currentColor"/></svg></span>Cookies and local storage</h2>
 <p>Marrow stores small pieces of data in your browser. It does not use advertising or tracking cookies.</p>
