@@ -55,8 +55,20 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-06 night (20:17) - Mix=marrow, Style=3d: "Marrow in 3D"
-Hook: "This is what a meeting should leave behind." Real screenshots of Marrow (take them with Playwright from https://marrow.team/ : landing hero, the demo canvas via "Start a free meeting", the plan view, the Claude page marrow.team/claude.html) mapped onto floating 3D glass panels that fly past the camera with depth of field / glow: a call, notes, the plan building itself, asking Claude. Premium product-launch feel, upbeat music. End: "Free at marrow.team". Remove each entry from this section after posting it.
+### 2026-12-06 night (20:17) - Mix=marrow, Style=2d-motion: "What if Claude and Miro were one app?"
+Hassen's own idea (Dec 6, 1:36 PM): "best captions, best animation, best everything", grab attention from the first second. Replaces "Marrow in 3D" (moved to the Queue).
+STYLE: premium flat 2D motion graphics (think Apple/Stripe explainer): clean off-white or deep navy background, bold rounded shapes, springy easing with overshoot, everything moves (shapes morph, lines draw on, sticky notes pop with squash and stretch), quick cuts every 1.5-3 s, subtle grain/shadows for depth. Lots of sound effects on every motion (pops, swooshes, marker squeaks, clicks, a satisfying "merge" hit). Upbeat modern music. Captions: big, word-by-word highlight (current word in lime), center-lower, high contrast. 1080x1920, 20-24 s. Earth-video voice (Piper ryan, 0.95) as always.
+BRANDS: say and write the names "Claude" and "Miro" in plain text, but NEVER draw their logos, colors-as-branding, mascots or UI. Use generic icons: an AI chat bubble with a sparkle = "Claude", a whiteboard full of sticky notes = "Miro". Do not imply Miro is a partner. True facts only: Marrow's AI listens to the call and draws the plan on its canvas; Marrow works with Claude (people can ask Claude about their Marrow meetings).
+SCRIPT (voice lines / on-screen):
+1. 0-2 s HOOK, huge text slams in word by word "WHAT IF CLAUDE + MIRO..." then "...WERE ONE APP?" VO: "What if Claude and Miro were one app?"
+2. AI chat bubble (left) and sticky-note whiteboard (right) fly toward each other and MERGE with a flash and a hit into one glowing board. VO: "An AI that sits in your meeting..."
+3. Video call tiles (2-3 simple avatars talking, sound waves) at the top; below, the whiteboard draws itself live: sticky notes pop in, arrows draw on, as words fly from the call into the board. VO: "...listens while you talk, and draws the plan on a whiteboard as you go."
+4. The board snaps into a clean plan: columns "Decided" / "Who does what" / "By when" fill in with check marks and names (Alex, Sam, Jordan). VO: "Who does what, and by when. Done before you hang up."
+5. One week later (calendar flips): a chat box types "What did we promise the client?" and a short answer types back. VO: "Next week, just ask Claude what you decided."
+6. Reveal: a REAL desktop screenshot of Marrow (Playwright, https://marrow.team/ hero and the canvas with a drawn plan) slides up inside a clean laptop frame with a glow. VO: "It's real. It's called Marrow." 
+7. End card 2 s: "A meeting room with a memory" + "Free at marrow.team". VO: "Free at marrow.team."
+CAPTION: line 1 "What if Claude and Miro were one app? An AI meeting whiteboard that draws your plan while you talk" / line 2 "What would you use it for first? Free at marrow.team" / hashtags: #claudeai #miro #whiteboard #aitools #productivity
+Remove each entry from this section after posting it.
 
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
@@ -89,7 +101,7 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - Watch your own keyframes and ask: would I keep watching after 2 seconds? Would I send this to a coworker? If not, rewrite the hook.
 
 ## Queue (use before making a new Marrow post)
-- (empty) Make a new business video when the mix rule says Mix=marrow.
+- "Marrow in 3D" (Style=3d, Mix=marrow), use on the next Mix=marrow slot with no Planned entry: Hook: "This is what a meeting should leave behind." Real screenshots of Marrow (take them with Playwright from https://marrow.team/ : landing hero, the demo canvas via "Start a free meeting", the plan view, the Claude page marrow.team/claude.html) mapped onto floating 3D glass panels that fly past the camera with depth of field / glow: a call, notes, the plan building itself, asking Claude. Premium product-launch feel, upbeat music. End: "Free at marrow.team". Remove each entry from this section after posting it.
 
 ## Product, audience, brand rules (must follow)
 - Marrow (https://marrow.team) is a free AI team meeting workspace: a place where teams meet and talk; the AI listens, summarizes, keeps track of the meeting (decisions, who does what, deadlines) and answers questions about it later.
