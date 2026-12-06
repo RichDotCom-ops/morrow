@@ -30,6 +30,7 @@ Every post must use a DIFFERENT visual style from each of the last 3 posts (see 
 10. retro-game - 8-bit pixel look: "Meeting Boss Fight", health bars, level up, pixel font made of rects.
 11. red-arrow-screenshots - real screenshots with red arrows/circles and zooms (examples/styles/red-arrow-screenshots.html).
 12. comic-panels - comic strip panels, halftone dots, speech balloons, POW sound words.
+12. 3d - real 3D scenes with three.js (npm install three@0.149.0, load node_modules/three/build/three.min.js; WebGLRenderer preserveDrawingBuffer:true; render(t) deterministic). Example: examples/styles/3d-space.html (procedural planet textures, camera pull-back, DOM labels/captions) + 3d-space.snd.py (pad music, whooshes, booms). Hassen likes 3D animation.
 Also vary: color palette, caption style (position, font, color), music mood, and voice (ryan/lessac, pitch). Never reuse the same opening layout twice in a row.
 The styles/ examples are full pages using examples/styles/helpers.js; copy techniques, not layouts.
 
