@@ -182,3 +182,11 @@ body.call-full #chat{z-index:200}
 .inb{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px;padding:10px 34px 10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .inb.reminder{border-left-color:#d97706}.inb b{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.inb p{margin:0;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
 .inb .ib{position:absolute;top:6px;right:6px}
+
+.auth-claude{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line,#e5e7eb);border-radius:14px;text-decoration:none;color:inherit;background:linear-gradient(135deg,rgba(217,119,87,.08),rgba(47,122,70,.06));transition:border-color .15s,transform .15s}
+.auth-claude:hover{border-color:#d97757;transform:translateY(-1px)}
+.auth-claude .ac-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#d97757;color:#fff}
+.auth-claude .ac-ic .i{width:18px;height:18px}
+.auth-claude .ac-t{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:12.5px;color:var(--mut);line-height:1.35}
+.auth-claude .ac-t b{font-size:14px;color:var(--ink,inherit)}
+.auth-claude .ac-go{margin-left:auto;color:#d97757;font-weight:700}
