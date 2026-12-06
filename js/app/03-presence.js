@@ -5,7 +5,7 @@ var AV_COLORS=['#16803c','#2563eb','#d9480f','#7c3aed','#0891b2','#be185d','#b45
 function hashStr(s){var h=0;s=toStr(s);for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0}return Math.abs(h)}
 function colorFor(id){return AV_COLORS[hashStr(id)%AV_COLORS.length]}
 function initials(name){var s=toStr(name).trim().replace(/^@/,'');if(!s)return'?';var parts=s.split(/[\s._-]+/).filter(Boolean);if(parts.length>=2)return(parts[0][0]+parts[1][0]).toUpperCase();return s.slice(0,2).toUpperCase()}
-function avatarEl(user,isMe){var el=document.createElement('div');el.className='av'+(isMe?' me':'');el.style.background=/^#[0-9a-fA-F]{6}$/.test(toStr(user.color))?user.color:colorFor(user.id||user.name);var ic=window.mwIconOf?mwIconOf(user.icon):'';if(ic)el.classList.add('emo');el.innerHTML='<span>'+esc(ic||initials(user.name))+'</span><span class="dot"></span><span class="tip">'+esc(user.name||'Guest')+(isMe?' (you)':'')+'</span>';return el}
+function avatarEl(user,isMe){var el=document.createElement('div');el.className='av'+(isMe?' me':'');el.style.background=/^#[0-9a-fA-F]{6}$/.test(toStr(user.color))?user.color:colorFor(user.id||user.name);var ic=window.mwIconOf?mwIconOf(user.icon):'';if(ic){el.classList.add('mw-ic');el.style.background=mwIconBg(user.icon)}el.innerHTML='<span>'+(ic||esc(initials(user.name)))+'</span><span class="dot"></span><span class="tip">'+esc(user.name||'Guest')+(isMe?' (you)':'')+'</span>';return el}
 function renderPresence(){
   var box=$('#presence');if(!box)return;if(view!=='app'){box.innerHTML='';return}
   box.innerHTML='';var people=presenceList.filter(function(p){return p&&p.id});

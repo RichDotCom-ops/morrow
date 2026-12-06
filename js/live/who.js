@@ -19,7 +19,7 @@ export function createWho(AQ){
     const ul=el('ul','whol');
     w.people.slice().sort((a,b)=>(b.host-a.host)||(b.me-a.me)||a.name.localeCompare(b.name)).forEach(p=>{
       const li=el('li','whor');
-      const av=el('span','whoav',init(p.name));av.style.background=p.color;
+      const av=el('span','whoav',init(p.name));av.style.background=p.color;if(p.icon&&window.mwPaintAvatar)window.mwPaintAvatar(av,p.icon,p.name,p.color);
       const nm=el('div','whon2');const n=el('b',null,p.name);nm.append(n);
       const tags=el('span','whot');
       if(p.me)tags.append(el('i',null,'You'));if(p.host)tags.append(el('i','h','Owner'));

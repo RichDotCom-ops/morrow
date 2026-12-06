@@ -14,6 +14,7 @@ export function openChannel(sb,room,self,h){
     send(kind,data){
       try{ch.send({type:'broadcast',event:'m',payload:Object.assign({f:self.key,n:self.name,c:self.color,k:kind},data||{})})}catch{}
     },
+    retrack(icon){self.icon=icon;try{ch.track({id:self.key,name:self.name,color:self.color,icon:self.icon||'',host:!!self.host,lm:self.lm||''})}catch{}},
     close(){try{sb.removeChannel(ch)}catch{try{ch.unsubscribe()}catch{}}}
   };
 }

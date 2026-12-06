@@ -136,6 +136,7 @@ apply()};
     let t=tiles.get(id);if(t)return t;
     const root=el('div','tile'),v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.muted=true;
     const av=el('div','av',(name||'?').trim().charAt(0).toUpperCase());av.style.background=color||'#16803c';
+    try{const w=AQ.hooks.liveWho&&AQ.hooks.liveWho(),p=w&&w.people.find(x=>x.id===id);if(p&&p.icon&&window.mwPaintAvatar)window.mwPaintAvatar(av,p.icon,name,color)}catch{}
     const nm=el('span','nm',name||'Guest'),flag=el('span','fl'),conn=el('span','cn');conn.style.cssText='position:absolute;left:8px;top:8px;font:600 11px Geist,Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:3px 8px;z-index:2';conn.hidden=true;
     const au=document.createElement('audio');au.autoplay=true;if(muted)au.muted=true;
     root.append(v,au,av,nm,flag,conn);grid.appendChild(root);

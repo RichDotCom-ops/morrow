@@ -125,8 +125,6 @@ h1,h2,h3,h4,.logo,.brand{font-family:var(--hf)}
 .ico-o:focus-visible{outline:2px solid #2f7648;outline-offset:1px}
 .ico-o.on{background:#dff1cf;box-shadow:inset 0 0 0 2px #2f7648}
 .ico-o.def .ico-l{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 15px/1 var(--hf);color:#12361f;background:linear-gradient(135deg,#b9f26b,#6cc27a)}
-.avatar.emo{font-size:36px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
-.av.emo{background:#fff!important;font-size:15px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ico-o:hover{background:#1f2c24}:root:not([data-theme="light"]) .ico-o.on{background:#1f3a28;box-shadow:inset 0 0 0 2px #b6f36a}:root:not([data-theme="light"]) .av.emo{background:#1f2c24!important}}
 :root[data-theme="dark"] .ico-o:hover{background:#1f2c24}:root[data-theme="dark"] .ico-o.on{background:#1f3a28;box-shadow:inset 0 0 0 2px #b6f36a}:root[data-theme="dark"] .av.emo{background:#1f2c24!important}
 
@@ -162,3 +160,19 @@ h1,h2,h3,h4,.logo,.brand{font-family:var(--hf)}
 
 :root[data-theme="dark"] .rec-meta .rec-tag.on{color:#b6f36a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rec-meta .rec-tag.on{color:#b6f36a}}
+
+/* profile icons (SVG badges) */
+.ico-grid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));max-height:280px}
+.ico-o{height:48px}
+.ico-b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),0 2px 6px -2px rgba(0,0,0,.35)}
+.ico-b .mwi{width:19px;height:19px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18))}
+.ico-o.def .ico-l{width:36px;height:36px;border-radius:50%}
+.ico-o.on .ico-b,.ico-o.on .ico-l{outline:2.5px solid #2f7648;outline-offset:2px}
+.mw-ic{color:#fff!important;display:grid;place-items:center}
+.mw-ic .mwi{width:56%;height:56%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18))}
+.av.mw-ic>span:first-child{display:grid;place-items:center;width:100%;height:100%}
+.av.mw-ic>span:first-child .mwi{width:56%;height:56%}
+#s-ico-hint{margin-top:6px;color:#2f7648;font-weight:600;min-height:1em}
+:root[data-theme="dark"] .ico-o.on .ico-b,:root[data-theme="dark"] .ico-o.on .ico-l{outline-color:#b6f36a}
+:root[data-theme="dark"] #s-ico-hint{color:#b6f36a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ico-o.on .ico-b,:root:not([data-theme="light"]) .ico-o.on .ico-l{outline-color:#b6f36a}:root:not([data-theme="light"]) #s-ico-hint{color:#b6f36a}}

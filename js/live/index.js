@@ -90,7 +90,8 @@ function connect(room,isHost){
     saveRoles();broadcastRoles();ui.render();
   }
   function setDef(role){const r=cleanRole(role);if(!isHost||!r)return;sess.def=r;saveRoles();broadcastRoles();ui.render()}
-  AQ.hooks.liveWho=()=>({isHost,def:sess.def,people:sess.people.map(p=>({id:p.id,name:p.name,color:p.color,host:p.id===sess.hostKey,me:p.id===key,role:p.id===sess.hostKey?'edit':(sess.roles[p.id]==='none'?'view':(sess.roles[p.id]||(p.lm&&RANK[p.lm]<RANK[sess.def||'edit']?p.lm:'')||sess.def||'edit'))}))});
+  AQ.hooks.liveWho=()=>({isHost,def:sess.def,people:sess.people.map(p=>({id:p.id,name:p.name,color:p.color,icon:p.icon||'',host:p.id===sess.hostKey,me:p.id===key,role:p.id===sess.hostKey?'edit':(sess.roles[p.id]==='none'?'view':(sess.roles[p.id]||(p.lm&&RANK[p.lm]<RANK[sess.def||'edit']?p.lm:'')||sess.def||'edit'))}))});
+  AQ.hooks.iconChanged=k=>{if(S===sess&&sess.ch&&sess.ch.retrack)sess.ch.retrack(/^[a-z]{1,12}$/.test(k)?k:'')};
   AQ.hooks.liveSetRole=setRole;AQ.hooks.liveSetDef=setDef;
   AQ.hooks.liveSend=send;AQ.hooks.liveMode=()=>mode;AQ.hooks.liveHost=()=>isHost;AQ.hooks.liveKey=()=>key;AQ.hooks.liveMe=()=>({name,color});AQ.hooks.liveActive=()=>!!S;AQ.hooks.liveEvent=text=>logEvent(text);
   AQ.hooks.liveSummary=text=>{
