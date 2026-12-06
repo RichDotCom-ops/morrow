@@ -35,7 +35,8 @@ Do NOT use Kokoro/Michael (Hassen changed his mind). Write lines the way a perso
 Write lines the way a person talks: contractions, short sentences, a question now and then ("And Jupiter? Eleven Earths fit across it."). Do NOT pitch-shift Kokoro. Voice line wavs are 24 kHz: snd scripts must resample when loading (ffmpeg -ar). Still no echo/reverb.
 
 ## 3D topic variety (not just space)
-Hassen: "make sure it's not just space... 3D but nice and watchable stuff people will actually watch". Never two space videos in a row; rotate themes. Ideas (verify every number):
+Hassen: "make sure it's not just space... 3D but nice and watchable stuff people will actually watch". Never two space videos in a row; rotate themes.
+Hassen LOVED the ocean depth dive (Dec 6 lunch, "it really good"): use it as the model for fun videos: a 3D journey with a live meter (depth/height/size counter), real objects for scale (diver, Burj Khalifa, Titanic, Everest), a big final reveal, and a question at the end. Ideas (verify every number):
 - Ocean depth dive (Burj Khalifa, Titanic ~3,800 m, Everest in the Mariana Trench)
 - Deepest hole humans dug (Kola Superdeep Borehole ~12.2 km) vs Everest / ocean
 - Biggest animals ever side by side (human, elephant, T. rex, megalodon estimates, blue whale)
