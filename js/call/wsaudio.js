@@ -9,7 +9,14 @@ let ctx=null;
 export function audioCtx(){
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
   if(!ctx)try{ctx=new C()}catch{return null}
-  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  if(ctx.state!=='running')ctx.resume().catch(()=>{});
+  if(!ctx._wake){ctx._wake=1;
+    // phones (iPhone most of all) pause sound when the mic starts or the app is switched; wake it on the next tap or when back
+    const wake=()=>{if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})};
+    ['pointerdown','touchend','keydown'].forEach(e=>document.addEventListener(e,wake,{passive:true}));
+    document.addEventListener('visibilitychange',wake);
+    try{ctx.addEventListener('statechange',()=>{if(ctx.state==='interrupted'||ctx.state==='suspended')setTimeout(wake,300)})}catch{}
+  }
   return ctx;
 }
 // Sender: reads the mic and calls send(base64) every 200 ms while on.
@@ -38,6 +45,7 @@ export function createPlayer(){
   return {
     push(s){
       if(!c||typeof s!=='string'||s.length>20000)return;
+      if(c.state!=='running')c.resume().catch(()=>{});
       let u;try{u=unb64(s)}catch{return}
       const ab=c.createBuffer(1,u.length,RATE),ch=ab.getChannelData(0);for(let i=0;i<u.length;i++)ch[i]=UNMU[u[i]];
       const now=c.currentTime;

@@ -1,5 +1,5 @@
 // Mesh call: everyone connects directly to everyone else. Signals travel over the live room channel.
-import {createPeer,setRelays} from './peer.js';
+import {createPeer,setRelays,hasRelays} from './peer.js';
 import {createUI} from './ui.js';
 import {createSender,createPlayer,audioCtx} from './wsaudio.js';
 import {createFrameSender,createFrameView} from './wsvideo.js';
@@ -109,7 +109,7 @@ export function createCall(AQ){
     remoteScreens.delete(id);ui.setScreen(id,'','',null);
     if(tell)raw('crelay',{to:id});
     if(!players.has(id)){const pl=createPlayer();players.set(id,pl);if(rec.on())rec.addNode(pl.node)}
-    ensureSender();ui.setConn(id,'relay');
+    audioCtx();ensureSender();ui.setConn(id,'relay');
     if(!joinedSound.has(id)){joinedSound.add(id);if(AQ.sound)AQ.sound('join')}
     if(!relayNote){relayNote=true;AQ.toast('Connected through Marrow. Video and screen share are lower quality on this route.')}
   }
@@ -127,7 +127,7 @@ export function createCall(AQ){
       audio:local&&local.audio,video:videoTrack(),screen:screenTrack,offerer:!!offerer
     });
     peers.set(who.id,peer);ui.setStream(who.id,who.name,who.color,new MediaStream());
-    slow.set(who.id,setTimeout(()=>{slow.delete(who.id);if(peers.get(who.id)===peer)goRelay(who.id,true)},10000));
+    slow.set(who.id,setTimeout(()=>{slow.delete(who.id);if(peers.get(who.id)===peer)goRelay(who.id,true)},hasRelays()?12000:6000));
     return peer;
   }
   function drop(id){peerStreams.delete(id);if(ui&&ui.setRemoteRec)ui.setRemoteRec(id,false);const sl=slow.get(id);if(sl){clearTimeout(sl);slow.delete(id)}relay.delete(id);const pl=players.get(id);if(pl){pl.stop();players.delete(id)}stopViews(id);remoteScreens.delete(id);remoteState.delete(id);if(!relay.size&&sender){sender.stop();sender=null}ensureSender();joinedSound.delete(id);if(AQ.sound)AQ.sound('leave');const p=peers.get(id);if(p){p.close();peers.delete(id)}ui.drop(id)}

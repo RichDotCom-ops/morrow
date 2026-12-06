@@ -1,13 +1,14 @@
 // One direct audio/video connection to one other person (WebRTC). The live room only carries the handshake.
 const STUN={urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']};
-// Free shared relay used until our own relay keys are set up: lets calls cross phone networks and strict Wi-Fi.
-const OPEN_RELAY={urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'};
-let ICE={iceServers:[STUN,OPEN_RELAY]};
+// No relay (TURN) servers until the server hands out keys. Without them, people on different networks
+// fall back to the live room route (wsaudio.js) instead of waiting on a dead shared relay.
+let ICE={iceServers:[STUN]};
 // Relay (TURN) servers help people on phone data or strict office Wi-Fi connect. They come from the server when configured.
+export const hasRelays=()=>ICE.iceServers.length>1;
 export function setRelays(list){
   const ok=(Array.isArray(list)?list:[]).filter(s=>s&&(typeof s.urls==='string'||Array.isArray(s.urls))).slice(0,8)
     .map(s=>({urls:s.urls,username:s.username,credential:s.credential}));
-  ICE={iceServers:ok.length?[STUN].concat(ok):[STUN,OPEN_RELAY]};
+  ICE={iceServers:[STUN].concat(ok)};
 }
 export function createPeer({send,onStream,onScreen,onClose,onFail,onUp,onState,audio,video,screen,offerer}){
   const pc=new RTCPeerConnection(ICE);
@@ -53,7 +54,7 @@ export function createPeer({send,onStream,onScreen,onClose,onFail,onUp,onState,a
     if(s==='connected'&&onUp)onUp();
     if(s==='closed')onClose();
     else if(s==='disconnected')failT=setTimeout(()=>{if(pc.connectionState!=='connected'&&offerer){try{pc.restartIce()}catch{}}},2500);
-    else if(s==='failed'){if(offerer){try{pc.restartIce();(()=>{try{pc.setConfiguration(ICE)}catch(e){}})(),pc.createOffer({iceRestart:true}).then(o=>pc.setLocalDescription(o)).then(()=>sendLocal('offer')).catch(()=>{})}catch{}failT=setTimeout(()=>{if(pc.connectionState!=='connected')(onFail||onClose)()},8000)}else failT=setTimeout(()=>{if(pc.connectionState!=='connected')(onFail||onClose)()},9000)}
+    else if(s==='failed'){if(offerer){try{pc.restartIce();(()=>{try{pc.setConfiguration(ICE)}catch(e){}})(),pc.createOffer({iceRestart:true}).then(o=>pc.setLocalDescription(o)).then(()=>sendLocal('offer')).catch(()=>{})}catch{}failT=setTimeout(()=>{if(pc.connectionState!=='connected')(onFail||onClose)()},4000)}else failT=setTimeout(()=>{if(pc.connectionState!=='connected')(onFail||onClose)()},5000)}
   };
   const flush=async()=>{ready=true;while(queue.length)await pc.addIceCandidate(queue.shift()).catch(()=>{})};
   return {
