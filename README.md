@@ -55,7 +55,7 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-06 night (20:17) - Mix=marrow, Style=2d-motion: "What if Claude and Miro were one app?"
+### 2026-12-07 morning (8:17) - Mix=marrow, Style=2d-motion: "What if Claude and Miro were one app?" (moved from Dec 6 night: Hassen wanted the scale-journey style tonight)
 Hassen's own idea (Dec 6, 1:36 PM): "best captions, best animation, best everything", grab attention from the first second. Replaces "Marrow in 3D" (moved to the Queue).
 STYLE: premium flat 2D motion graphics (think Apple/Stripe explainer): clean off-white or deep navy background, bold rounded shapes, springy easing with overshoot, everything moves (shapes morph, lines draw on, sticky notes pop with squash and stretch), quick cuts every 1.5-3 s, subtle grain/shadows for depth. Lots of sound effects on every motion (pops, swooshes, marker squeaks, clicks, a satisfying "merge" hit). Upbeat modern music. Captions: big, word-by-word highlight (current word in lime), center-lower, high contrast. 1080x1920, 20-24 s. Earth-video voice (Piper ryan, 0.95) as always.
 BRANDS: say and write the names "Claude" and "Miro" in plain text, but NEVER draw their logos, colors-as-branding, mascots or UI. Use generic icons: an AI chat bubble with a sparkle = "Claude", a whiteboard full of sticky notes = "Miro". Do not imply Miro is a partner. True facts only: Marrow's AI listens to the call and draws the plan on its canvas; Marrow works with Claude (people can ask Claude about their Marrow meetings).
@@ -70,7 +70,7 @@ SCRIPT (voice lines / on-screen):
 CAPTION: line 1 "What if Claude and Miro were one app? An AI meeting whiteboard that draws your plan while you talk" / line 2 "What would you use it for first? Free at marrow.team" / hashtags: #claudeai #miro #whiteboard #aitools #productivity
 Remove each entry from this section after posting it.
 
-### 2026-12-07 early (5:17) - Mix=fun, Style=3d "scale journey" (same format as the ocean dive, Hassen: "this style but different subject")
+### 2026-12-06 night (20:17) - Mix=fun, Style=3d "scale journey" (Hassen, Dec 6 2:18 PM: "tonight make the same style but different story") (same format as the ocean dive, Hassen: "this style but different subject")
 "How high is space really?" Camera rides UP from the ground with a live ALTITUDE meter counting in the corner (meters + feet): skydivers jump (~4 km), Everest summit (8,849 m), passenger jets cruise (~11 km), Concorde flew (~18 km), weather balloons pop (~35 km), the highest skydive ever (Alan Eustace, ~41 km, 2014), the edge of space / Karman line (100 km), the ISS (~400 km). Each object passes the camera in 3D with a whoosh. Big reveal: "Space is closer than a drive from Louisville to Lexington" (~120 km; verify the drive distance) then pull back to show the whole column. End question: "How high would you jump from?" + smart ending card. Verify every number with a web search before rendering.
 
 ### 2026-12-07 lunch (12:17) - Mix=fun, Style=3d "scale journey"
