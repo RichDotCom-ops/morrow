@@ -46,6 +46,15 @@ const SUMMARY_SYSTEM = `You summarize a team call from live captions (auto-gener
 - Use only what is in the captions. Never invent names, dates or decisions. Skip small talk. If there is almost nothing useful, say so in summary and leave the lists empty.
 Return ONLY valid JSON: {"summary":"string","points":["string"],"decisions":["string"],"actions":[{"task":"string","owners":["name"]}],"open":["string"]}`;
 
+const SUMMARY_DETAIL_SYSTEM = `You write DETAILED meeting notes from live captions (auto-generated: expect errors and no punctuation; lines look like "Name: words"). The team asked for the full, long version.
+- summary: 2 to 4 short paragraphs (plain sentences) covering the whole meeting from start to end.
+- topics: every distinct subject discussed, in the order it came up, 3 to 12 items. Each has a short title and text = a full paragraph (4 to 8 sentences) saying what was said, by whom (use names), the reasons given, numbers, dates and any back-and-forth.
+- points: 5 to 20 short lines of the key facts, starting with the person's name when clear.
+- decisions, actions (verb first, owners only if a name is clear), open: as usual.
+- Count the speakers. If only one person spoke, never write "the team": name the person. Captions mishear words: when a phrase makes no sense, use the obvious meaning or leave it out.
+- Use only what is in the captions. Never invent names, dates, numbers or decisions. Longer is good, made-up is not.
+Return ONLY valid JSON: {"summary":"string","topics":[{"title":"string","text":"string"}],"points":["string"],"decisions":["string"],"actions":[{"task":"string","owners":["name"]}],"open":["string"]}`;
+
 const ASSIST_SYSTEM = `You are Marrow AI, a quick, friendly teammate inside a team's shared chat. FROM is the person talking to you. You can see NOTES, the PLAN (decisions, actions, blockers), the SKETCH, the CALL TRANSCRIPT (captions) and RECENT CHAT. People write casually, with slang and typos ("whats left", "tell sam send it fri"): understand them and act, do not ask for exact wording.
 STYLE (most important): short and plain. reply is 1 or 2 short sentences, max 40 words. Only go longer (max 90 words) for a summary or a draft they asked for. No markdown, no lists, no filler like "Sure!" or "Great question". Lead with the answer.
 RULES:
@@ -55,7 +64,7 @@ RULES:
 - Only use names from PEOPLE or written with @. If you truly cannot act, ask ONE short question and leave everything else empty.
 - Add to the plan only what they ask for or clearly commit to: actions {"task":"verb first, max 12 words","owner":"name or empty","due":"stated deadline or empty"}, decisions and blockers as short strings (max 14 words).
 - Writing in the notes: if they ask you to write, add, jot down, draft or put something in the notes (meeting agenda, summary, list, outline), put ONLY the text to add in notes_add (plain text, short lines, max 900 characters) and say in reply what you added. Never copy the existing notes back. Do not use notes_add unless they ask you to write something.
-- Meeting recap: if they ask to summarize or recap the meeting, call or notes, ALSO write the full recap in notes_add (Summary, then Decisions, Action items with owners, Still open; plain short lines) and say in reply that it is in the notes.
+- Meeting recap: if they ask to summarize or recap the meeting, call or notes, ALSO write the full recap in notes_add (Summary, then Decisions, Action items with owners, Still open; plain short lines) and say in reply that it is in the notes. If CALL TRANSCRIPT is "None yet", do NOT write a recap: say Marrow has not heard the meeting and they should turn on AI listening, and leave notes_add empty.
 - Organizing: if they ask you to organize, sort, make the plan or update the plan from the notes, set organize to true and say you are doing it. Do not also add plan items yourself.
 - "X is done / we finished X" -> copy the exact matching PLAN action text into done. If several match, ask which.
 - Reminders: "remind me/@X ... tomorrow / 3pm / in 2 hours" -> reminders {"to":"name, empty means the asker","text":"short","at":"YYYY-MM-DDTHH:MM"} computed from NOW, in the future, within 30 days, 09:00 if no time given. If the time is unclear, ask in reply. Say exactly when it fires. "Remind us" -> one per person in PEOPLE plus the asker.
@@ -86,10 +95,11 @@ function normAssist(p: any) {
   };
 }
 
-function normSummary(p: any) {
+function normSummary(p: any, detail = false) {
   return {
-    summary: clip(p?.summary, 1200),
-    points: list(p?.points, 10, 200),
+    summary: detail ? String(p?.summary ?? "").replace(/\r/g, "").trim().slice(0, 3000) : clip(p?.summary, 1200),
+    topics: (Array.isArray(p?.topics) ? p.topics : []).slice(0, 12).map((t: any) => ({ title: clip(t?.title, 80), text: clip(t?.text, 1500) })).filter((t: any) => t.title && t.text),
+    points: list(p?.points, detail ? 20 : 10, 200),
     decisions: list(p?.decisions, 12, 160),
     actions: (Array.isArray(p?.actions) ? p.actions : []).slice(0, 15).map((a: any) =>
       typeof a === "string" ? { task: clip(a, 160), owners: [] } : { task: clip(a?.task, 160), owners: list(a?.owners, 4, 30) }
@@ -195,13 +205,14 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json({ ok: false, error: "bad json" }, 400, origin); }
   const assist = body?.mode === "assist";
   const summary = body?.mode === "summary";
+  const detail = summary && body?.detail === true;
   const refine = body?.mode === "refine";
   const notes = String(body?.notes ?? "").slice(0, 6000);
   const labels = list(body?.labels, 30, 80);
   const flow = list(body?.flow, 30, 120);
   const instruction = clip(body?.instruction, 400);
   const current = refine ? JSON.stringify(body?.plan ?? {}).slice(0, 12000) : "";
-  const transcript = summary ? String(body?.transcript ?? "").slice(0, 14000) : "";
+  const transcript = summary ? String(body?.transcript ?? "").slice(-(detail ? 20000 : 14000)) : "";
   const question = assist ? clip(body?.question, 500) : "";
   const callText = !assist && !summary && !refine ? String(body?.transcript ?? "").slice(-6000) : "";
   if (assist ? !question : summary ? transcript.trim().length < 40 : refine ? !instruction : (!notes.trim() && !labels.length && callText.trim().length < 40)) return json({ ok: false, error: "empty" }, 400, origin);
@@ -233,7 +244,7 @@ Deno.serve(async (req) => {
     const left_ms = 42000 - (Date.now() - t0);
     if (left_ms < 4000) break;
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), Math.min(left_ms, assist ? 14000 : 20000));
+    const timer = setTimeout(() => ctl.abort(), Math.min(left_ms, assist ? 14000 : detail ? 30000 : 20000));
     try {
       const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
@@ -241,10 +252,10 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           model,
           temperature: refine ? 0.15 : assist ? 0.3 : 0.2,
-          max_tokens: assist ? 900 : summary ? 1200 : 1400,
+          max_tokens: assist ? 900 : detail ? 3000 : summary ? 1200 : 1400,
           response_format: { type: "json_object" },
           ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
-          messages: [{ role: "system", content: assist ? ASSIST_SYSTEM : summary ? SUMMARY_SYSTEM : refine ? REFINE_SYSTEM : PLAN_SYSTEM }, { role: "user", content: user }],
+          messages: [{ role: "system", content: assist ? ASSIST_SYSTEM : detail ? SUMMARY_DETAIL_SYSTEM : summary ? SUMMARY_SYSTEM : refine ? REFINE_SYSTEM : PLAN_SYSTEM }, { role: "user", content: user }],
         }),
         signal: ctl.signal,
       });
@@ -257,7 +268,7 @@ Deno.serve(async (req) => {
       txt = txt.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
       const parsed = JSON.parse(txt);
       if (assist) return json({ ok: true, model, left, assist: normAssist(parsed) }, 200, origin);
-      if (summary) return json({ ok: true, model, left, summary: normSummary(parsed) }, 200, origin);
+      if (summary) return json({ ok: true, model, left, summary: normSummary(parsed, detail) }, 200, origin);
       return json({ ok: true, model, left, plan: normPlan(parsed) }, 200, origin);
     } catch (e) {
       clearTimeout(timer);

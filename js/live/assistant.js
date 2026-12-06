@@ -53,7 +53,11 @@ export function createAssistant(AQ,{solo,typing,post,people,myName,canEdit,recen
     // "draw the plan on the canvas" -> Marrow draws the plan as editable shapes
     if(/\b(draw|sketch|diagram|map|flow ?chart|canvas)\b/i.test(q)&&/\b(plan|it|this|meeting|that)\b/i.test(q)&&typeof window.drawPlanSketch==='function'){if(window.drawPlanSketch(false))post('Drew the plan on the sketch. Move or edit anything you like.');return}
     // "summarize the meeting" -> write full meeting notes straight into the notes (no need to ask twice)
-    if(/\b(sum+ar+i[sz]e|summary|recap|notes? (from|of) the (call|meeting))\b/i.test(q)&&!/\b(plan|notes? (so far|above))\b/i.test(q)&&AQ.hooks.callSummarize&&AQ.hooks.callSummarize())return;
+    if(/\b(sum+ar+i[sz]e|summary|recap|notes? (from|of) the (call|meeting))\b/i.test(q)&&!/\b(plan|notes? (so far|above))\b/i.test(q)&&AQ.hooks.callSummarize){
+      const r=AQ.hooks.callSummarize(/\b(long|longer|detailed|full|whole|complete|everything|pages?|in depth|deep)\b/i.test(q));
+      if(r===true){post(/\b(long|longer|detailed|full|whole|complete|everything|pages?|in depth|deep)\b/i.test(q)?'Writing a detailed summary of the whole meeting into the notes. Give me a few seconds.':'Writing the meeting summary into the notes.');return}
+      if(r==='none'){post('I have not heard this meeting yet, so I can\'t summarize it. Turn on AI in the meeting (the AI button) so I can listen, then ask me again after you talk.');return}
+    }
     if(busy){AQ.toast('Marrow AI is still working on your last request.');return}
     busy=true;if(typing)typing(true);else AQ.toast('Marrow AI is on it…');
     try{

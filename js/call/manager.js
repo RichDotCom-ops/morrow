@@ -14,7 +14,7 @@ export function createCall(AQ){
   const rec=createRecorder(),peerStreams=new Map();let recAuto=0,recId='',recRoom='';
   // captions + transcript (kept only in memory, for the summary)
   let relaysAt=0,ccOn=false,listenOn=false,caps=null,lastInterim=0,transcript=[],summarized=false,summarizing=false;
-  const MAX_LINES=500;
+  const MAX_LINES=2000;
   const words=()=>transcript.reduce((n,l)=>n+l.t.split(/\s+/).length,0);
   function addLine(id,name,color,t){
     transcript.push({id,n:name,c:color,t,at:Date.now()});
@@ -45,16 +45,16 @@ export function createCall(AQ){
     });
     return caps.start();
   }
-  async function summarize(auto){
+  async function summarize(auto,detail){
     if(summarizing)return;
     if(words()<20){AQ.toast(listenOn||transcript.length?'Marrow has not heard enough yet. Keep talking, then try again.':'Turn on AI so Marrow can hear the meeting.');return}
     if(!(H.liveSummary)){AQ.toast('Summaries need a live session.');return}
     summarizing=true;ui.summaryBusy(true);
     try{
-      const text=transcript.map(l=>l.n+': '+l.t).join('\n').slice(-14000);
+      const text=transcript.map(l=>l.n+': '+l.t).join('\n').slice(detail?-20000:-14000);
       let tok=AQ.cfg.key;
       try{const sb=AQ.sb(),st=AQ.state();if(sb&&st.me){const r=await sb.auth.getSession();if(r.data&&r.data.session)tok=r.data.session.access_token}}catch{}
-      const r=await fetch(AQ.cfg.stt.replace('aveniq-stt','aveniq-ai'),{method:'POST',headers:{'Content-Type':'application/json',apikey:AQ.cfg.key,Authorization:'Bearer '+tok},body:JSON.stringify({mode:'summary',transcript:text})});
+      const r=await fetch(AQ.cfg.stt.replace('aveniq-stt','aveniq-ai'),{method:'POST',headers:{'Content-Type':'application/json',apikey:AQ.cfg.key,Authorization:'Bearer '+tok},body:JSON.stringify({mode:'summary',detail:!!detail,transcript:text})});
       const j=await r.json().catch(()=>({}));
       if(!j.ok||!j.summary){AQ.toast(j&&j.error==='limit'&&j.msg?j.msg:'The AI could not summarize the call right now.');return}
       const S=j.summary,b=x=>'• '+x;
@@ -66,6 +66,7 @@ export function createCall(AQ){
       const notesOut=['Meeting notes · '+d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})+', '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),
         'People: '+(names.length?names.join(', '):'Just you'),'','Summary',S.summary||'Not much was said.'];
       if((S.points||[]).length)notesOut.push('','What we talked about',...S.points.map(b));
+      (S.topics||[]).forEach((t,i)=>{if(i===0)notesOut.push('','In detail');notesOut.push('','▸ '+t.title,t.text)});
       if(S.decisions.length)notesOut.push('','Decisions',...S.decisions.map(b));
       if(S.actions.length)notesOut.push('','Action items',...S.actions.map(a=>b(own(a))));
       if(S.open.length)notesOut.push('','Still open',...S.open.map(b));
@@ -81,7 +82,8 @@ export function createCall(AQ){
     finally{summarizing=false;ui.summaryBusy(false)}
   }
   H.callSumSeen=()=>{summarized=true};
-  H.callSummarize=()=>{if(!words()){return false}summarize(false);return true};
+  // 'none' = Marrow has not heard the meeting, so the assistant must say so instead of guessing a summary
+  H.callSummarize=detail=>{if(!words())return 'none';summarize(false,!!detail);return true};
   H.callTranscript=()=>transcript.map(l=>l.n+': '+l.t).join('\n').slice(-5000);
   const state=()=>({mic:!!(local&&local.audio&&local.audio.enabled),cam:!!camTrack,share:!!screenTrack});
   const myKey=()=>H.liveKey&&H.liveKey();

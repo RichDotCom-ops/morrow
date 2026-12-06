@@ -2,7 +2,7 @@
 /* ---------- meeting summaries in the notes: update the existing one instead of adding a second copy ---------- */
 (function(){
   var HEAD=/^\s*(meeting (notes|summary|recap)|call summary)\b.*$/i;
-  var PART=/^\s*([-•*]|\d+[.)]\s|(people|summary|decisions|action items|actions|still open|open questions|blockers|what we talked about|key points|next steps)\b)/i;
+  var PART=/^\s*([-•*▸]|\d+[.)]\s|(people|summary|decisions|action items|actions|still open|open questions|blockers|what we talked about|key points|next steps|in detail)\b)/i;
   // find [start,end) of every summary block: a summary heading line, then its lines until a blank line that is followed by ordinary text
   function blocks(lines){
     var out=[],i=0;
