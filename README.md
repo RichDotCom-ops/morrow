@@ -54,16 +54,6 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-06 morning (8:17) - Mix=marrow, Style=3d, voice = Earth video voice (Piper ryan 0.95): "Where did that decision go?"
-USE THIS EXACT SCRIPT (approved by Hassen). Voice lines (Piper ryan + pitch 0.95, the Earth video voice):
-1. "You just had a great meeting. Quick question... what did you actually decide?"   [3D: dark room, a glowing meeting table; big on-screen text "WHAT DID YOU DECIDE?" slams in at 0.3 s]
-2. "Monday's call. Three big decisions. Sam's doing the deck. The client wants it Friday."   [three glowing 3D cards rise from the table: "Decided: launch Jan 15", "Sam: deck by Friday", "Client: wants it Friday"]
-3. "By Wednesday? Gone. Nobody remembers who said what."   [cards crack and drift apart, falling into darkness; "WEDNESDAY" label; low boom]
-4. "That's why Marrow exists."   [lime-green glossy Marrow "m" orb lights up in the center]
-5. "Your team meets in Marrow, and it catches everything. What you decided, who's doing it, and by when."   [orb pulls the cards back; they snap into a clean plan panel: Decided / Who does what / By when]
-6. "And later? Just ask. What did we promise the client? Done."   [chat bubble asks it; answer appears: "Deck to the client by Friday. Sam owns it."]
-7. "Marrow. Free for teams, at marrow.team."   [end card: Marrow logo + "Free for teams" + marrow.team]
-Caption: "What did your team actually decide in that meeting?\nWhere do your meeting decisions end up? Marrow is free at marrow.team\n\n#meetings #teamwork #productivity #smallbusiness #aitools"
 ### 2026-12-06 lunch (12:17) - Mix=fun, Style=3d: "How deep is the ocean really?"
 Same scale-reveal energy as the Betelgeuse video but DESCENDING. Hook: "The ocean is deeper than you think." 3D dive with a depth meter: scuba diver depth, Burj Khalifa (828 m) underwater, Titanic wreck (~3,800 m), then Mount Everest (8,849 m) dropped into the Mariana Trench (Challenger Deep ~10,935 m) with ~2 km of water still above its peak. Verify every number with a web search first. Darkening water, particles, sonar pings, deep boom at the trench. End: "Would you go down there?" then the smart ending card: "Some things are hard to find. What your team decided shouldn't be. Marrow, free at marrow.team" (see "Fun videos: smart ending"). Hashtags e.g. #ocean #marianatrench #deepsea #sizecomparison #titanic.
 ### 2026-12-06 night (20:17) - Mix=marrow, Style=3d: "Marrow in 3D"
@@ -113,13 +103,14 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - 20-30 s long. Word-by-word pop captions at y=1830.
 
 ## What has performed (update this section each run)
-Last checked 2026-12-06 00:20 UTC (Reels from the last 14 days; Windsor cache ~7 h old, so the newest posts are undercounted):
-- Best: "Which one are you? Send this to your group chat" (types-of-people format): 1,436 views, 56 shares, 3 saves, 32 likes, skip 0.45, avg watch 9.3 s. Only post with real shares.
-- Dominoes ASMR "wait for the end": 1,185 views, skip 0.33, avg watch 6.7 s, 0 shares/saves (visual hook holds people, no connection).
-- Corporate humor "Some meetings just act like they're moving you forward": 426 views, skip 0.37, 0 shares.
-- 2026-12-05 sticker-style posts all stalled at ~110-117 views, skip 0.49-0.59, 0 shares: Meeting Crimes (117, skip 0.49), The lesson (113, skip 0.53), office 5 types (112, skip 0.59).
-- "Meet Marrow" / "Link in bio" posts: 11-42 views, skip 0.53-0.78.
-- Takeaway: lowest skip comes from pure visual hooks (dominoes, 0.33); shares come only from "send this to someone" relatable content. The office/sticker look has stopped working; fun posts should go for strong visual or curiosity hooks, business posts need a story before Marrow.
+Last checked 2026-12-06 12:50 UTC (Reels from the last 14 days; newest posts undercounted):
+- Best views: "Which one are you? Send this to your group chat" (types-of-people): 1,436 views, 56 shares, 3 saves, 32 likes, skip 0.45, avg watch 9.3 s. Still the only post with real shares.
+- "Earth is tiny" 3D space (fun): 1,309 views in under a day, skip 0.38, avg watch 9.5 s (longest watch time of any post), 8 likes, 0 shares. 3D scale reveals hold people.
+- Dominoes ASMR "wait for the end": 1,185 views, skip 0.33 (lowest), avg watch 6.7 s, 0 shares/saves.
+- Corporate humor "Some meetings just act like they're moving you forward": 667 views, skip 0.36, 0 shares.
+- "Marrow now works with Claude" (desktop-ui business): 39 views so far, skip 0.63, avg watch 3.8 s. Business posts opening on a screen/problem still get skipped; lead with motion and a big visual.
+- 2026-12-05 sticker-style posts stalled at ~110-120 views, skip 0.49-0.59. "Meet Marrow" / "Link in bio": 11-82 views, skip 0.53-0.78.
+- Takeaway: 3D visual hooks win on watch time and skip rate (Earth 0.38, dominoes 0.33); shares only come from "send this to someone" content. Business posts need the 3D/visual hook before any product.
 
 ## Pipeline
 ```
