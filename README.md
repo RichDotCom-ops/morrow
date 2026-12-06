@@ -54,8 +54,6 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-06 lunch (12:17) - Mix=fun, Style=3d: "How deep is the ocean really?"
-Same scale-reveal energy as the Betelgeuse video but DESCENDING. Hook: "The ocean is deeper than you think." 3D dive with a depth meter: scuba diver depth, Burj Khalifa (828 m) underwater, Titanic wreck (~3,800 m), then Mount Everest (8,849 m) dropped into the Mariana Trench (Challenger Deep ~10,935 m) with ~2 km of water still above its peak. Verify every number with a web search first. Darkening water, particles, sonar pings, deep boom at the trench. End: "Would you go down there?" then the smart ending card: "Some things are hard to find. What your team decided shouldn't be. Marrow, free at marrow.team" (see "Fun videos: smart ending"). Hashtags e.g. #ocean #marianatrench #deepsea #sizecomparison #titanic.
 ### 2026-12-06 night (20:17) - Mix=marrow, Style=3d: "Marrow in 3D"
 Hook: "This is what a meeting should leave behind." Real screenshots of Marrow (take them with Playwright from https://marrow.team/ : landing hero, the demo canvas via "Start a free meeting", the plan view, the Claude page marrow.team/claude.html) mapped onto floating 3D glass panels that fly past the camera with depth of field / glow: a call, notes, the plan building itself, asking Claude. Premium product-launch feel, upbeat music. End: "Free at marrow.team". Remove each entry from this section after posting it.
 
@@ -103,9 +101,9 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - 20-30 s long. Word-by-word pop captions at y=1830.
 
 ## What has performed (update this section each run)
-Last checked 2026-12-06 12:50 UTC (Reels from the last 14 days; newest posts undercounted):
+Last checked 2026-12-06 18:20 UTC (Reels from the last 14 days; Windsor cache ~5.5 h old, so today's 5:17 and 8:17 posts not in yet):
 - Best views: "Which one are you? Send this to your group chat" (types-of-people): 1,436 views, 56 shares, 3 saves, 32 likes, skip 0.45, avg watch 9.3 s. Still the only post with real shares.
-- "Earth is tiny" 3D space (fun): 1,309 views in under a day, skip 0.38, avg watch 9.5 s (longest watch time of any post), 8 likes, 0 shares. 3D scale reveals hold people.
+- "Earth is tiny" 3D space (fun): 1,309 views, skip 0.38, avg watch 9.5 s (longest watch time of any post), 8 likes, 0 shares. 3D scale reveals hold people.
 - Dominoes ASMR "wait for the end": 1,185 views, skip 0.33 (lowest), avg watch 6.7 s, 0 shares/saves.
 - Corporate humor "Some meetings just act like they're moving you forward": 667 views, skip 0.36, 0 shares.
 - "Marrow now works with Claude" (desktop-ui business): 39 views so far, skip 0.63, avg watch 3.8 s. Business posts opening on a screen/problem still get skipped; lead with motion and a big visual.
