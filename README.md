@@ -17,7 +17,7 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 - Caption: line 1 = hook with keywords; line 2 = a question or challenge for comments; then the 5 hashtags. No emojis.
 
 ## Posting schedule (Hassen, Dec 6): 4 videos a day at 5:17 AM, 8:17 AM, 12:17 PM, 8:17 PM Louisville time.
-SKIP: 2026-12-06 early (5:17) slot was already made and posted by hand ("One tap later", curiosity 3D product video). If today is 2026-12-06 and this is the 5:17 run, do nothing and stop.
+SKIP: 2026-12-06 early (5:17) slot was already made (posted, media 17973038919232374) and posted by hand ("One tap later", curiosity 3D product video). If today is 2026-12-06 and this is the 5:17 run, do nothing and stop.
 Curiosity rule for Marrow videos (Hassen): make people think "wait, what is this?" - show the real product doing something impressive (messy talk in, clean plan out) with little explanation, premium 3D look, lots of motion and sound effects, end on marrow.team. Use DESKTOP screenshots of the site (1280x800+), never phone-size.
 
 ## Voice: sound like a real person (Hassen, Dec 6)
@@ -145,6 +145,8 @@ ffmpeg -y -i v.mp4 -i snd.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -sh
 9. Check 3-4 frames from out.mp4 before posting.
 
 ## Posting
+
+If create_video_post fails with 'container status: ERROR' right after pushing (GitHub Pages not deployed yet), post with https://raw.githubusercontent.com/RichDotCom-ops/morrow/main/v/<slug>.mp4 instead; it works immediately.
 - Put the mp4 on the main branch at `v/<slug>.mp4` (main branch of RichDotCom-ops/morrow, push with `git -c push.negotiate=true push origin main`). GitHub Pages serves it at https://marrow.team/v/<slug>.mp4 after ~1-2 minutes.
 - Post with the Windsor.ai for Social Media connector: connector `instagram`, account `17841437674402716` (marrow.team), action `create_video_post`, params {video_url, caption, share_to_feed:true, thumb_offset: ms of a strong frame}.
 - Log every post in POSTED.md on this branch (date, slot, title, format, hook, caption, media id).
