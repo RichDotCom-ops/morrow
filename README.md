@@ -47,8 +47,16 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-06 morning (8:17) - Mix=marrow, Style=3d: "Where did that decision go?"
-Hook (first second, on screen + voice): "Your team decided something in that meeting. Where is it now?" 3D (three.js, see examples/styles/3d-space.html): glowing 3D cards ("Decided: price $49", "Sam: deck by Friday", "Client call Tuesday") float out of a stylized 3D meeting table, then drift apart and fall into darkness. Beat. The Marrow "m" orb (lime-green glossy sphere) appears and pulls the cards back, snapping them into a clean plan panel (Decided / Who does what / Blocking). Then a chat bubble: someone asks Claude "What did we promise the client?" and the answer appears. End card: "Marrow. Free at marrow.team". 20-26 s. Caption line 2 question e.g. "What gets lost after your meetings?". Never "notes taker".
+### 2026-12-06 morning (8:17) - Mix=marrow, Style=3d, voice Michael: "Where did that decision go?"
+USE THIS EXACT SCRIPT (approved by Hassen). Voice lines (Kokoro speaker 6, speed 1.0, natural):
+1. "You just had a great meeting. Quick question... what did you actually decide?"   [3D: dark room, a glowing meeting table; big on-screen text "WHAT DID YOU DECIDE?" slams in at 0.3 s]
+2. "Monday's call. Three big decisions. Sam's doing the deck. The client wants it Friday."   [three glowing 3D cards rise from the table: "Decided: launch Jan 15", "Sam: deck by Friday", "Client: wants it Friday"]
+3. "By Wednesday? Gone. Nobody remembers who said what."   [cards crack and drift apart, falling into darkness; "WEDNESDAY" label; low boom]
+4. "That's why Marrow exists."   [lime-green glossy Marrow "m" orb lights up in the center]
+5. "Your team meets in Marrow, and it catches everything. What you decided, who's doing it, and by when."   [orb pulls the cards back; they snap into a clean plan panel: Decided / Who does what / By when]
+6. "And later? Just ask. What did we promise the client? Done."   [chat bubble asks it; answer appears: "Deck to the client by Friday. Sam owns it."]
+7. "Marrow. Free for teams, at marrow.team."   [end card: Marrow logo + "Free for teams" + marrow.team]
+Caption: "What did your team actually decide in that meeting?\nWhere do your meeting decisions end up? Marrow is free at marrow.team\n\n#meetings #teamwork #productivity #smallbusiness #aitools"
 ### 2026-12-06 lunch (12:17) - Mix=fun, Style=3d: "How deep is the ocean really?"
 Same scale-reveal energy as the Betelgeuse video but DESCENDING. Hook: "The ocean is deeper than you think." 3D dive with a depth meter: scuba diver depth, Burj Khalifa (828 m) underwater, Titanic wreck (~3,800 m), then Mount Everest (8,849 m) dropped into the Mariana Trench (Challenger Deep ~10,935 m) with ~2 km of water still above its peak. Verify every number with a web search first. Darkening water, particles, sonar pings, deep boom at the trench. End: "Would you go down there?" then the smart ending card: "Some things are hard to find. What your team decided shouldn't be. Marrow, free at marrow.team" (see "Fun videos: smart ending"). Hashtags e.g. #ocean #marianatrench #deepsea #sizecomparison #titanic.
 ### 2026-12-06 night (19:17) - Mix=marrow, Style=3d: "Marrow in 3D"
