@@ -86,7 +86,7 @@ export function createAssistant(AQ,{solo,typing,post,people,myName,canEdit,recen
       let wrote=false;
       if(A.notes_add&&canEdit()){
         const ta=AQ.$('#notes');
-        if(ta){const cur=ta.value||'';ta.value=cur+(cur&&!/\n$/.test(cur)?'\n\n':'')+A.notes_add;ta.dispatchEvent(new Event('input',{bubbles:true}));wrote=true;AQ.toast('Marrow added to the notes.')}
+        if(ta&&window.mwLooksLikeSummary&&window.mwLooksLikeSummary(A.notes_add)){const r=window.mwPutSummary(A.notes_add);wrote=true;AQ.toast(r==='updated'?'Marrow updated the summary in the notes.':'Marrow added the summary to the notes.')}else if(ta){const cur=ta.value||'';ta.value=cur+(cur&&!/\n$/.test(cur)?'\n\n':'')+A.notes_add;ta.dispatchEvent(new Event('input',{bubbles:true}));wrote=true;AQ.toast('Marrow added to the notes.')}
       }else if(A.notes_add)post('You have view-only access, so I could not write in the notes.');
       if(A.organize&&canEdit()){setTimeout(()=>{const b=AQ.$('#org')||AQ.$('#org2');if(b&&!b.disabled)b.click()},wrote?400:0)}
       if(n||dn.length){

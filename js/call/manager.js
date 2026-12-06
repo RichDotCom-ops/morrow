@@ -67,12 +67,12 @@ export function createCall(AQ){
       if(S.open.length)notesOut.push('','Still open',...S.open.map(b));
       let wrote=false;
       const ta=AQ.$('#notes');const canWrite=!(H.liveCanEdit&&!H.liveCanEdit());
-      if(ta&&canWrite&&!ta.readOnly&&!ta.disabled){const cur=ta.value||'';ta.value=cur+(cur.trim()?(/\n$/.test(cur)?'\n':'\n\n'):'')+notesOut.join('\n');ta.dispatchEvent(new Event('input',{bubbles:true}));wrote=true}
+      if(ta&&canWrite&&!ta.readOnly&&!ta.disabled){wrote=window.mwPutSummary?window.mwPutSummary(notesOut.join('\n')):false}
       const out=['Meeting summary',S.summary||'Not much was said.'];
       if(S.actions.length)out.push('','Action items',...S.actions.map(a=>b(own(a))));
-      out.push('',wrote?'I wrote the full meeting notes into the notes, with everyone who was there.':'Made from the meeting captions, so check the details.');
+      out.push('',wrote?(wrote==='updated'?'I updated the meeting notes in the notes, with everyone who was there.':'I wrote the full meeting notes into the notes, with everyone who was there.'):'Made from the meeting captions, so check the details.');
       H.liveSummary(out.join('\n'));summarized=true;
-      AQ.toast(wrote?'Meeting notes written into your notes.':'Summary posted to the chat.');
+      AQ.toast(wrote==='updated'?'Meeting notes updated.':wrote?'Meeting notes written into your notes.':'Summary posted to the chat.');
     }catch{AQ.toast('Could not reach the AI. Try again in a moment.')}
     finally{summarizing=false;ui.summaryBusy(false)}
   }
