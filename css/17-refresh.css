@@ -129,3 +129,23 @@ h1,h2,h3,h4,.logo,.brand{font-family:var(--hf)}
 .av.emo{background:#fff!important;font-size:15px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ico-o:hover{background:#1f2c24}:root:not([data-theme="light"]) .ico-o.on{background:#1f3a28;box-shadow:inset 0 0 0 2px #b6f36a}:root:not([data-theme="light"]) .av.emo{background:#1f2c24!important}}
 :root[data-theme="dark"] .ico-o:hover{background:#1f2c24}:root[data-theme="dark"] .ico-o.on{background:#1f3a28;box-shadow:inset 0 0 0 2px #b6f36a}:root[data-theme="dark"] .av.emo{background:#1f2c24!important}
+
+/* ---- meeting recordings ---- */
+.cm.rec-b{width:auto;padding:0 9px;gap:6px;grid-auto-flow:column;font:700 12px var(--bf);white-space:nowrap}
+.cm.rec-b .rec-dot{width:9px;height:9px;border-radius:50%;background:#e0533d}
+.cm.rec-b.on{background:#5a1f18;color:#ffd9d2}
+.cm.rec-b.on .rec-dot{animation:recp 1.2s infinite}
+@keyframes recp{50%{opacity:.25}}
+#call.recording .call-h{box-shadow:inset 0 -2px 0 #e0533d}
+#call.recording .call-h strong::after{content:" · Recording";color:#ff8a78;font-weight:700}
+@media(max-width:560px){.cm.rec-b span,.cm.ai-l span{display:none}.cm.rec-b,.cm.ai-l{width:28px;padding:0}}
+.recs{margin-top:26px}
+.recs .dh3{display:flex;align-items:center;gap:8px}.recs .dh3 .i{width:18px;height:18px;color:#e0533d}
+.recs .dh3 small{font:500 12.5px var(--bf);color:var(--mut);margin-left:4px}
+.rec-day{margin:14px 0 6px;font:700 12px var(--bf);letter-spacing:.6px;text-transform:uppercase;color:var(--mut)}
+.rec-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);margin-bottom:8px}
+.rec-meta b{display:block;font:600 15px var(--hf);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-meta span{font:400 13px var(--bf);color:var(--mut)}
+.rec-row audio{width:100%;height:36px}
+.rec-act{display:flex;gap:6px}
+@media(max-width:760px){.rec-row{grid-template-columns:1fr}.rec-act .btn{flex:1;justify-content:center}}

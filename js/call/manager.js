@@ -4,10 +4,12 @@ import {createUI} from './ui.js';
 import {createSender,createPlayer,audioCtx} from './wsaudio.js';
 import {createFrameSender,createFrameView} from './wsvideo.js';
 import {createCaptions,createServerCaptions,captionsSupported} from './captions.js';
+import {createRecorder} from './recorder.js';
 const clip=(s,n)=>String(s==null?'':s).slice(0,n);
 export function createCall(AQ){
   const H=AQ.hooks,peers=new Map(),names=new Map();
   let local=null,screenTrack=null,camTrack=null,inCall=false,ui;
+  const rec=createRecorder(),peerStreams=new Map();let recAuto=0;
   // captions + transcript (kept only in memory, for the summary)
   let relaysAt=0,ccOn=false,listenOn=false,caps=null,lastInterim=0,transcript=[],summarized=false,summarizing=false;
   const MAX_LINES=500;
@@ -106,7 +108,7 @@ export function createCall(AQ){
     const p=peers.get(id);if(p){p.close();peers.delete(id)}
     remoteScreens.delete(id);ui.setScreen(id,'','',null);
     if(tell)raw('crelay',{to:id});
-    if(!players.has(id))players.set(id,createPlayer());
+    if(!players.has(id)){const pl=createPlayer();players.set(id,pl);if(rec.on())rec.addNode(pl.node)}
     ensureSender();ui.setConn(id,'relay');
     if(!joinedSound.has(id)){joinedSound.add(id);if(AQ.sound)AQ.sound('join')}
     if(!relayNote){relayNote=true;AQ.toast('Connected through Marrow. Video and screen share are lower quality on this route.')}
@@ -117,7 +119,7 @@ export function createCall(AQ){
     const peer=createPeer({
       send:d=>raw('sig',{to:who.id,d}),
       onScreen:s=>{remoteScreens.set(who.id,s);const st=remoteState.get(who.id);if(st&&st.share)ui.setScreen(who.id,who.name,who.color,s)},
-      onStream:s=>{if(!joinedSound.has(who.id)){joinedSound.add(who.id);if(AQ.sound)AQ.sound('join')}ui.setStream(who.id,who.name,who.color,s)},
+      onStream:s=>{if(!joinedSound.has(who.id)){joinedSound.add(who.id);if(AQ.sound)AQ.sound('join')}peerStreams.set(who.id,s);if(rec.on())rec.add(s);ui.setStream(who.id,who.name,who.color,s)},
       onClose:()=>drop(who.id),
       onFail:()=>goRelay(who.id,true),
       onState:st=>ui.setConn(who.id,st),
@@ -128,7 +130,7 @@ export function createCall(AQ){
     slow.set(who.id,setTimeout(()=>{slow.delete(who.id);if(peers.get(who.id)===peer)goRelay(who.id,true)},10000));
     return peer;
   }
-  function drop(id){const sl=slow.get(id);if(sl){clearTimeout(sl);slow.delete(id)}relay.delete(id);const pl=players.get(id);if(pl){pl.stop();players.delete(id)}stopViews(id);remoteScreens.delete(id);remoteState.delete(id);if(!relay.size&&sender){sender.stop();sender=null}ensureSender();joinedSound.delete(id);if(AQ.sound)AQ.sound('leave');const p=peers.get(id);if(p){p.close();peers.delete(id)}ui.drop(id)}
+  function drop(id){peerStreams.delete(id);if(ui&&ui.setRemoteRec)ui.setRemoteRec(id,false);const sl=slow.get(id);if(sl){clearTimeout(sl);slow.delete(id)}relay.delete(id);const pl=players.get(id);if(pl){pl.stop();players.delete(id)}stopViews(id);remoteScreens.delete(id);remoteState.delete(id);if(!relay.size&&sender){sender.stop();sender=null}ensureSender();joinedSound.delete(id);if(AQ.sound)AQ.sound('leave');const p=peers.get(id);if(p){p.close();peers.delete(id)}ui.drop(id)}
   function maybeOffer(who){
     if(!inCall||peers.has(who.id)||relay.has(who.id))return;
     if(String(myKey())<String(who.id)){const p=connectTo(who,true);p.offer().catch(()=>drop(who.id));announce(who.id)} // lower key starts, so two people never both offer
@@ -159,6 +161,7 @@ export function createCall(AQ){
   }
   function leave(tell=true){
     if(!inCall)return;
+    if(rec.on())stopRec(true);
     inCall=false;
     if(caps){caps.stop();caps=null}ccOn=false;listenOn=false;ui.setCC(false);ui.setListen(false);ui.clearCaptions();
     const offer=tell&&!summarized&&words()>=40&&H.liveSummary;
@@ -168,6 +171,22 @@ export function createCall(AQ){
     [local&&local.stream,screenTrack&&{getTracks:()=>[screenTrack]},camTrack&&{getTracks:()=>[camTrack]}].forEach(s=>{if(s)s.getTracks().forEach(t=>t.stop())});
     local=null;screenTrack=null;camTrack=null;ui.close();
     if(offer)ui.offerSummary(()=>summarize(true),()=>{transcript=[]});else transcript=[];
+  }
+  function recTitle(){try{const st=AQ.state();return (st.cur&&st.cur.title)||'Meeting'}catch{return 'Meeting'}}
+  function startRec(){
+    if(!inCall||rec.on())return;
+    if(!rec.supported()){AQ.toast('This browser cannot record meetings. Try Chrome, Edge or Safari.');return}
+    const streams=[local&&local.stream,...peerStreams.values()],nodes=[...players.values()].map(p=>p.node);
+    if(!rec.start(streams,nodes)){AQ.toast('Could not start recording.');return}
+    ui.setRec(true);raw('crec',{on:1});if(H.liveEvent)H.liveEvent('started recording the meeting');
+    AQ.toast('Recording the meeting audio. Everyone in the call can see it.');
+    clearTimeout(recAuto);recAuto=setTimeout(()=>{if(rec.on()){stopRec(false);AQ.toast('Recording stopped after 2 hours.')}},rec.maxMs);
+  }
+  async function stopRec(quiet){
+    if(!rec.on())return;clearTimeout(recAuto);ui.setRec(false);raw('crec',{on:0});
+    const r=await rec.stop(recTitle());
+    if(r){if(H.liveEvent)H.liveEvent('saved a meeting recording');AQ.toast('Recording saved. Find it on your dashboard under Recordings.');if(window.mwRecsChanged)window.mwRecsChanged()}
+    else if(!quiet)AQ.toast('The recording was too short to save.');
   }
   const setVideo=()=>{peers.forEach(p=>{p.setTrack('video',camTrack).catch(()=>{});p.setTrack('screen',screenTrack).catch(()=>{})});ensureSender()};
   const api={
@@ -196,6 +215,7 @@ export function createCall(AQ){
       if(listenOn){listenOn=false;ui.setListen(false);if(caps){caps.stop();caps=null}AQ.toast('Marrow AI paused. It is not hearing you now.')}
       else{listenOn=true;ui.setListen(true);startCaps();AQ.toast('Marrow AI is listening again.')}
     },
+    toggleRec(){if(rec.on())stopRec(false);else startRec()},
     summarize:()=>summarize(false),
     leave:()=>leave(true)
   };
@@ -205,7 +225,7 @@ export function createCall(AQ){
     join,leave,inCall:()=>inCall,
     onMessage(p,who){
       const k=p.k;
-      if(k==='chi'){if(inCall){raw('chere',{to:who.id});maybeOffer(who)}}
+      if(k==='chi'){if(inCall){raw('chere',{to:who.id});maybeOffer(who);if(rec.on())setTimeout(()=>raw('crec',{on:1}),800)}}
       else if(k==='chere'){if(p.to===myKey())maybeOffer(who)}
       else if(k==='sig'){
         if(p.to!==myKey()||!inCall||relay.has(who.id))return;
@@ -223,6 +243,7 @@ export function createCall(AQ){
       else if(k==='crelay'){if(p.to===myKey())goRelay(who.id,false)}
       else if(k==='vf'){if(inCall&&relay.has(who.id)&&(p.s===0||p.s===1)){view(who.id,p.s).push(p.d);if(p.s===1){const st=remoteState.get(who.id);if(st&&st.share)ui.setScreen(who.id,who.name,who.color,remoteScreens.get(who.id))}}}
       else if(k==='aud'){if(inCall&&relay.has(who.id)){const pl=players.get(who.id);if(pl)pl.push(p.d)}}
+      else if(k==='crec'){if(inCall){ui.setRemoteRec(who.id,p.on===1);AQ.toast(who.name+(p.on===1?' started recording this meeting.':' stopped recording.'))}}
       else if(k==='cbye')drop(who.id);
     }
   };

@@ -44,6 +44,7 @@ export function createPlayer(){
       if(at<now+0.05||at>now+1.2)at=now+0.25; // start, or resync after a gap / too much delay
       const n=c.createBufferSource();n.buffer=ab;n.connect(out);n.start(at);at+=ab.duration;
     },
+    node:out,
     stop(){try{out.disconnect()}catch{}if(el){el.srcObject=null;el=null}}
   };
 }

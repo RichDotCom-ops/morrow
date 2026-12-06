@@ -32,7 +32,9 @@ export function createUI(AQ,api){
   const chb=el('button','cm');chb.type='button';chb.title='Open the chat';chb.setAttribute('aria-label','Chat');chb.innerHTML='<svg class="i"><use href="#i-chat"/></svg><span>Chat</span>';
   chb.onclick=()=>{const b=document.getElementById('chat-btn');if(b)b.click()};
   const aib=el('button','cm ai-l');aib.type='button';aib.title='Marrow AI listens to the meeting so it can write the plan. Tap to pause.';aib.setAttribute('aria-label','Marrow AI listening');aib.setAttribute('aria-pressed','false');aib.innerHTML='<i class="ai-dot" aria-hidden="true"></i><span>AI</span>';aib.onclick=()=>api.toggleListen();
-  tools.append(aib,ccb,sumb,chb);
+  const recb=el('button','cm rec-b');recb.type='button';recb.title='Record the meeting audio (saved in this browser)';recb.setAttribute('aria-label','Record meeting');recb.setAttribute('aria-pressed','false');recb.innerHTML='<i class="rec-dot" aria-hidden="true"></i><span>Rec</span>';recb.onclick=()=>api.toggleRec();
+  const recOthers=new Set();
+  tools.append(aib,recb,ccb,sumb,chb);
   // collapse: shrink the meeting to a small bar so the document gets the whole screen (the call keeps going)
   let mini=false;try{mini=sessionStorage.getItem('aq_callmini')==='1'}catch{}
   const minb=el('button','cm cmin');minb.type='button';
@@ -115,6 +117,8 @@ apply()};
     clearTimeout(c.t);c.t=setTimeout(()=>{c.row.remove();capLines.delete(id);if(!capLines.size)ccBox.hidden=true},fin?5500:9000);
   }
   function clearCaptions(){capLines.forEach(c=>{clearTimeout(c.t);c.row.remove()});capLines.clear();ccBox.hidden=true}
+  function setRec(on){recb.classList.toggle('on',on);recb.setAttribute('aria-pressed',on?'true':'false');recb.querySelector('span').textContent=on?'Stop':'Rec';recb.title=on?'Stop and save the recording':'Record the meeting audio (saved in this browser)';box.classList.toggle('recording',on||recOthers.size>0)}
+  function setRemoteRec(id,on){if(on)recOthers.add(id);else recOthers.delete(id);box.classList.toggle('recording',recb.classList.contains('on')||recOthers.size>0)}
   function setListen(on){aib.classList.toggle('on',on);aib.setAttribute('aria-pressed',on?'true':'false');aib.title=on?'Marrow AI is listening. Tap to pause.':'Marrow AI is paused. Tap to let it listen.'}
   function setCC(on){ccShow=on;ccb.classList.toggle('on',on);ccb.setAttribute('aria-pressed',on?'true':'false');if(!on)clearCaptions()}
   function summaryBusy(b){sumb.disabled=b;sumb.classList.toggle('busy',b);sumb.querySelector('span').textContent=b?'Summarizing…':'Summarize'}
@@ -150,9 +154,9 @@ apply()};
   function count(){title.textContent='Call · '+[...tiles.keys()].filter(k=>!String(k).endsWith('#s')).length}
   return {
     open(){box.hidden=false;loadW();apply();if(mode==='full'&&!mini&&box.requestFullscreen&&!document.fullscreenElement)box.requestFullscreen().catch(()=>{})},
-    close(){box.hidden=true;grid.textContent='';tiles.clear();count();apply();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},
+    close(){recOthers.clear();box.classList.remove('recording');recb.classList.remove('on');recb.querySelector('span').textContent='Rec';box.hidden=true;grid.textContent='';tiles.clear();count();apply();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},
     isOpen:()=>!box.hidden,
-    setCaption,clearCaptions,setCC,setListen,summaryBusy,offerSummary,
+    setCaption,clearCaptions,setCC,setListen,setRec,setRemoteRec,summaryBusy,offerSummary,
     setLocal(id,name,color,stream){const t=tile(id,name+' (you)',color,true);if(stream&&t.v.srcObject!==stream)t.v.srcObject=stream},
     setStream(id,name,color,stream){const t=tile(id,name,color,false);if(t.v.srcObject!==stream)t.v.srcObject=stream;t.v.play&&t.v.play().catch(()=>{});
       const at=stream.getAudioTracks(),key=at.map(x=>x.id).join();
