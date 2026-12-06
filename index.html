@@ -225,7 +225,8 @@
 <div id="v-set" class="view"><div class="wrap page setp">
  <div class="sethero"><div class="avatar" id="s-av" aria-hidden="true">M</div><div><h2>Settings</h2><p id="s-sub">Manage your profile, look and account.</p></div><span class="betatag">Beta</span></div>
  <section class="scard"><div class="shd"><span class="si2 g"><svg class="i"><use href="#i-users"/></svg></span><div><h3>Profile</h3><p>How you appear to teammates in live canvases.</p></div></div>
-  <label class="f">Display name</label><input class="in" id="s-name" maxlength="40">
+  <label class="f">Display name or nickname</label><input class="in" id="s-name" maxlength="40" placeholder="What your team sees, like Hass">
+  <label class="f">Profile icon</label><p class="ico-hint">Pick a fun icon, or keep your first letter. Teammates see it in live canvases.</p><div class="ico-grid" id="s-icons" role="group" aria-label="Profile icon"></div>
   <label class="f">Email</label><input class="in" id="s-email" disabled>
  </section>
  <section class="scard"><div class="shd"><span class="si2 b"><svg class="i"><use href="#i-palette"/></svg></span><div><h3>Appearance</h3><p>Pick a theme. It applies right away.</p></div></div>
@@ -342,6 +343,7 @@
 <script src="js/app/16-settings-ui.js"></script>
 <script src="js/app/17-feedback.js"></script>
 <script src="js/app/18-comments.js"></script>
+<script src="js/app/19-icons.js"></script>
 <script src="js/ui/claude-connect.js"></script>
 <script src="js/ui/meeting-first.js"></script>
 <script src="js/ui/tour.js"></script>

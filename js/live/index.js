@@ -229,7 +229,7 @@ function connect(room,isHost){
   function onPresence(state){
     const list=[];
     Object.keys(state||{}).forEach(k=>(state[k]||[]).forEach(p=>{
-      const c=cleanPeer(p);if(c&&c.id&&!list.some(x=>x.id===c.id))list.push({id:c.id,name:c.name,host:c.host,lm:(p&&(p.lm==='view'||p.lm==='comment'))?p.lm:'',color:safeColor(p&&p.color,AQ.colorFor(c.id))});
+      const c=cleanPeer(p);if(c&&c.id&&!list.some(x=>x.id===c.id))list.push({id:c.id,name:c.name,icon:(p&&typeof p.icon==='string'&&/^[a-z]{1,12}$/.test(p.icon))?p.icon:'',host:c.host,lm:(p&&(p.lm==='view'||p.lm==='comment'))?p.lm:'',color:safeColor(p&&p.color,AQ.colorFor(c.id))});
     }));
     sess.peerCount=list.length;sess.peerNames=list.map(x=>x.name);
     // the host is the first person who says so; later claims are ignored
@@ -242,7 +242,7 @@ function connect(room,isHost){
     AQ.setPresence(list,sess.key);
     ui.render();
   }
-  sess.ch=openChannel(AQ.rt(),room,{key,name,color,host:isHost,lm:linkMode==='edit'?'':linkMode},{
+  sess.ch=openChannel(AQ.rt(),room,{key,name,color,icon:(AQ.myIcon&&AQ.myIcon())||'',host:isHost,lm:linkMode==='edit'?'':linkMode},{
     onMessage,onPresence,
     onStatus(s){
       if(s==='SUBSCRIBED'){
