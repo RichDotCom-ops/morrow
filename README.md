@@ -3,6 +3,13 @@
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
 **Read RULES.md first: the working rules between Hassen and Claude (Dec 7).**
 
+## USE THE 3D CHARACTER-STORY STYLE FOR THE NEXT VIDEOS (Hassen, Dec 7 evening)
+Hassen found a viral (15M views) 3D cartoon story (cozy lit rooms, one chunky cartoon character, relatable "you do X but forget Y" twist) and said: "Make sure to use this kinda animations for next video since it looks watchable." So from now on, make the NEXT videos (fun AND marrow) in this style: a 3D cartoon character in a few short, cozy, well-lit scenes, each scene = one prop-rich diorama, a relatable story with a twist, big Bricolage hook text on top, Inter word captions, same Ryan 0.95 voice.
+- Working template: examples/styles/3d-character-story.html (+ .snd.py, .lines.txt). Copy it to a work dir, change lines/scenes/props. It has mkChar() (hoodie color, skin tone, moods, arms, talking mouth), room(), lights(), canvas-texture signs, per-scene camera moves, flash cuts.
+- Rules learned: keep the character BEHIND furniture (z about -0.9) and give every desk/table a solid front panel so his body never clips through objects; camera x1.4/z x1.75 pull-back so props do not fill the screen; keep top text out of the way of props.
+- Fun posts: relatable everyday moments (not office humor) ending with the smart Marrow card. Marrow posts: story first, Marrow only as the payoff in the last third.
+- Reference post: "You never forget coffee, Wi-Fi, pizza... but the meeting" (id 17917553214512798). Check its watch time/skip rate on the 8:17 run and compare with the 3D scale videos.
+
 ## MARROW VIDEOS = 3D SCALE VIDEOS (Hassen, Dec 7 4:43 PM)
 The 3D "how big / how far / how deep" videos (Earth is tiny 1,320 views, ocean dive 736, biggest animals 287+ with 30% skip) win; Marrow pitch videos get 14-120 views. So EVERY Mix=marrow video is now made in the same 3D scale-journey style as the ocean dive: 3D scene, camera move, live counter, objects growing/stacking, big reveal, then Marrow in the last 4-6 s as the payoff, ending on marrow.team.
 Topic must be about meetings/teamwork/memory, framed as a scale question. Ideas (verify every number with one web search and say it as the source does; if a number can't be verified, use plain arithmetic the viewer can check instead, and never invent stats):
