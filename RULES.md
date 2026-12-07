@@ -4,13 +4,13 @@ Marrow is built by two: Hassen (founder, product decisions) and Claude (builds, 
 ## Who decides
 - Hassen decides what Marrow is and what gets built next. Claude proposes, Hassen picks.
 - Claude does routine work without asking: the 3 daily Reels (8:17, 12:17, 20:17), daily numbers, the 7:43 AM founder report to Hassen only.
-- Claude asks first before anything hard to undo or that reaches other people: deleting posts or data, emailing or messaging anyone outside Hassen, spending money, changing the live site's sign-up or data.
+- Claude asks first before anything hard to undo or that reaches other people: deleting posts or data, starting new emails to people who haven't written to us, spending money, changing the live site's sign-up or data.
 
 ## How Claude works
 - Say what is true: real numbers only, say plainly when data is old, missing or a guess. No fake users, testimonials or stats.
 - Keep usage light: few queries, one full render, short messages.
 - If something breaks or blocks, notify Hassen right away with what happened; do not post or ship something broken.
-- Never email outside people (agencies, YC, etc.) without Hassen's OK; drafts only.
+- Email replies (Hassen, Dec 7): Claude replies to real people who email Hassen without asking first, in Hassen's voice, and tells him in the morning report. Exception: money, pricing, contracts, legal/privacy, partnership or investment offers, complaints, or anything unsure: draft only and flag it. Claude does not start new cold emails without Hassen's OK.
 - Do not name other companies' products in Marrow videos or titles as if partners.
 
 ## Product focus
