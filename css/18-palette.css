@@ -6,3 +6,16 @@
 ::selection{background:#C6F432;color:#0B0B0C}
 /* logo mark (Dec 6): lime tile, black "m" whose last stroke ends in a dot = the meeting it remembers */
 .brand-mark{background:url(../img/logo-mark.svg) center/100% 100% no-repeat!important;color:transparent!important;font-size:0!important;transform:none!important;box-shadow:none!important}
+/* one icon style everywhere (Dec 6): same round line weight, icons sit on black tiles with lime glyphs (light) or graphite tiles (dark) */
+header svg[stroke="currentColor"],#v-landing svg[stroke="currentColor"],#v-dash svg[stroke="currentColor"],#v-auth svg[stroke="currentColor"],#v-set svg[stroke="currentColor"],
+#app svg[stroke="currentColor"],#v-app svg[stroke="currentColor"],button svg[stroke="currentColor"],.btn svg[stroke="currentColor"]{stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i{background:#0B0B0C!important;color:#C6F432!important;border:1px solid #0B0B0C!important;box-shadow:0 6px 14px -8px rgba(11,11,12,.55),inset 0 1px 0 rgba(255,255,255,.06)!important}
+#v-landing .card.feat .card-icon svg,.how-ic svg,.si svg,.si2 svg,.as-ic svg,.wc-ic svg{color:#C6F432!important;stroke:currentColor}
+/* first tile of each row is the lime one, like the logo */
+#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1{background:#C6F432!important;color:#0B0B0C!important;border-color:#C6F432!important}
+#v-landing .card.feat.c5 .card-icon svg,.how-ic.h1 svg,.si.g svg,.si2.g svg,.as-ic.t1 svg{color:#0B0B0C!important}
+.qcard>svg.i{padding:8px;border-radius:11px;width:38px!important;height:38px!important;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i):not(.c5 .card-icon,.h1,.g,.t1){background:#1A1A1D!important;border-color:#2A2A2E!important}}
+:root[data-theme="dark"] :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i):not(.c5 .card-icon,.h1,.g,.t1){background:#1A1A1D!important;border-color:#2A2A2E!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1){background:#C6F432!important;border-color:#C6F432!important;color:#0B0B0C!important}}
+:root[data-theme="dark"] :is(#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1){background:#C6F432!important;border-color:#C6F432!important;color:#0B0B0C!important}
