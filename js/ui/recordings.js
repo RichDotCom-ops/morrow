@@ -12,7 +12,7 @@
     var c=client();if(!c)return Promise.resolve({uid:'',rows:[]});
     return c.auth.getSession().then(function(s){
       var uid=s&&s.data&&s.data.session&&s.data.session.user&&s.data.session.user.id||'';if(!uid)return {uid:'',rows:[]};
-      return c.from('morrow_recordings').select('id,room,title,at,dur,size,mime,path,created_by').order('at',{ascending:false}).limit(100)
+      return c.from('morrow_recordings').select('id,room,title,at,dur,size,mime,path,created_by,private').order('at',{ascending:false}).limit(100)
         .then(function(r){return {uid:uid,rows:(r&&r.data)||[]}});
     }).catch(function(){return {uid:'',rows:[]}});
   }
@@ -29,7 +29,7 @@
       local.forEach(function(r){byId[r.id]=r});
       // a recording that never made it to the account (tab closed, offline): try uploading it again once
       if(uid&&window.mwUploadRec)local.forEach(function(r){if(UUID.test(r.id)&&r.room&&!tried[r.id]&&!rows.some(function(k){return k.id===r.id})){tried[r.id]=1;window.mwUploadRec(r).then(function(ok){if(ok)render()})}});
-      var items=rows.map(function(k){return {id:k.id,at:Date.parse(k.at),title:k.title,dur:k.dur,size:k.size,type:k.mime,path:k.path,mine:k.created_by===uid,cloud:true,blob:byId[k.id]&&byId[k.id].blob}});
+      var items=rows.map(function(k){return {id:k.id,at:Date.parse(k.at),title:k.title,dur:k.dur,size:k.size,type:k.mime,path:k.path,mine:k.created_by===uid,priv:!!k.private,cloud:true,blob:byId[k.id]&&byId[k.id].blob}});
       local.forEach(function(r){if(!rows.some(function(k){return k.id===r.id}))items.push({id:r.id,at:r.at,title:r.title,dur:r.dur,size:r.size,type:r.type,blob:r.blob,cloud:false,mine:true})});
       items.sort(function(a,b){return b.at-a.at});
       var paths=items.filter(function(i){return i.cloud&&!i.blob}).map(function(i){return i.path});
@@ -40,12 +40,14 @@
           var d=new Date(r.at),day=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
           if(day!==lastDay){var h=document.createElement('div');h.className='rec-day';h.textContent=day;list.appendChild(h);lastDay=day}
           var u='';if(r.blob){u=URL.createObjectURL(r.blob);urls.push(u)}else u=signed[r.path]||'';
-          var tag=r.cloud?(r.mine?'In your account · shared with the meeting':'Shared with you'):'Only on this device';
+          var tag=r.cloud?(r.mine?(r.priv?'In your account · private, only you':'In your account · shared with the meeting'):'Shared with you'):'Only on this device';
           var row=document.createElement('div');row.className='rec-row';
           row.innerHTML='<div class="rec-meta"><b>'+esc(r.title)+'</b><span>'+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+fmtDur(r.dur)+' · '+fmtSize(r.size)+'</span><span class="rec-tag'+(r.cloud?' on':'')+'">'+esc(tag)+'</span></div>'+
             (u?'<audio controls preload="none" src="'+esc(u)+'"></audio>':'<span class="rec-tag">Could not load. Refresh to try again.</span>')+
-            '<div class="rec-act">'+(u?'<a class="btn ghost sm" download="'+esc(fileName(r,d))+'" href="'+esc(u)+'" title="Download">Download</a>':'')+
+            '<div class="rec-act">'+(r.cloud&&r.mine?'<button class="btn ghost sm rec-pv" type="button">'+(r.priv?'Share with meeting':'Make private')+'</button>':'')+(u?'<a class="btn ghost sm" download="'+esc(fileName(r,d))+'" href="'+esc(u)+'" title="Download">Download</a>':'')+
             '<button class="btn ghost sm rec-del" type="button">'+(r.cloud&&!r.mine?'Remove':'Delete')+'</button></div>';
+          var pv=row.querySelector('.rec-pv');
+          if(pv){pv.title=r.priv?'Let everyone signed in to this meeting play it again':'Only you will be able to play it';pv.onclick=function(){pv.disabled=true;(window.mwSetRecPrivate?window.mwSetRecPrivate(r.id,!r.priv):Promise.resolve(false)).then(function(ok){if(typeof toast==='function')toast(ok?(r.priv?'Shared with everyone who was in the meeting.':'Made private. Only you can play it now.'):'Could not change it. Try again.');render()})}}
           var b=row.querySelector('.rec-del');
           if(r.cloud&&!r.mine){b.title='Remove it from your account (others keep it)';arm(b,'Remove',function(){c.from('morrow_recording_access').delete().eq('rec_id',r.id).eq('user_id',uid).then(function(){return delLocal(r.id)}).then(render)})}
           else if(r.cloud){b.title='Delete it for everyone in the meeting';arm(b,'Delete',function(){c.storage.from('recordings').remove([r.path]).then(function(){return c.from('morrow_recordings').delete().eq('id',r.id)}).then(function(){return delLocal(r.id)}).then(render)})}

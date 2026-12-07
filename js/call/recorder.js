@@ -29,7 +29,7 @@ export function createRecorder(){
     },
     add,addNode,
     // stop and save; returns the saved record (or null)
-    stop(title,id,room){
+    stop(title,id,room,priv){
       return new Promise(res=>{
         if(!mr){res(null);return}
         const m=mr;mr=null;clearTimeout(stopT);
@@ -39,7 +39,7 @@ export function createRecorder(){
           const blob=new Blob(chunks,{type});chunks=[];
           const dur=Math.round((Date.now()-startedAt)/1000);
           if(dur<2||!blob.size){res(null);return}
-          const rec={id:id||(Date.now().toString(36)+Math.random().toString(36).slice(2,6)),at:startedAt,title:String(title||'Meeting').slice(0,80),room:room||'',dur,size:blob.size,type,blob};
+          const rec={id:id||(Date.now().toString(36)+Math.random().toString(36).slice(2,6)),at:startedAt,title:String(title||'Meeting').slice(0,80),room:room||'',private:!!priv,dur,size:blob.size,type,blob};
           try{await saveRec(rec);res(rec)}catch{res(null)}
         };
         try{m.stop()}catch{res(null)}

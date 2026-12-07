@@ -18,8 +18,13 @@ export async function uploadRec(AQ,rec,room){
     await joinRec(AQ,rec.id,room);
     const up=await sb.storage.from('recordings').upload(path,rec.blob,{contentType:rec.type,upsert:false});
     if(up.error)return false;
-    const ins=await sb.from('morrow_recordings').insert({id:rec.id,room,title:rec.title,at:new Date(rec.at).toISOString(),dur:rec.dur,size:rec.size,mime:rec.type,path});
+    const ins=await sb.from('morrow_recordings').insert({id:rec.id,room,title:rec.title,at:new Date(rec.at).toISOString(),dur:rec.dur,size:rec.size,mime:rec.type,path,private:!!rec.private});
     if(ins.error){try{await sb.storage.from('recordings').remove([path])}catch{}return false}
     return true;
   }catch{return false}
+}
+// switch a recording between only-me and shared with the meeting (only the person who recorded it can)
+export async function setRecPrivate(AQ,id,priv){
+  if(!isRecId(id)||!signedIn(AQ))return false;
+  try{const {data,error}=await AQ.sb().rpc('morrow_rec_set_private',{p_rec:id,p_private:!!priv});return !error&&data===true}catch{return false}
 }
