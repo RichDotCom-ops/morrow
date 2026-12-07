@@ -3,6 +3,15 @@
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
 **Read RULES.md first: the working rules between Hassen and Claude (Dec 7).**
 
+## STEP UP (Hassen + Claude, Dec 7; applies from the 12:17 run on) - read before every video
+Why: 30-day IG summary = 7,146 views but only 17 followers (-5.6%). People watch, nobody follows. 3D scale videos hold best (9-13 s avg watch, skip ~0.38); pitch-style Marrow videos get ~100 views.
+- SERIES: 3D scale videos are a numbered series "Scale #N" (Earth=#1, Ocean=#2, Altitude=#3, biggest animals=#4, next=#5...). Show "SCALE #N" small on screen in the first second; give every new one the next number.
+- FOLLOW REASON: end card of every 3D scale video says (spoken + on screen) "Follow for Scale #N+1". Fun videos still keep the Marrow smart ending line, but put the follow line FIRST, then Marrow.
+- CAPTION: add "Follow for the next one" as part of line 2 (still exactly 5 hashtags, no emojis).
+- Business (Mix=marrow) posts: no more pure product videos. Wrap Marrow in a hook people like (relatable moment, curiosity, a scale/reveal) and keep the real product shown for only the last few seconds.
+- TEST: every 4th fun post is a relatable-moment video (everyday human moments people know are true and send to a friend, e.g. grandma slips you money behind mom's back; the table all fighting to pay the bill; the friend who got rejected then tells the homies the opposite). Animated 2D or 3D, never filmed people, no brand names, end with marrow.team. Compare its watch time and skip rate with the 3D ones.
+- Hassen replies to comments in the first hour (Claude can't). Mention in the morning report which video is getting comments.
+
 ## Account strategy (Hassen's rules, most important, latest: Dec 5 1 PM)
 Hassen: "I don't want them office-like or types-like. Normal, good, watchable, actually engaging videos people like. 2 out of 4 about the business, the other 2 any content that's fun to watch, so people follow."
 - Mix: alternate. 2 of every 4 posts are about the business (Marrow), 2 of 4 are fun posts on ANY topic. Rule: if the last post in POSTED.md has Mix=marrow, this one is Mix=fun; otherwise this one is Mix=marrow.
@@ -55,7 +64,7 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-07 lunch (12:17) - Mix=fun, Style=3d "scale journey"
+### 2026-12-07 lunch (12:17) - Mix=fun, Style=3d "scale journey", Series=Scale #4 (follow CTA: "Follow for Scale #5")
 "The biggest animals that ever lived, side by side." Camera slides along a line-up on a ground plane with a live LENGTH meter: human (1.7 m), giraffe (~5.5 m tall), African elephant, great white shark (~6 m), T. rex (~12 m), megalodon (estimates ~15-18 m, say "estimated"), blue whale (up to ~30 m), then the reveal: Argentinosaurus (estimated ~35 m) towering over everything, pull back. End question: "Which one would you not want to meet?" Then the Marrow ending like the ocean video: "Some things are too big to miss. So is what your team decided. Marrow, free at marrow.team". Caption line 3: "Made by Marrow, free AI meeting workspace for teams: marrow.team". Verify numbers; label estimates as estimates.
 
 ## Visual style rotation (Hassen: "stop making every video look the same")
