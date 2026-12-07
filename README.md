@@ -16,9 +16,8 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 - Instagram ranks by keywords too: put 2-3 plain search words in the first caption line and on screen in the first seconds (e.g. "AI meeting notes", "brain teaser", "life hack").
 - Caption: line 1 = hook with keywords; line 2 = a question or challenge for comments; then the 5 hashtags. No emojis.
 
-## Posting schedule (Hassen, Dec 6): 4 videos a day at 5:17 AM, 8:17 AM, 12:17 PM, 8:17 PM Louisville time.
-SKIP: 2026-12-06 early (5:17) slot was already made (posted, media 17973038919232374) and posted by hand ("One tap later", curiosity 3D product video). If today is 2026-12-06 and this is the 5:17 run, do nothing and stop.
-Curiosity rule for Marrow videos (Hassen): make people think "wait, what is this?" - show the real product doing something impressive (messy talk in, clean plan out) with little explanation, premium 3D look, lots of motion and sound effects, end on marrow.team. Use DESKTOP screenshots of the site (1280x800+), never phone-size.
+## Posting schedule
+3 videos a day (Hassen, Dec 6 10:14 PM: "make 3 videos instead of 4"): 8:17 AM, 12:17 PM, 8:17 PM Louisville time. The 5:17 AM slot is gone; stats are pulled on the 8:17 AM run.
 
 ## Voice: sound like a real person (Hassen, Dec 6)
 Piper ryan/lessac sound robotic. Use Kokoro (much more human) for every voiceover:
