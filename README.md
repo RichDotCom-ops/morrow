@@ -64,9 +64,6 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-07 lunch (12:17) - Mix=fun, Style=3d "scale journey", Series=Scale #4 (follow CTA: "Follow for Scale #5")
-"The biggest animals that ever lived, side by side." Camera slides along a line-up on a ground plane with a live LENGTH meter: human (1.7 m), giraffe (~5.5 m tall), African elephant, great white shark (~6 m), T. rex (~12 m), megalodon (estimates ~15-18 m, say "estimated"), blue whale (up to ~30 m), then the reveal: Argentinosaurus (estimated ~35 m) towering over everything, pull back. End question: "Which one would you not want to meet?" Then the Marrow ending like the ocean video: "Some things are too big to miss. So is what your team decided. Marrow, free at marrow.team". Caption line 3: "Made by Marrow, free AI meeting workspace for teams: marrow.team". Verify numbers; label estimates as estimates.
-
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
 1. sticker - colorful blobs + sticker text (head.part, examples/*.body.part). Max 1 in 4.
