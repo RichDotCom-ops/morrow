@@ -1,6 +1,7 @@
 # Marrow video kit
 
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
+**Read RULES.md first: the working rules between Hassen and Claude (Dec 7).**
 
 ## Account strategy (Hassen's rules, most important, latest: Dec 5 1 PM)
 Hassen: "I don't want them office-like or types-like. Normal, good, watchable, actually engaging videos people like. 2 out of 4 about the business, the other 2 any content that's fun to watch, so people follow."
