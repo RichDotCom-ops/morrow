@@ -27,7 +27,7 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 - Caption: line 1 = hook with keywords; line 2 = a question or challenge for comments; then the 5 hashtags. No emojis.
 
 ## Posting schedule
-5 videos a day (Hassen, Dec 7: "upload 5 video instead"): 8:17 AM, 11:17 AM, 2:17 PM, 5:17 PM, 8:17 PM Louisville time. Stats are pulled on the 8:17 AM run. Keep the half Marrow, half fun mix.
+3 videos a day (Hassen, Dec 7 2:39 PM: "just do 3", after briefly trying 5): 8:17 AM, 12:17 PM, 8:17 PM Louisville time. Stats are pulled on the 8:17 AM run. Keep the half Marrow, half fun mix.
 
 ## Voice: sound like a real person (Hassen, Dec 6)
 Piper ryan/lessac sound robotic. Use Kokoro (much more human) for every voiceover:
