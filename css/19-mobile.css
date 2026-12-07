@@ -1,0 +1,35 @@
+/* Mobile polish (Dec 7): roomier, tidier phone layout */
+#rec-btn[hidden],.rec-top[hidden]{display:none!important}
+@media (max-width:640px){
+  /* top menu: logo + Canvas + help + profile fit on one line */
+  header #nav a[data-go="dash"],header #nav a[data-go="set"]:not(.nav-av){display:none!important}
+  header #nav{gap:8px!important}
+  header #nav .btn.sm{padding:8px 14px!important;font-size:14px!important;min-height:0!important}
+  header .brand-mark{width:30px!important;height:30px!important}
+  /* dashboard numbers: compact, easy to scan */
+  .dstats{gap:10px!important}
+  .dstats .stat2{padding:14px 12px!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;min-height:0!important}
+  .dstats .si{width:34px!important;height:34px!important;border-radius:10px!important}
+  .dstats .si svg{width:17px!important;height:17px!important}
+  html body .dstats .stat2 b{font-size:24px!important;line-height:1!important}
+  html body .dstats .stat2 div span{font-size:12px!important;line-height:1.3!important;display:block;margin-top:4px}
+  /* start fast cards: tighter */
+  .qcard{padding:16px 14px!important;gap:6px!important}
+  .qcard>svg.i{width:34px!important;height:34px!important;padding:7px!important}
+  .qcard b{font-size:16px!important}
+  .qcard span{font-size:13px!important;line-height:1.35!important}
+  /* hero card */
+  .dh{padding:22px 18px!important}
+  .dh h1,.dh h2{font-size:30px!important;line-height:1.1!important}
+  /* canvas top tools: five even buttons, labels never cut */
+  .meet-btn span,#call-btn span{white-space:nowrap}
+  #v-app .tbar>#call-btn>#call-t{font-size:0!important;text-overflow:clip!important}
+  #v-app .tbar>#call-btn>#call-t::after{content:"Meet";font-size:11.5px}
+  #v-app .tbar>#call-btn.live-on>#call-t::after{content:"End"}
+  /* cookie notice: smaller so it doesn't cover the page */
+  .ckb,#consent{max-height:46vh!important;padding:16px!important}
+  .ckb b,.ckb h2,.ckb h3{font-size:17px!important}
+  .ckb p,.ckb .p{font-size:13px!important;line-height:1.45!important}
+  .ckb button{padding:11px 12px!important;font-size:15px!important}
+}
+@media (max-width:640px){#v-app .tbar>#call-btn:not(.live-on),#v-app .tbar>#call-btn:not(.live-on) svg{color:#0B0B0C!important}}
