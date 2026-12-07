@@ -27,3 +27,9 @@ header svg[stroke="currentColor"],#v-landing svg[stroke="currentColor"],#v-dash 
 #nav .nav-avi .mwi{width:17px;height:17px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #nav .nav-avi:not(.mw-ic){background:#C6F432!important;color:#0B0B0C}}
 :root[data-theme="dark"] #nav .nav-avi:not(.mw-ic){background:#C6F432!important;color:#0B0B0C}
+/* help moved from the floating corner button into the top menu (Dec 7) */
+#helpfab,.helpfab,.helpbubble{display:none!important}
+.helpmenu{top:68px!important;bottom:auto!important;right:16px!important}
+#nav .nav-help{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0;margin:0 2px}
+#nav .nav-help:hover{border-color:#C6F432;color:#C6F432}
+#nav .nav-help .i{width:18px;height:18px}

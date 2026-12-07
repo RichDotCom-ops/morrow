@@ -168,6 +168,8 @@ export function createCall(AQ){
     if(!inCall)return;
     if(rec.on())stopRec(true);
     inCall=false;
+    // guests: invite them to keep this meeting (notes, plan, recording) in a free account
+    if(tell&&!signedIn(AQ))setTimeout(()=>{try{AQ.toast('Keep this meeting? Sign up free to save the notes, plan and recording to your account.','Save it',()=>{try{window.mtrack&&mtrack('signup_click')}catch{}if(typeof window.go==='function')window.go('auth','signup')})}catch{}},1200);
     if(caps){caps.stop();caps=null}ccOn=false;listenOn=false;ui.setCC(false);ui.setListen(false);ui.clearCaptions();
     const offer=tell&&!summarized&&words()>=40&&H.liveSummary;
     if(tell)raw('cbye',{});
