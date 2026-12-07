@@ -33,7 +33,7 @@ function buildPicker(){var box=$('#s-icons');if(!box||box.dataset.built)return;b
     if(k!==null&&me&&k!==(me.icon||'')){
       if(sb){var r=await sb.auth.updateUser({data:{icon:k}});if(r.error){toast(r.error.message);return}}
       me.icon=k;if(window.AQ&&AQ.hooks&&AQ.hooks.iconChanged)try{AQ.hooks.iconChanged(k)}catch(e){}
-      try{if(typeof renderPresence==='function')renderPresence()}catch(e){}
+      try{if(typeof renderPresence==='function')renderPresence()}catch(e){}try{if(typeof nav==='function')nav()}catch(e){}
     }
     pickedIcon=null;if(old)await old.call(this);paintAv()}}
 })();

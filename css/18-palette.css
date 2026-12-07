@@ -19,3 +19,11 @@ header svg[stroke="currentColor"],#v-landing svg[stroke="currentColor"],#v-dash 
 :root[data-theme="dark"] :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i):not(.c5 .card-icon,.h1,.g,.t1){background:#1A1A1D!important;border-color:#2A2A2E!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1){background:#C6F432!important;border-color:#C6F432!important;color:#0B0B0C!important}}
 :root[data-theme="dark"] :is(#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1){background:#C6F432!important;border-color:#C6F432!important;color:#0B0B0C!important}
+/* profile picture in the top menu, next to Canvas */
+#nav .nav-av{display:inline-grid;place-items:center;width:36px;height:36px;padding:0!important;border-radius:50%;margin-left:4px;cursor:pointer;background:transparent!important}
+#nav .nav-av:hover .nav-avi{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #C6F432}
+#nav .nav-avi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#0B0B0C;color:#C6F432;font:700 14px var(--hf);transition:box-shadow .15s}
+#nav .nav-avi.mw-ic{color:#fff}
+#nav .nav-avi .mwi{width:17px;height:17px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #nav .nav-avi:not(.mw-ic){background:#C6F432!important;color:#0B0B0C}}
+:root[data-theme="dark"] #nav .nav-avi:not(.mw-ic){background:#C6F432!important;color:#0B0B0C}
