@@ -95,7 +95,6 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - Watch your own keyframes and ask: would I keep watching after 2 seconds? Would I send this to a coworker? If not, rewrite the hook.
 
 ## Queue (use before making a new Marrow post)
-- "Marrow in 3D" (Style=3d, Mix=marrow), use on the next Mix=marrow slot with no Planned entry: Hook: "This is what a meeting should leave behind." Real screenshots of Marrow (take them with Playwright from https://marrow.team/ : landing hero, the demo canvas via "Start a free meeting", the plan view, the Claude page marrow.team/claude.html) mapped onto floating 3D glass panels that fly past the camera with depth of field / glow: a call, notes, the plan building itself, asking Claude. Premium product-launch feel, upbeat music. End: "Free at marrow.team". Remove each entry from this section after posting it.
 
 ## Product, audience, brand rules (must follow)
 - Marrow (https://marrow.team) is a free AI team meeting workspace: a place where teams meet and talk; the AI listens, summarizes, keeps track of the meeting (decisions, who does what, deadlines) and answers questions about it later.
