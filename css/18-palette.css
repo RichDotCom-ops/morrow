@@ -60,3 +60,10 @@ header svg[stroke="currentColor"],#v-landing svg[stroke="currentColor"],#v-dash 
 #v-auth .authshow .as-ring{border-color:rgba(11,11,12,.25)!important}
 #v-auth .authshow .as-chip{background:#fff!important;color:#0B0B0C!important;border-color:rgba(11,11,12,.12)!important}
 #v-auth .authshow .as-list :is(b,strong,small,p,span:not(.as-ic),em,div){color:#0B0B0C!important}#v-auth .authshow .as-list :is(small,p,span:not(.as-ic) span){opacity:.75}
+/* Dec 7: sign-up panel circle is white (no dark), small icons white with black glyphs */
+#v-auth .authshow .as-core{background:#fff!important;color:#0B0B0C!important;box-shadow:0 18px 40px -18px rgba(11,11,12,.35)!important;border:0!important}
+#v-auth .authshow .as-core b{color:#0B0B0C!important}
+#v-auth .authshow .as-ring{border-color:rgba(255,255,255,.7)!important}
+#v-auth .authshow .as-ic,html #v-auth .authshow .as-ic{background:#fff!important;border-color:#fff!important;box-shadow:none!important}
+#v-auth .authshow .as-ic svg,html #v-auth .authshow .as-ic svg{color:#0B0B0C!important}
+#v-auth#v-auth#v-auth .authshow .as-ic{background:#fff!important;border-color:#fff!important;box-shadow:none!important}#v-auth#v-auth#v-auth .authshow .as-ic svg{color:#0B0B0C!important}
