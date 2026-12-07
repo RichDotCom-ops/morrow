@@ -33,3 +33,15 @@ header svg[stroke="currentColor"],#v-landing svg[stroke="currentColor"],#v-dash 
 #nav .nav-help{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0;margin:0 2px}
 #nav .nav-help:hover{border-color:#C6F432;color:#C6F432}
 #nav .nav-help .i{width:18px;height:18px}
+/* Dec 7: every icon tile matches (no lime lead tile): black tile + lime icon in light, graphite tile + lime icon in dark */
+:root :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i){background:#0B0B0C!important;border-color:#0B0B0C!important;color:#C6F432!important}
+:root :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic) svg{color:#C6F432!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i){background:#1A1A1D!important;border-color:#2A2A2E!important;color:#C6F432!important}}
+:root[data-theme="dark"] :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i){background:#1A1A1D!important;border-color:#2A2A2E!important;color:#C6F432!important}
+:root :is(#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1){background:#0B0B0C!important;border-color:#0B0B0C!important;color:#C6F432!important}
+:root :is(#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1) svg{color:#C6F432!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1){background:#1A1A1D!important;border-color:#2A2A2E!important;color:#C6F432!important}}
+:root[data-theme="dark"] :is(#v-landing .card.feat.c5 .card-icon,.how-ic.h1,.si.g,.si2.g,.as-ic.t1){background:#1A1A1D!important;border-color:#2A2A2E!important;color:#C6F432!important}
+:root .cc-logo{background:#0B0B0C!important;color:#C6F432!important;border:1px solid #0B0B0C!important;box-shadow:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc-logo{background:#1A1A1D!important;border-color:#2A2A2E!important}}
+:root[data-theme="dark"] .cc-logo{background:#1A1A1D!important;border-color:#2A2A2E!important}
