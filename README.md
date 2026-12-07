@@ -3,6 +3,17 @@
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
 **Read RULES.md first: the working rules between Hassen and Claude (Dec 7).**
 
+## HASSEN'S FAVORITE STYLE (Dec 7 night): 3D NIGHT-CITY CHARACTER STORIES. Use this by default.
+Hassen: "Very good, I like this animation style way better" (about "Night run to clear your head", id 18063554915797488). Template: examples/styles/3d-night-city.html (+ .snd.py from examples/styles/3d-toy-town.snd.py, same sound recipe). Checklist for every new video from now on:
+1. Style: dark 3D night city (navy sky, lit windows, glowing street lamps, warm pools of light, lime #C6F432 accents), clean and uncluttered. Other dark/night settings are fine (rooftop, subway, quiet street, apartment at night, parking lot, bridge), but keep the dark, moody, clean look. Do not go back to bright pastel toy-town or flat 2D.
+2. Character: ONE hero in a dark hoodie (hood up, lime drawstrings/stripe, lime shoe soles), blocky toy proportions, walk/run cycle with forward lean, simple face with mood. Camera follows him in a side/3-4 tracking shot.
+3. Story: a relatable "good story" with a clear twist in ~17-20 s, spoken in Ryan 0.95. Hook text in the first second, no logo before the last third. Thought bubbles, props or a big metaphor object make the idea visible.
+4. Marrow posts: Marrow arrives as the lime orb in the last third (orb gathers the bubbles into the plan card), then end card with logo tile + marrow.team + Free for teams. Fun posts: story first, then the smart ending card.
+5. Never let the character clip into objects: he stands/runs on the sidewalk in front of buildings and lamps (z about 1.2, buildings z <= -3, lamps z -0.55), tables get a solid front panel, lying poses sit ON the mattress.
+6. Camera must be far enough: portrait frame is narrow (half-width about 0.2 x distance). Camera z about 12-14 for a tracking shot, look-at offset about +1.1 in x so he sits left of center and bubbles/cards fit on the right. Check a keyframe of every scene: nothing cropped at the left/right edge, no text over faces.
+7. Text: Bricolage 800 top hook at y 270 (max 2 lines, one lime word), Inter 800 captions at y 1600, white with dark stroke, safe area y 250-1650.
+8. Keep usage light: voice -> TS= keyframes (5-6 frames) -> one full render -> mux -> check 3-4 frames -> post. Save the finished scene as a template.
+
 ## USE THE 3D CHARACTER-STORY STYLE FOR THE NEXT VIDEOS (Hassen, Dec 7 evening)
 Hassen found a viral (15M views) 3D cartoon story (cozy lit rooms, one chunky cartoon character, relatable "you do X but forget Y" twist) and said: "Make sure to use this kinda animations for next video since it looks watchable." So from now on, make the NEXT videos (fun AND marrow) in this style: a 3D cartoon character in a few short, cozy, well-lit scenes, each scene = one prop-rich diorama, a relatable story with a twist, big Bricolage hook text on top, Inter word captions, same Ryan 0.95 voice.
 - Working template: examples/styles/3d-character-story.html (+ .snd.py, .lines.txt). Copy it to a work dir, change lines/scenes/props. It has mkChar() (hoodie color, skin tone, moods, arms, talking mouth), room(), lights(), canvas-texture signs, per-scene camera moves, flash cuts.
