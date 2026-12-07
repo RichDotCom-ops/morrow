@@ -1,0 +1,6 @@
+/* Marrow palette (Dec 6): Midnight Black #0B0B0C, Pure White #FFFFFF, Lime Green #C6F432.
+   Dark: black surfaces, white text, lime accent. Light: white surfaces, black text and buttons, lime highlights. */
+:root{--lime:#C6F432;--g:#0B0B0C;--g2:#C6F432;--on-g:#FFFFFF;--bg:#FFFFFF;--card:#FFFFFF;--soft:#F5F5F4;--ink:#0B0B0C;--mut:#5B5B60;--line:#E7E7E5;--dot:#E2E2DF;--y:#C6F432}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#C6F432;--g2:#C6F432;--on-g:#0B0B0C;--bg:#0B0B0C;--card:#141416;--soft:#18181B;--ink:#FFFFFF;--mut:#A1A1AA;--line:#26262A;--dot:#232327;--y:#2A2A2B}}
+:root[data-theme="dark"]{--g:#C6F432;--g2:#C6F432;--on-g:#0B0B0C;--bg:#0B0B0C;--card:#141416;--soft:#18181B;--ink:#FFFFFF;--mut:#A1A1AA;--line:#26262A;--dot:#232327;--y:#2A2A2B}
+::selection{background:#C6F432;color:#0B0B0C}

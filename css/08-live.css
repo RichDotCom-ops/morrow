@@ -1,6 +1,6 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.live-on{background:var(--g)!important;color:#fff!important;border-color:var(--g)!important}
+.live-on{background:var(--g)!important;color:var(--on-g)!important;border-color:var(--g)!important}
 .live-on .i{animation:pulse 1.6s infinite}
 .lpop{position:fixed;z-index:90;width:min(320px,calc(100vw - 16px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:14px}
 .lpop h4{margin:0 0 6px}.lpop p{margin:0 0 10px;color:var(--mut);font-size:14px}.lpop .in{margin-bottom:10px;font-size:13px}.lpop .note{margin:10px 0 0}

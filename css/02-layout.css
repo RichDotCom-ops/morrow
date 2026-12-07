@@ -15,7 +15,7 @@ label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 .zh .sp{flex:1}
 #notes{flex:1;border:0;resize:none;padding:14px;font:15px/1.6 var(--bf);background:transparent;color:var(--ink);outline:0}
 .tb{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 8px;font:600 13px Inter;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
-.tb.on{background:var(--g);color:#fff;border-color:var(--g)}
+.tb.on{background:var(--g);color:var(--on-g);border-color:var(--g)}
 .tb.rec{background:var(--r);color:#fff;border-color:var(--r);animation:pulse 1.2s infinite}
 .tb.stop{background:var(--r);color:#fff;border-color:var(--r)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}

@@ -1,7 +1,7 @@
 :root{--hf:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;--bf:"Geist",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-:root{--bg:#fff;--card:#fff;--soft:#f6f8f6;--ink:#0f1f14;--mut:#5d6b62;--line:#e3e8e4;--g:#16803c;--g2:#22c55e;--r:#d9480f;--b:#2563eb;--y:#fff3a3;--dot:#dfe5e0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1511;--card:#151e19;--soft:#19241e;--ink:#eef4ef;--mut:#9fb0a5;--line:#26352c;--dot:#26352c;--y:#6d6322}}
-:root[data-theme="dark"]{--bg:#0e1511;--card:#151e19;--soft:#19241e;--ink:#eef4ef;--mut:#9fb0a5;--line:#26352c;--dot:#26352c;--y:#6d6322}
+:root{--bg:#fff;--card:#fff;--soft:#f6f8f6;--ink:#0B0B0C;--mut:#646465;--line:#e3e8e4;--g:var(--g);--g2:var(--lime);--r:#d9480f;--b:#2563eb;--y:#fff3a3;--dot:#dfe5e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121213;--card:#1A1A1B;--soft:#1E1E1F;--ink:#eef4ef;--mut:#A8A8A9;--line:#2E2E2F;--dot:#2E2E2F;--y:#6d6322}}
+:root[data-theme="dark"]{--bg:#121213;--card:#1A1A1B;--soft:#1E1E1F;--ink:#eef4ef;--mut:#A8A8A9;--line:#2E2E2F;--dot:#2E2E2F;--y:#6d6322}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);font-size:16px;line-height:1.55;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -15,8 +15,8 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 #nav{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:500}
 #nav a:not(.btn){padding:8px 12px;border-radius:8px;color:var(--mut)}
 #nav a:not(.btn):hover{background:var(--soft);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:6px;background:var(--g);color:#fff;border:0;padding:11px 20px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(22,128,60,.28)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--g);color:var(--on-g);border:0;padding:11px 20px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(141,181,31,.28)}
 .btn:disabled{opacity:.65;cursor:wait;transform:none}
 .btn.sm{padding:7px 13px;font-size:13px}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}

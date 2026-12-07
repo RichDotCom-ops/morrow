@@ -17,7 +17,7 @@ body.fs-open{overflow:hidden}
 #presence .av:hover{transform:translateY(-2px);z-index:2}
 #presence .av .dot{position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:var(--g2);border:2px solid var(--card)}
 #presence .av.me .dot{background:var(--g)}
-#presence .av .tip{position:absolute;top:calc(100% + 6px);right:0;background:#0f1f14;color:#fff;font:600 12px Inter;padding:5px 9px;border-radius:7px;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:.15s;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+#presence .av .tip{position:absolute;top:calc(100% + 6px);right:0;background:#0B0B0C;color:#fff;font:600 12px Inter;padding:5px 9px;border-radius:7px;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:.15s;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.2)}
 #presence .av:hover .tip{opacity:1;transform:none}
 #presence .av.more{background:var(--soft);color:var(--ink);border-color:var(--line);font-weight:800;font-size:11px}
 #presence .alone{font:600 12px Inter;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px;display:flex;gap:6px;align-items:center;pointer-events:auto}
