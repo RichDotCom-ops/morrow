@@ -54,21 +54,6 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-### 2026-12-07 morning (8:17) - Mix=marrow, Style=2d-motion: "What if Claude and Miro were one app?" (moved from Dec 6 night: Hassen wanted the scale-journey style tonight)
-Hassen's own idea (Dec 6, 1:36 PM): "best captions, best animation, best everything", grab attention from the first second. Replaces "Marrow in 3D" (moved to the Queue).
-STYLE: premium flat 2D motion graphics (think Apple/Stripe explainer): clean off-white or deep navy background, bold rounded shapes, springy easing with overshoot, everything moves (shapes morph, lines draw on, sticky notes pop with squash and stretch), quick cuts every 1.5-3 s, subtle grain/shadows for depth. Lots of sound effects on every motion (pops, swooshes, marker squeaks, clicks, a satisfying "merge" hit). Upbeat modern music. Captions: big, word-by-word highlight (current word in lime), center-lower, high contrast. 1080x1920, 20-24 s. Earth-video voice (Piper ryan, 0.95) as always.
-BRANDS: say and write the names "Claude" and "Miro" in plain text, but NEVER draw their logos, colors-as-branding, mascots or UI. Use generic icons: an AI chat bubble with a sparkle = "Claude", a whiteboard full of sticky notes = "Miro". Do not imply Miro is a partner. True facts only: Marrow's AI listens to the call and draws the plan on its canvas; Marrow works with Claude (people can ask Claude about their Marrow meetings).
-SCRIPT (voice lines / on-screen):
-1. 0-2 s HOOK, huge text slams in word by word "WHAT IF CLAUDE + MIRO..." then "...WERE ONE APP?" VO: "What if Claude and Miro were one app?"
-2. AI chat bubble (left) and sticky-note whiteboard (right) fly toward each other and MERGE with a flash and a hit into one glowing board. VO: "An AI that sits in your meeting..."
-3. Video call tiles (2-3 simple avatars talking, sound waves) at the top; below, the whiteboard draws itself live: sticky notes pop in, arrows draw on, as words fly from the call into the board. VO: "...listens while you talk, and draws the plan on a whiteboard as you go."
-4. The board snaps into a clean plan: columns "Decided" / "Who does what" / "By when" fill in with check marks and names (Alex, Sam, Jordan). VO: "Who does what, and by when. Done before you hang up."
-5. One week later (calendar flips): a chat box types "What did we promise the client?" and a short answer types back. VO: "Next week, just ask Claude what you decided."
-6. Reveal: a REAL desktop screenshot of Marrow (Playwright, https://marrow.team/ hero and the canvas with a drawn plan) slides up inside a clean laptop frame with a glow. VO: "It's real. It's called Marrow." 
-7. End card 2 s: "A meeting room with a memory" + "Free at marrow.team". VO: "Free at marrow.team."
-CAPTION: line 1 "What if Claude and Miro were one app? An AI meeting whiteboard that draws your plan while you talk" / line 2 "What would you use it for first? Free at marrow.team" / hashtags: #claudeai #miro #whiteboard #aitools #productivity
-Remove each entry from this section after posting it.
-
 ### 2026-12-07 lunch (12:17) - Mix=fun, Style=3d "scale journey"
 "The biggest animals that ever lived, side by side." Camera slides along a line-up on a ground plane with a live LENGTH meter: human (1.7 m), giraffe (~5.5 m tall), African elephant, great white shark (~6 m), T. rex (~12 m), megalodon (estimates ~15-18 m, say "estimated"), blue whale (up to ~30 m), then the reveal: Argentinosaurus (estimated ~35 m) towering over everything, pull back. End question: "Which one would you not want to meet?" Then the Marrow ending like the ocean video: "Some things are too big to miss. So is what your team decided. Marrow, free at marrow.team". Caption line 3: "Made by Marrow, free AI meeting workspace for teams: marrow.team". Verify numbers; label estimates as estimates.
 
@@ -116,13 +101,14 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - 20-30 s long. Word-by-word pop captions at y=1830.
 
 ## What has performed (update this section each run)
-Last checked 2026-12-06 18:20 UTC (Reels from the last 14 days; Windsor cache ~5.5 h old, so today's 5:17 and 8:17 posts not in yet):
+Last checked 2026-12-07 12:30 UTC (last 7 days; Windsor cache ~2 h old):
 - Best views: "Which one are you? Send this to your group chat" (types-of-people): 1,436 views, 56 shares, 3 saves, 32 likes, skip 0.45, avg watch 9.3 s. Still the only post with real shares.
 - "Earth is tiny" 3D space (fun): 1,309 views, skip 0.38, avg watch 9.5 s (longest watch time of any post), 8 likes, 0 shares. 3D scale reveals hold people.
 - Dominoes ASMR "wait for the end": 1,185 views, skip 0.33 (lowest), avg watch 6.7 s, 0 shares/saves.
 - Corporate humor "Some meetings just act like they're moving you forward": 667 views, skip 0.36, 0 shares.
 - "Marrow now works with Claude" (desktop-ui business): 39 views so far, skip 0.63, avg watch 3.8 s. Business posts opening on a screen/problem still get skipped; lead with motion and a big visual.
 - 2026-12-05 sticker-style posts stalled at ~110-120 views, skip 0.49-0.59. "Meet Marrow" / "Link in bio": 11-82 views, skip 0.53-0.78.
+- Ocean dive 3D (fun): 698 views, skip 0.38, avg watch 12.9 s (best watch time yet). Earth 3D 1,320 views. Where-did-that-decision-go 3D business: 98 views, skip 0.48. Claude desktop-ui: 56 views, skip 0.64.
 - Takeaway: 3D visual hooks win on watch time and skip rate (Earth 0.38, dominoes 0.33); shares only come from "send this to someone" content. Business posts need the 3D/visual hook before any product.
 
 ## Pipeline
