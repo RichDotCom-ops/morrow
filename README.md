@@ -3,6 +3,16 @@
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
 **Read RULES.md first: the working rules between Hassen and Claude (Dec 7).**
 
+## TEXT MUST LOOK GOOD (Hassen, Dec 7 3:50 PM) - on-screen captions and titles
+Hassen: "the text gotta look good too". Every video's on-screen text must look premium, like a top creator's Reels:
+- Fonts: load them in the scene page with @font-face from ../fonts/: bricolage.woff2 (Bricolage Grotesque, weight 800, for titles, hooks and numbers) and inter.woff2 (Inter 700-800, for word captions). Never fall back to Arial/Times/system default. Caveat (cav.woff2) only for small handwritten accents.
+- Captions: 2-4 words at a time, centered, Inter 800 at 64-76 px, white with a soft dark shadow (0 4px 18px rgba(0,0,0,.55)) or a 6 px dark stroke so they read on any background. The word being spoken turns lime #C6F432 (or pops in scale 1.0 -> 1.12 -> 1.0). Short lines, never a wall of text.
+- Titles/hooks: Bricolage Grotesque 800, 110-160 px, tight letter-spacing (-0.03em), line-height 1.0, max 3 lines, one key word in lime. Animate in (slide up + fade or scale pop, 200-300 ms), never just appear.
+- Numbers on counters (meters, km, tons): Bricolage 800 with tabular look, big, and a smaller unit label in Inter 600.
+- Safe area: keep all text between y 250 and 1650 (captions may sit at ~1500-1650 when the scene needs the bottom), x 80-1000. Nothing hidden behind Instagram's buttons on the right/bottom.
+- Spelling and grammar checked; numbers match the voiceover; no text overlapping other text.
+- In the keyframe check, look at the text specifically: if anything is small, cramped, low-contrast or overlapping, fix it before the full render.
+
 ## HOOK FIRST, MARROW LAST (Hassen, Dec 7 3:43 PM) - applies to EVERY Marrow (business) video from now on
 Data: 3D "how big / how deep / how high" videos keep viewers (29-39% skip in 3 s, 11-14 s watch); videos that open by pitching Marrow lose ~70% in 3 s (Claude+Marrow 71%, Meet Marrow 73-78%).
 - Open business videos like the fun ones: a surprising question, number or 3D visual in the first second that has nothing to sell (e.g. "Your team forgets 50% of a meeting in an hour?" only if true and sourced, a 3D scene, a scale reveal).
