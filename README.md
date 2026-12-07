@@ -143,3 +143,6 @@ If create_video_post fails with 'container status: ERROR' right after pushing (G
 - Put the mp4 on the main branch at `v/<slug>.mp4` (main branch of RichDotCom-ops/morrow, push with `git -c push.negotiate=true push origin main`). GitHub Pages serves it at https://marrow.team/v/<slug>.mp4 after ~1-2 minutes.
 - Post with the Windsor.ai for Social Media connector: connector `instagram`, account `17841437674402716` (marrow.team), action `create_video_post`, params {video_url, caption, share_to_feed:true, thumb_offset: ms of a strong frame}.
 - Log every post in POSTED.md on this branch (date, slot, title, format, hook, caption, media id).
+
+## Naming rule (Hassen, Dec 7)
+Never put other brand names (e.g. Miro) in video titles or hooks; use "Claude + Marrow" style framing.
