@@ -3,6 +3,13 @@
 Toolkit for making @marrow.team Instagram Reels (1080x1920, 30 fps). Lives on the `video-kit` branch of RichDotCom-ops/morrow (not served by GitHub Pages; main is).
 **Read RULES.md first: the working rules between Hassen and Claude (Dec 7).**
 
+## HOOK FIRST, MARROW LAST (Hassen, Dec 7 3:43 PM) - applies to EVERY Marrow (business) video from now on
+Data: 3D "how big / how deep / how high" videos keep viewers (29-39% skip in 3 s, 11-14 s watch); videos that open by pitching Marrow lose ~70% in 3 s (Claude+Marrow 71%, Meet Marrow 73-78%).
+- Open business videos like the fun ones: a surprising question, number or 3D visual in the first second that has nothing to sell (e.g. "Your team forgets 50% of a meeting in an hour?" only if true and sourced, a 3D scene, a scale reveal).
+- No logo, no product name, no app screen in the first 3 seconds. Build curiosity for 60-70% of the video.
+- Bring Marrow in only in the last third as the payoff/answer, then end on marrow.team.
+- Caption line 1 is the curiosity hook too, not the product name.
+
 ## STEP UP (Hassen + Claude, Dec 7; applies from the 12:17 run on) - read before every video
 Why: 30-day IG summary = 7,146 views but only 17 followers (-5.6%). People watch, nobody follows. 3D scale videos hold best (9-13 s avg watch, skip ~0.38); pitch-style Marrow videos get ~100 views.
 - SERIES: 3D scale videos are a numbered series "Scale #N" (Earth=#1, Ocean=#2, Altitude=#3, biggest animals=#4, next=#5...). Show "SCALE #N" small on screen in the first second; give every new one the next number.
