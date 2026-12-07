@@ -48,3 +48,15 @@ header svg[stroke="currentColor"],#v-landing svg[stroke="currentColor"],#v-dash 
 /* Dec 7: light mode icon tiles are lime with black icons (like the logo), no black tiles */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i,.cc-logo){background:#C6F432!important;border-color:#B5E22A!important;color:#0B0B0C!important;box-shadow:0 6px 14px -9px rgba(120,150,0,.55)!important} :root:not([data-theme="dark"]) :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i,.cc-logo) svg{color:#0B0B0C!important}}
 :root[data-theme="light"] :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i,.cc-logo){background:#C6F432!important;border-color:#B5E22A!important;color:#0B0B0C!important;box-shadow:0 6px 14px -9px rgba(120,150,0,.55)!important} :root[data-theme="light"] :is(#v-landing .card.feat .card-icon,.how-ic,.si,.si2,.as-ic,.wc-ic,.qcard>svg.i,.cc-logo) svg{color:#0B0B0C!important}
+/* Dec 7: sign-up banner is one clean lime color with black text (no dark-to-lime fade) */
+#v-auth .authshow{background:#C6F432!important;background-image:none!important;color:#0B0B0C!important;border:0!important}
+#v-auth .authshow::before,#v-auth .authshow::after{display:none!important}
+#v-auth .authshow :is(h2,h2 em,.as-kick,.as-list li,.as-list span){color:#0B0B0C!important}
+#v-auth .authshow .as-kick{opacity:.7}
+#v-auth .authshow .as-ic{background:#0B0B0C!important;border-color:#0B0B0C!important;box-shadow:none!important}
+#v-auth .authshow .as-ic svg{color:#C6F432!important}
+#v-auth .authshow .as-glow{display:none!important}
+#v-auth .authshow .as-core{background:#0B0B0C!important;color:#C6F432!important}
+#v-auth .authshow .as-ring{border-color:rgba(11,11,12,.25)!important}
+#v-auth .authshow .as-chip{background:#fff!important;color:#0B0B0C!important;border-color:rgba(11,11,12,.12)!important}
+#v-auth .authshow .as-list :is(b,strong,small,p,span:not(.as-ic),em,div){color:#0B0B0C!important}#v-auth .authshow .as-list :is(small,p,span:not(.as-ic) span){opacity:.75}
