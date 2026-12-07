@@ -4,3 +4,5 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#C6F432;--g2:#C6F432;--on-g:#0B0B0C;--bg:#0B0B0C;--card:#141416;--soft:#18181B;--ink:#FFFFFF;--mut:#A1A1AA;--line:#26262A;--dot:#232327;--y:#2A2A2B}}
 :root[data-theme="dark"]{--g:#C6F432;--g2:#C6F432;--on-g:#0B0B0C;--bg:#0B0B0C;--card:#141416;--soft:#18181B;--ink:#FFFFFF;--mut:#A1A1AA;--line:#26262A;--dot:#232327;--y:#2A2A2B}
 ::selection{background:#C6F432;color:#0B0B0C}
+/* logo mark (Dec 6): lime tile, black "m" whose last stroke ends in a dot = the meeting it remembers */
+.brand-mark{background:url(../img/logo-mark.svg) center/100% 100% no-repeat!important;color:transparent!important;font-size:0!important;transform:none!important;box-shadow:none!important}
