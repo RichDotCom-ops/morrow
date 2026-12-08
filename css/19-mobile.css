@@ -33,3 +33,39 @@
   .ckb button{padding:11px 12px!important;font-size:15px!important}
 }
 @media (max-width:640px){#v-app .tbar>#call-btn:not(.live-on),#v-app .tbar>#call-btn:not(.live-on) svg{color:#0B0B0C!important}}
+
+/* ---------- Dec 7: call screen on phones, cleaner and easier to tap ---------- */
+@media (max-width:640px){
+  #call{background:#0B0B0C!important}
+  /* top bar: title left, one row of equal round buttons, no desktop layout switches */
+  #call .call-h{padding:calc(10px + env(safe-area-inset-top,0px)) 12px 8px!important;gap:6px!important;align-items:center!important;flex-wrap:nowrap!important;justify-content:space-between!important}
+  #call .call-h>strong{font:700 17px 'Bricolage Grotesque',Geist,Inter,sans-serif!important;letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto}
+  #call .call-h .call-m{gap:5px!important;flex-wrap:nowrap!important;flex:0 0 auto!important;margin:0!important}
+  #call .call-h .call-m .cm{width:34px!important;height:34px!important;min-width:34px!important;padding:0!important;border-radius:999px!important;background:#1d1d1f!important;border:1px solid rgba(255,255,255,.08)!important;color:#fff!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:0!important}
+  #call .call-h .call-m .cm>span{display:none!important}
+  #call .call-h .call-m .cm svg{width:18px!important;height:18px!important}
+  #call .call-h .call-m .cm[aria-pressed="true"],#call .call-h .call-m .cm.on{background:#C6F432!important;color:#0B0B0C!important;border-color:#C6F432!important}
+  #call .call-h .call-m:last-child .cm:not(.cmin){display:none!important}
+  /* AI-listening and record buttons: small labelled pills instead of bare dots */
+  #call .call-h .call-m .cm.ai-l,#call .call-h .call-m .cm.rec-b{width:auto!important;padding:0 9px!important;gap:5px!important}
+  #call .call-h .call-m .cm.ai-l::after{content:"AI";font:700 12px Geist,Inter,sans-serif}
+  #call .call-h .call-m .cm.rec-b::after{content:"Rec";font:700 12px Geist,Inter,sans-serif}
+  #call .call-h .call-m .cm.ai-l i,#call .call-h .call-m .cm.rec-b i{width:8px!important;height:8px!important}
+  /* tiles fill the screen: 2 people stack, 3+ make a grid, an odd last tile spans the row */
+  #call .call-g{display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:1fr!important;gap:10px!important;padding:6px 12px 8px!important;flex:1 1 auto!important;min-height:0!important;align-content:stretch!important}
+  #call .call-g:has(>.tile:only-child),#call .call-g:has(>.tile:nth-child(2):last-child){grid-template-columns:1fr!important}
+  #call .call-g>.tile:last-child:nth-child(odd){grid-column:1/-1}
+  #call .tile{aspect-ratio:auto!important;min-height:0!important;border-radius:22px!important;background:#1a1a1c!important;border:1px solid rgba(255,255,255,.06)!important;overflow:hidden}
+  #call .tile video{object-fit:cover!important;width:100%!important;height:100%!important}
+  #call .tile .av{width:72px!important;height:72px!important;font-size:30px!important;box-shadow:0 0 0 6px rgba(255,255,255,.04)}
+  #call .tile .nm{left:10px!important;bottom:10px!important;font:600 13px Geist,Inter,sans-serif!important;padding:5px 11px!important;border-radius:999px!important;background:rgba(11,11,12,.7)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #call .tile .fl:not(:empty){top:10px!important;right:10px!important;font:700 11px Geist,Inter,sans-serif!important;padding:4px 9px!important;border-radius:999px!important;background:#E5484D!important;color:#fff!important}
+  /* bottom controls: a floating dock with big, easy buttons; mic off turns red, camera/share on turn lime */
+  #call .call-b{margin:6px 14px calc(12px + env(safe-area-inset-bottom,0px))!important;padding:10px!important;gap:12px!important;justify-content:center!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:999px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  #call .call-b .cb{width:56px!important;height:56px!important;border-radius:999px!important;background:#2a2a2d!important;color:#fff!important;border:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;transition:transform .12s ease,background .15s ease}
+  #call .call-b .cb:active{transform:scale(.92)}
+  #call .call-b .cb svg{width:24px!important;height:24px!important}
+  #call .call-b .cb.off{background:#fff!important;color:#E5484D!important}
+  #call .call-b .cb.on{background:#C6F432!important;color:#0B0B0C!important}
+  #call .call-b .cb.end{width:76px!important;background:#E5484D!important;color:#fff!important}
+}
