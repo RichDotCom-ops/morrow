@@ -108,6 +108,15 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
+- 2026-12-08 lunch 12:17, Mix=marrow, format: RELATABLE 3D STORY ("Imagine you..." hook, Hassen's wording, Dec 8 10:00 AM). 12-15 s.
+  Voice (locked Earth voice, calm, second person) + matching captions, one lowercase italic line at a time:
+  1. "imagine you're on a call with your biggest client." (3D: cute low-poly character at a desk, laptop shows a video call, client tile on screen)
+  2. "and they ask, 'so... what did we agree on last week?'" (client's speech bubble pops; character freezes, eyes wide, sweat drop)
+  3. "you look at your team. your team looks at you." (quick pan: two teammate tiles staring back; someone frantically scrolling a chat, bubbles flying)
+  4. "now imagine you had marrow." (lime glow; a floating lime/black Marrow card rises: "Agreed last week: logo v2 by Fri, budget $2k, Sam owns it", with "Marrow remembered" pill)
+  5. "you just read it off. done." (character reads it calmly, client nods with a check mark, team high-fives)
+  End card 2.5 s: Marrow logo, headline "NEVER GET CAUGHT" / "OFF GUARD AGAIN." (second line lime), lime button "Start a free meeting ->", line "Send this to the friend who never takes notes.", marrow.team.
+  Instagram caption line 1: "Imagine your client asks what you agreed on last week and nobody remembers". Line 2: "Has this happened to you? marrow.team". 5 hashtags e.g. #clientmeeting #agencylife #teamwork #aitools #productivity. No emojis.
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
 1. sticker - colorful blobs + sticker text (head.part, examples/*.body.part). Max 1 in 4.
