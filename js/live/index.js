@@ -19,6 +19,13 @@ import {toBase64} from '../voice/stt.js';
 const AQ=window.AQ,Y=window.Y;
 const MAX_B64=500000,CHUNK=100000;
 let S=null; // the active live session, if any
+// notes undo/redo while in a live room (returns false when there is no live room, so the page's own undo handles it)
+AQ.hooks.notesUndo=redo=>{
+  const s=S;if(!s||!s.um)return false;
+  const ta=AQ.$('#notes');if(ta&&ta.readOnly)return true;
+  if(redo)s.um.redo();else s.um.undo();
+  return true;
+};
 let ui={render(){}};
 let chat={setActive(){},reset(){},addText(){},addVoice(){},setHistory(){},addEvent(){}};
 const uid=(()=>{try{let u=localStorage.getItem('aq_uid');if(!u){u=AQ.rid(10);localStorage.setItem('aq_uid',u)}return u}catch{return AQ.rid(10)}})();
@@ -63,6 +70,8 @@ function connect(room,isHost){
   const savedRoles=(isHost&&st.cur&&st.cur.liveRoles)||{};
   const sess=S={room,isHost,mode,key,name,color,doc,ymeta,roles:cleanRoles(savedRoles.roles),def:cleanRole(savedRoles.def)||'edit',hostKey:isHost?key:'',people:[],synced:false,applying:false,planJson:'',peerCount:1,pending:[],flushT:0,chunks:{},reqT:0,reqN:0,
     t:bindText(ta,ytext,doc,'local'),o:bindObjs(AQ,doc,yobjs,'local')};
+  // Ctrl+Z in the notes undoes only your own typing, never a teammate's
+  try{sess.um=new Y.UndoManager(ytext,{trackedOrigins:new Set(['local']),captureTimeout:700})}catch{sess.um=null}
   const send=(k,d)=>sess.ch&&sess.ch.send(k,d);
   sess.send=send;
   // ---- per-person permissions: the host decides, everyone else follows (and ignores edits from people who may not edit)
@@ -117,7 +126,7 @@ function connect(room,isHost){
     send('evt',{id:m.id,at:m.at,u:uid,e:text});chat.addEvent({name,color},text,m.at,m.id,true);sess.hist.add(m);
   }
   doc.on('update',(u,origin)=>{
-    if(origin!=='local')return;
+    if(origin!=='local'&&!(sess.um&&origin===sess.um))return;
     clearTimeout(sess.snapT);sess.snapT=setTimeout(()=>{if(S===sess)sess.hist.saveState(Y.encodeStateAsUpdate(doc))},4000);
     sess.pending.push(u);
     if(!sess.flushT)sess.flushT=setTimeout(()=>{
@@ -300,6 +309,7 @@ function leave(announce){
   try{s.tc.destroy()}catch{}
   try{s.ch.close()}catch{}
   try{s.t.destroy()}catch{}
+  try{s.um&&s.um.destroy()}catch{}
   try{s.doc.destroy()}catch{}
   AQ.hooks.drawRemote=null;chat.setActive(false);chat.reset();chat.setSolo(true);if(AQ.hooks.callActive)AQ.hooks.callActive(false);AQ.hooks.liveSend=null;AQ.hooks.liveEvent=null;AQ.hooks.liveSummary=null;
   AQ.$('#notes').readOnly=false;AQ.$('#title').readOnly=false;document.body.classList.remove('ro-view');AQ.hooks.liveMode=null;AQ.hooks.liveHost=null;
