@@ -1,7 +1,8 @@
 import numpy as np, subprocess, wave
-SR=44100; D=15.2; N=int(SR*D)
+SR=44100; D0=15.2; F=1.2; D=D0*F; N=int(SR*D)
 mus=np.zeros((N,2)); sfx=np.zeros((N,2)); vo=np.zeros((N,2)); rng=np.random.default_rng(5)
 def put(buf,sig,at,g=1.0):
+    if buf is not vo: at=at*F
     i=int(at*SR)
     if sig.ndim==1: sig=np.stack([sig,sig],1)
     n=min(len(sig),N-i)
@@ -28,14 +29,14 @@ def ding(f=1318):
     n=int(.9*SR); t=np.arange(n)/SR; return (np.sin(2*np.pi*f*t)+.4*np.sin(2*np.pi*2*f*t))*np.exp(-t*5)
 beat=.6
 # music: bass pulse + pluck chords, lime lift after 8.4
-for k,at in enumerate(np.arange(0,D-1,beat/2)):
+for k,at in enumerate(np.arange(0,D0-1,beat/2)):
     ch=[196,220,174.6,196][(int(at/(beat*4)))%4]; f=ch*(2 if at>=8.4 and k%2 else 1)
     put(mus,tn(f,.25,9),at,.07 if at<8.4 else .09)
-for at in np.arange(0,D-1,beat):
+for at in np.arange(0,D0-1,beat):
     n=int(.3*SR); tt=np.arange(n)/SR
     put(mus,np.sin(2*np.pi*(48+70*np.exp(-tt*30))*tt)*np.exp(-tt*9),at,.22)
-for at in np.arange(beat/2,D-1,beat): put(mus,noise(.06,60),at,.05)
-for at in np.arange(beat,D-1,beat*2): put(mus,noise(.12,35,.5),at,.08)
+for at in np.arange(beat/2,D0-1,beat): put(mus,noise(.06,60),at,.05)
+for at in np.arange(beat,D0-1,beat*2): put(mus,noise(.12,35,.5),at,.08)
 # cuts whooshes
 for at in (1.2,1.8,2.4,3.0,4.2,6.0,7.2,12.6): put(sfx,whoosh(.35),at-.18,.4)
 # alarm beeps 0-1.2 and 7.2-7.8
@@ -65,7 +66,7 @@ put(sfx,ding(1318),8.9,.2); put(sfx,ding(1760),9.2,.14)
 put(sfx,whoosh(.5),10.2,.45); put(sfx,ding(1568),10.6,.16); put(sfx,ding(2093),10.8,.12)
 put(sfx,noise(.1,45,.5),11.3,.55) # high five
 put(sfx,ding(1568),12.7,.18); put(sfx,ding(2093),12.95,.12)
-ST=(.15,1.25,1.85,2.4,3.05,4.5,7.4,8.8,13.0)
+ST=(.05,1.5,2.2,2.95,3.7,5.3,8.9,10.4,15.6)
 for i,at in enumerate(ST): put(vo,load(f'v{i}.wav'),at,1.0)
 env=np.abs(vo[:,0]); k=int(.08*SR); env=np.convolve(env,np.ones(k)/k,'same'); duck=1-.5*np.clip(env*8,0,1)
 out=mus*duck[:,None]+sfx*(1-.3*np.clip(env*8,0,1))[:,None]+vo*1.25
