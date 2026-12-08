@@ -116,8 +116,9 @@ apply()};
     Object.keys(mbtn).forEach(k=>{mbtn[k].classList.toggle('on',k===mode);mbtn[k].setAttribute('aria-pressed',k===mode?'true':'false')});
     mbtn.split.hidden=!wide();
   }
-  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&mode==='full'&&!box.hidden)setMode('float',true)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden&&mode==='full'&&!document.fullscreenElement)setMode('float',true)});
+  let scrFsOwn=false; // true while a shared screen (not the whole call) is in the browser's full screen
+  document.addEventListener('fullscreenchange',()=>{if(scrFsOwn||document.body.classList.contains('scr-max-open'))return;if(!document.fullscreenElement&&mode==='full'&&!box.hidden)setMode('float',true)});
+  document.addEventListener('keydown',e=>{if(document.body.classList.contains('scr-max-open'))return;if(e.key==='Escape'&&!box.hidden&&mode==='full'&&!document.fullscreenElement)setMode('float',true)});
   window.addEventListener('resize',()=>{if(!box.hidden){if(mode==='split'&&!wide())setMode('full');else apply()}});
   const grid=el('div','call-g');
   const bar=el('div','call-b');
@@ -164,7 +165,7 @@ apply()};
     const nm=el('span','nm',name||'Guest'),flag=el('span','fl'),conn=el('span','cn');conn.style.cssText='position:absolute;left:8px;top:8px;font:600 11px Geist,Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:3px 8px;z-index:2';conn.hidden=true;
     const au=document.createElement('audio');au.autoplay=true;if(muted)au.muted=true;
     root.append(v,au,av,nm,flag,conn);grid.appendChild(root);
-    root.title='Click to spotlight';root.onclick=()=>root.classList.toggle('spot');
+    root.title='Click to spotlight';root.onclick=()=>{if(!root.classList.contains('scr-max'))root.classList.toggle('spot')};
     t={root,v,au,av,nm,flag,conn};tiles.set(id,t);count();return t;
   }
   const pending=new Set();
@@ -189,19 +190,40 @@ apply()};
       if(at.length)playAudio(t)},
     setState(id,s){const t=tiles.get(id);if(!t)return;t.root.classList.toggle('vid',!!s.cam);t.root.classList.remove('big');t.flag.textContent=s.mic===false?'Muted':''},
     // a separate tile for someone's shared screen, so their camera stays visible next to it
-    setScreen(id,name,color,stream){const k=id+'#s';if(!stream){const t=tiles.get(k);if(t){t.root.remove();tiles.delete(k);count()}return}
+    setScreen(id,name,color,stream){const k=id+'#s';if(!stream){const t=tiles.get(k);if(t){t.closeMax&&t.closeMax();t.root.remove();tiles.delete(k);count()}return}
       const t=tile(k,name+' · screen',color,true);t.root.classList.add('vid','big','scr');t.flag.textContent='Sharing screen';
       if(!t.root.querySelector('.scr-fs')){
         const fsb=el('button','scr-fs');fsb.type='button';fsb.title='Full screen';fsb.setAttribute('aria-label','View screen share full screen');
-        const enterIcon=ico('full'),exitIcon='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
+        const enterIcon=ico('full'),exitIcon='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
         fsb.innerHTML=enterIcon;
-        const goFs=e=>{e.stopPropagation();if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else{const req=t.root.requestFullscreen||t.root.webkitRequestFullscreen;if(req)req.call(t.root).catch(()=>{})}};
-        fsb.onclick=goFs;
-        t.v.addEventListener('dblclick',goFs);
-        t.v.addEventListener('dblclick',e=>e.stopPropagation());
-        const onFs=()=>{const isFull=!!document.fullscreenElement;fsb.innerHTML=isFull?exitIcon:enterIcon;fsb.title=isFull?'Exit full screen':'Full screen';fsb.setAttribute('aria-label',isFull?'Exit full screen':'View screen share full screen')};
-        document.addEventListener('fullscreenchange',onFs);
-        t.root.appendChild(fsb);
+        // Full screen = our own overlay (works on every phone, iPhone included) plus the browser's
+        // real full screen where it is allowed. Pinch or wheel to zoom, drag to move around.
+        const r=t.root,v=t.v;let z=1,px=0,py=0;const pts=new Map();let pinch=null,lastTap=0;
+        const paint=()=>{v.style.transform=z>1?`translate(${px}px,${py}px) scale(${z})`:''};
+        const clampP=()=>{const w=r.clientWidth,h=r.clientHeight,mx=w*(z-1)/2,my=h*(z-1)/2;px=Math.max(-mx,Math.min(mx,px));py=Math.max(-my,Math.min(my,py))};
+        const zoomTo=(nz)=>{z=Math.max(1,Math.min(5,nz));if(z===1){px=0;py=0}clampP();paint()};
+        const nativeEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+        const setUi=on=>{fsb.innerHTML=on?exitIcon:enterIcon;fsb.title=on?'Exit full screen':'Full screen';fsb.setAttribute('aria-label',on?'Exit full screen':'View screen share full screen')};
+        const open=()=>{if(r.classList.contains('scr-max'))return;r.classList.remove('spot');r.classList.add('scr-max');document.body.classList.add('scr-max-open');setUi(true);
+          try{const req=r.requestFullscreen||r.webkitRequestFullscreen;if(req&&!nativeEl()){scrFsOwn=true;const p=req.call(r);if(p&&p.catch)p.catch(()=>{scrFsOwn=false})}}catch{scrFsOwn=false}};
+        const close=()=>{if(!r.classList.contains('scr-max'))return;r.classList.remove('scr-max');document.body.classList.remove('scr-max-open');zoomTo(1);setUi(false);
+          if(nativeEl()===r){try{const ex=document.exitFullscreen||document.webkitExitFullscreen;const p=ex&&ex.call(document);if(p&&p.catch)p.catch(()=>{})}catch{}}};
+        t.closeMax=close;
+        fsb.onclick=e=>{e.stopPropagation();r.classList.contains('scr-max')?close():open()};
+        v.addEventListener('dblclick',e=>{e.stopPropagation();if(!r.classList.contains('scr-max'))open();else zoomTo(z>1?1:2)});
+        const onFs=()=>{if(!nativeEl()&&r.classList.contains('scr-max')&&scrFsOwn){scrFsOwn=false;close()}};
+        document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&r.classList.contains('scr-max'))close()});
+        r.addEventListener('wheel',e=>{if(!r.classList.contains('scr-max'))return;e.preventDefault();zoomTo(z*(e.deltaY<0?1.12:1/1.12))},{passive:false});
+        r.addEventListener('pointerdown',e=>{if(!r.classList.contains('scr-max')||e.target.closest('button'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{r.setPointerCapture(e.pointerId)}catch{}
+          if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z}}
+          if(e.pointerType==='touch'&&pts.size===1){const now=Date.now();if(now-lastTap<300)zoomTo(z>1?1:2);lastTap=now}});
+        r.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+          if(pts.size===2&&pinch){const [a,b]=[...pts.values()];zoomTo(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,pinch.d))}
+          else if(pts.size===1&&z>1){px+=dx;py+=dy;clampP();paint()}});
+        const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};
+        r.addEventListener('pointerup',up);r.addEventListener('pointercancel',up);
+        r.appendChild(fsb);
       }
       if(t.v.srcObject!==stream){t.v.srcObject=stream;t.v.play&&t.v.play().catch(()=>{})}},
     setConn(id,st){const t=tiles.get(id);if(!t)return;const m={new:'Connecting…',connecting:'Connecting…',connected:'',disconnected:'Reconnecting…',failed:'Reconnecting…',relay:'Via Marrow'}[st]||'';t.conn.textContent=m;t.conn.hidden=!m},

@@ -33,3 +33,13 @@ header .brand-mark{width:29px;height:29px;display:grid;place-items:center;border
 
 #live{display:none}
 .menubar{display:flex;gap:2px;overflow-x:auto;margin:-4px 0 10px;padding-bottom:2px;scrollbar-width:none}.menubar::-webkit-scrollbar{display:none}
+
+/* shared screen opened full screen: our own overlay, so it works on phones too; pinch or wheel zooms */
+#call .tile.scr.scr-max{position:fixed!important;inset:0!important;z-index:2147483000!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:#000!important;touch-action:none;grid-column:auto!important;grid-row:auto!important}
+#call .tile.scr video{object-fit:contain!important}
+#call .tile.scr.scr-max video{transform-origin:center;will-change:transform}
+#call .tile.scr.scr-max .scr-fs{opacity:1;top:calc(12px + env(safe-area-inset-top,0px));left:12px;width:44px;height:44px;border-radius:12px}
+#call .tile.scr.scr-max .scr-fs .i{width:20px;height:20px}
+#call .tile.scr.scr-max .nm,#call .tile.scr.scr-max .fl,#call .tile.scr.scr-max .cn{display:none!important}
+@media (hover:none){.tile.scr .scr-fs{opacity:1;width:40px;height:40px}}
+body.scr-max-open{overflow:hidden}
