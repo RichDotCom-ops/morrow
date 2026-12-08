@@ -108,14 +108,15 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-- 2026-12-08 lunch 12:17, Mix=marrow, format: RELATABLE 3D STORY with a HARD HOOK (Hassen, Dec 8 10:01 AM: "better, hook grabbing"). 12-15 s.
-  HOOK (0-1.5 s, must stop the scroll): open MID-PANIC, no intro. Frame 1 is already a freeze-frame of a cute low-poly 3D character at a laptop, eyes wide, sweat drop, with a vinyl record-scratch sound and a quick zoom punch-in. Huge bold text slams in word by word (Bricolage 800, white, one word red #FF4D4D): "IMAGINE LOSING YOUR BIGGEST CLIENT" / "OVER ONE QUESTION." Voice at the same time: "imagine losing your biggest client... over one question."
-  2. (1.5-4.5 s) Client tile on the laptop, speech bubble pops: "So... what did we agree on last week?" Total silence, loud clock-tick sound, camera slowly pushes in on the frozen character. Caption: "so... what did we agree on?"
-  3. (4.5-7 s) Fast cuts: teammate tiles staring at each other; group chat exploding with bubbles "uhh", "idk", "i thought YOU wrote it down". Caption/voice: "your team has no idea."
-  4. (7-9.5 s) Whoosh + lime glow: a floating lime/black Marrow card rises into the scene with a soft chime: "Agreed last week: Logo v2 by Fri · Budget $2k · Sam owns it" and a "Marrow remembered" pill. Voice: "now imagine you had marrow."
-  5. (9.5-12 s) Character reads it off calmly, client smiles, green check, team high-fives. Voice: "you just read it off. client happy."
-  End card 2.5 s: Marrow logo, headline "NEVER GET CAUGHT" / "OFF GUARD AGAIN." (second line lime), lime button "Start a free meeting ->", line "Send this to the friend who never takes notes.", marrow.team.
-  Thumbnail (thumb_offset) = the hook frame with the big text. Instagram caption line 1: "Imagine losing your biggest client over one question". Line 2: "Has this ever happened to you? marrow.team". 5 hashtags e.g. #clientmeeting #agencylife #teamwork #aitools #productivity. No emojis.
+- 2026-12-08 lunch 12:17, Mix=marrow, format: RELATABLE 3D STORY, "SAME DAY EVERY DAY" loop (Hassen's idea, Dec 8 10:01 AM). 13-16 s.
+  Same cute low-poly 3D character (original design) in a warm apartment, then an office. Fast rhythmic cuts on a beat, each cut with a sound effect.
+  HOOK (0-1.2 s): alarm blares, phone shows 6:30 AM, character's eyes snap open. Big bold text slams in: "EVERY. DAY. THE SAME." Voice: "every day, the same."
+  1. (1.2-4.5 s) Quick-cut routine, ~0.6 s each, a small day counter in the corner ticking MON, TUE, WED: wake up (alarm), brush teeth, eat cereal (crunch), put on hoodie/shirt, grab keys and coffee, walk into the office (door chime). Voice: "wake up. eat. get ready. meeting."
+  2. (4.5-7.5 s) The meeting: same conference table, same faces, an hour on the wall clock spins. Then smash cut: next day, group chat bubbles "wait what did we decide??", "who's doing it?", character face-palms. Voice: "and nobody remembers a thing."
+  3. (7.5-8.5 s) The routine loop starts again (alarm, eyes open)... then it glitches and freezes with a lime flash. Voice: "until marrow."
+  4. (8.5-12.5 s) Same meeting, but now a lime "Marrow AI is listening" pill floats above the table; when the meeting ends a lime/black plan card rises: "Sam - deck - Fri / Priya - email - Thu / You - client call - Mon". Everyone nods, high-five, character walks out smiling, counter shows a check. Voice: "same day. different meeting. everyone knows the plan."
+  End card 2.5 s: Marrow logo, headline "SAME DAY." / "BETTER MEETINGS." (second line lime), lime button "Start a free meeting ->", line "Send this to your work bestie.", marrow.team.
+  Captions: one lowercase italic line per beat, matching the voice. Beat-synced music with a clear pulse, whoosh on each cut. Thumbnail = the "EVERY. DAY. THE SAME." frame. Instagram caption line 1: "Every day the same: wake up, eat, get ready, meeting. Nobody remembers anything". Line 2: "Is this your week too? marrow.team". 5 hashtags e.g. #officelife #worklife #morningroutine #teamwork #productivity. No emojis.
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
 1. sticker - colorful blobs + sticker text (head.part, examples/*.body.part). Max 1 in 4.
