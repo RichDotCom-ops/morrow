@@ -43,8 +43,31 @@ apply()};
   minb.onclick=e=>{e.stopPropagation();setMini(!mini)};
   modes.append(minb);
   head.append(title,tools,modes);
-  // tap the collapsed bar's title to open it again
-  title.style.cursor='pointer';title.onclick=()=>{if(mini)setMini(false)};
+  // tap the collapsed bar's title to open it again (but not right after dragging it)
+  let dragMoved=false;
+  title.style.cursor='pointer';title.onclick=()=>{if(dragMoved){dragMoved=false;return}if(mini)setMini(false)};
+  // the collapsed bar can be dragged anywhere on screen; its spot is remembered for this tab
+  const POS_KEY='aq_callpos';
+  const placeMini=()=>{
+    const st=box.style;let pos=null;try{pos=JSON.parse(sessionStorage.getItem(POS_KEY)||'null')}catch{}
+    if(!mini||!pos){['inset','left','top','right','bottom'].forEach(k=>st.removeProperty(k));return}
+    const w=box.offsetWidth||220,h=box.offsetHeight||56;
+    const x=Math.max(6,Math.min(pos.x,window.innerWidth-w-6)),y=Math.max(6,Math.min(pos.y,window.innerHeight-h-6));
+    st.setProperty('inset','auto','important');st.setProperty('right','auto','important');st.setProperty('bottom','auto','important');
+    st.setProperty('left',x+'px','important');st.setProperty('top',y+'px','important');
+  };
+  box.addEventListener('pointerdown',e=>{
+    if(!mini||e.button>0||e.target.closest('button'))return;
+    const r=box.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let moving=false;
+    const move=ev=>{
+      if(!moving&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;
+      moving=true;dragMoved=true;box.classList.add('dragging');
+      try{sessionStorage.setItem(POS_KEY,JSON.stringify({x:ev.clientX-ox,y:ev.clientY-oy}))}catch{}placeMini();
+    };
+    const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);box.classList.remove('dragging');if(!moving)dragMoved=false;else setTimeout(()=>{dragMoved=false},250)};
+    window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  });
+  window.addEventListener('resize',()=>{if(mini)placeMini()});
   // resize: drag the panel's edge (side-by-side: left edge sets its width; floating: right edge)
   const grip=el('div','call-grip');grip.setAttribute('role','separator');grip.setAttribute('aria-orientation','vertical');grip.setAttribute('aria-label','Resize the meeting panel');grip.tabIndex=0;grip.title='Drag to resize';
   const W_KEY='aq_callw',FW_KEY='aq_callfw';
@@ -88,6 +111,7 @@ apply()};
     document.body.classList.toggle('call-split',on&&mode==='split'&&!mini);
     document.body.classList.toggle('call-full',on&&mode==='full'&&!mini);
     document.body.classList.toggle('call-mini',on&&mini);
+    placeMini();
     if(on&&mini&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
     Object.keys(mbtn).forEach(k=>{mbtn[k].classList.toggle('on',k===mode);mbtn[k].setAttribute('aria-pressed',k===mode?'true':'false')});
     mbtn.split.hidden=!wide();
