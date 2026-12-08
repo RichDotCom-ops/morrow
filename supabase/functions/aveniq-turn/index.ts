@@ -23,6 +23,8 @@ Deno.serve(async (req) => {
   const origin = req.headers.get("origin") || "";
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(ALLOW.includes(origin) ? origin : ALLOW[0]) });
   if (!ALLOW.includes(origin)) return json({ ok: false, error: "origin not allowed" }, 403, ALLOW[0]);
+  const auth = (req.headers.get("authorization") || req.headers.get("apikey") || "").replace(/^Bearer\s+/i, "");
+  if (!auth.startsWith("eyJ")) return json({ ok: false, error: "unauthorized" }, 401, origin);
   if (cache && Date.now() - cache.at < 20 * 60 * 1000) return json({ ok: true, iceServers: cache.servers }, 200, origin);
   const app = (await secret("metered_app")).trim().replace(/[^a-z0-9-]/gi, "");
   const key = (await secret("metered_key")).trim();

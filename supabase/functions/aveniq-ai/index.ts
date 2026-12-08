@@ -200,6 +200,7 @@ Deno.serve(async (req) => {
   if (recent.length >= 15) return json({ ok: false, error: "slow down" }, 429, origin);
   recent.push(now);
   hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
 
   let body: any;
   try { body = await req.json(); } catch { return json({ ok: false, error: "bad json" }, 400, origin); }
@@ -230,13 +231,15 @@ Deno.serve(async (req) => {
   const key = await getKey();
   if (!key) { console.error("key lookup failed:", lastKeyErr); return json({ ok: false, error: "ai not configured", why: lastKeyErr }, 500, origin); }
 
+  const rawNow = String(body?.now ?? "");
+  const safeNow = /^\d{4}-\d{2}-\d{2}([ T][\d:]{4,8})?/.test(rawNow) ? rawNow.slice(0, 40) : "unknown";
   const user = assist
-    ? `NOW (asker's local time): ${clip(body?.now, 40) || "unknown"}\nFROM: ${clip(body?.from, 30) || "Someone"}\nPEOPLE: ${JSON.stringify(list(body?.people, 20, 30))}\n\nNOTES:\n${String(body?.notes ?? "").slice(0, 5000) || "None"}\n\nPLAN:\n${String(body?.plan ?? "").slice(0, 2500) || "None"}\n\nSKETCH:\n${String(body?.sketch ?? "").slice(0, 1500) || "None"}\n\nCALL TRANSCRIPT:\n${String(body?.transcript ?? "").slice(-5000) || "None yet (Marrow has not heard anyone in the meeting)"}\n\nRECENT CHAT:\n${String(body?.chat ?? "").slice(-1800) || "None"}\n\nQUESTION:\n${question}`
+    ? `NOW (asker's local time): ${safeNow}\nFROM: ${clip(body?.from, 30) || "Someone"}\nPEOPLE: ${JSON.stringify(list(body?.people, 20, 30))}\n\nNOTES:\n${String(body?.notes ?? "").slice(0, 5000) || "None"}\n\nPLAN:\n${String(body?.plan ?? "").slice(0, 2500) || "None"}\n\nSKETCH:\n${String(body?.sketch ?? "").slice(0, 1500) || "None"}\n\nCALL TRANSCRIPT:\n${String(body?.transcript ?? "").slice(-5000) || "None yet (Marrow has not heard anyone in the meeting)"}\n\nRECENT CHAT:\n${String(body?.chat ?? "").slice(-1800) || "None"}\n\nQUESTION:\n${question}`
     : summary
     ? `CALL CAPTIONS:\n${transcript}`
     : refine
     ? `CURRENT PLAN:\n${current}\n\nORIGINAL NOTES (for reference):\n${notes || "None"}\n\nINSTRUCTION:\n${instruction}`
-    : `NOW: ${clip(body?.now, 40) || "unknown"}\n\nNOTES:\n${notes || "None"}\n\nCURRENT PLAN:\n${String(body?.current ?? "").slice(0, 2500) || "None"}\n\nCALL TRANSCRIPT:\n${callText || "None"}\n\nDIAGRAM LABELS:\n${JSON.stringify(labels)}\n\nDIAGRAM CONNECTIONS:\n${JSON.stringify(flow)}`;
+    : `NOW: ${safeNow}\n\nNOTES:\n${notes || "None"}\n\nCURRENT PLAN:\n${String(body?.current ?? "").slice(0, 2500) || "None"}\n\nCALL TRANSCRIPT:\n${callText || "None"}\n\nDIAGRAM LABELS:\n${JSON.stringify(labels)}\n\nDIAGRAM CONNECTIONS:\n${JSON.stringify(flow)}`;
   let lastErr = "";
 
   const t0 = Date.now();

@@ -1,6 +1,6 @@
 "use strict";
 /* ---------- share ---------- */
-function rid(n){var a=new Uint8Array(n),s='',c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';crypto.getRandomValues(a);a.forEach(function(x){s+=c.charAt(x%62)});return s}
+function rid(n){var s='',c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',lim=256-256%62;while(s.length<n){var a=new Uint8Array((n-s.length)*2+8);crypto.getRandomValues(a);for(var i=0;i<a.length&&s.length<n;i++)if(a[i]<lim)s+=c[a[i]%62]}return s}
 $('#sl').onclick=async function(){
   if(!cur.plan)await organize();if(!cur.plan)return;
   if(!sb){toast('Sharing works on the live site');return}

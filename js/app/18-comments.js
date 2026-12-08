@@ -2,7 +2,7 @@
 /* ---------- comments and @mentions ---------- */
 (function(){
   var panel,listEl,ta,sugEl,quoteEl,cnt,btn,pendingQuote='',MAXC=120;
-  function myKey(){if(me)return String(me.id).slice(0,12);try{return localStorage.getItem('aq_uid')||'guest'}catch(e){return'guest'}}
+  function myKey(){if(me)return String(me.id).replace(/-/g,'').slice(0,32);try{return localStorage.getItem('aq_uid')||'guest'}catch(e){return'guest'}}
   function myName(){if(me)return me.name;var l=H.liveMe&&H.liveMe();return l&&l.name?l.name:'Guest'}
   function myColor(){var l=H.liveMe&&H.liveMe();return l&&l.color?l.color:colorFor(me?me.id:myKey())}
   function mode(){return H.liveMode&&H.liveMode()||'edit'}
@@ -11,7 +11,7 @@
   function safeC(c){return/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'#16803c'}
   function clean(c){
     if(!c||typeof c!=='object'||!/^[A-Za-z0-9]{6,20}$/.test(String(c.id||'')))return null;
-    return{id:String(c.id),u:String(c.u||'').slice(0,40),n:toStr(c.n).slice(0,24)||'Guest',c:safeC(c.c),t:toStr(c.t).slice(0,500),q:toStr(c.q).slice(0,160),at:+c.at||Date.now(),r:c.r?1:0,x:c.x?1:0,v:+c.v||0}
+    return{id:String(c.id),u:String(c.u||'').replace(/-/g,'').slice(0,40),n:toStr(c.n).slice(0,24)||'Guest',c:safeC(c.c),t:toStr(c.t).slice(0,500),q:toStr(c.q).slice(0,160),at:+c.at||Date.now(),r:c.r?1:0,x:c.x?1:0,v:+c.v||0}
   }
   function firstWord(n){return toStr(n).split(/\s+/)[0].toLowerCase()}
   function mentionsMe(c){var me1=firstWord(myName());if(!me1)return false;var m=c.t.match(/@[\w-]+/g)||[];return m.some(function(x){return x.slice(1).toLowerCase()===me1})}

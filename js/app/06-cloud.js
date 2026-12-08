@@ -63,7 +63,7 @@ function dash(){
   var hr=new Date().getHours();$('#d-hi').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+', '+(me.name||'there').split(' ')[0];var dd=$('#d-date');if(dd)dd.textContent=new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});clearTimeout(dashT);
   var c=g(dkey(),null);renderDash(c||[],c===null);if(!sb)return;
   var done=false,timer=setTimeout(function(){if(done)return;done=true;dashFail('slow connection');if(view==='dash'&&dashTry++<90)dashT=setTimeout(dash,10000)},10000);
-  sb.from(T).select('*').order('updated_at',{ascending:false}).then(function(r){
+  sb.from(T).select('id,title,notes,objs,plan,comments,share_id,share_key,live_room,live_key,live_host,live_mode,updated_at').order('updated_at',{ascending:false}).then(function(r){
     if(done)return;done=true;clearTimeout(timer);
     if(r.error){var m=toStr(r.error.message)||'server error';if(isSkew(r.error)&&H.vaultList)H.vaultList().then(function(all){if(view!=='dash')return;var c=g(dkey(),[]),ids={};all.forEach(function(x){ids[x.id]=1});renderDash(all.concat(c.filter(function(x){return!ids[x.id]})));var n=document.createElement('p');n.className='empty';n.style.marginTop='12px';n.textContent='Older canvases saved before the server clock problem will show up again once it is fixed. New ones save to a backup and appear here.';$('#docs').appendChild(n)},function(){dashFail(m)});else dashFail(m);if(view==='dash'&&dashTry++<90)dashT=setTimeout(dash,10000);return}
     dashTry=0;dset(r.data||[]);withVault(r.data||[],function(all){if(view==='dash')renderDash(all)});
