@@ -84,12 +84,28 @@ export function createSender(stream,send,enabled,useOpus){
   return {stop(){try{proc.disconnect();src.disconnect();mute.disconnect()}catch{}proc.onaudioprocess=null;try{enc&&enc.state!=='closed'&&enc.close()}catch{}enc=null}};
 }
 
+// Browsers only cancel echo for sound that arrives through a real call connection. Sound we play ourselves (Web Audio)
+// leaks from the speaker back into the mic and the other person hears themselves. So the room-route voice is passed
+// through a tiny call connection inside this same browser; then echo cancelling sees it like any normal call.
+async function loopback(stream){
+  const a=new RTCPeerConnection(),b=new RTCPeerConnection();
+  a.onicecandidate=e=>{if(e.candidate)b.addIceCandidate(e.candidate).catch(()=>{})};
+  b.onicecandidate=e=>{if(e.candidate)a.addIceCandidate(e.candidate).catch(()=>{})};
+  const got=new Promise(r=>{b.ontrack=e=>r(e.streams[0]||new MediaStream([e.track]))});
+  stream.getAudioTracks().forEach(t=>a.addTrack(t,stream));
+  const o=await a.createOffer();await a.setLocalDescription(o);await b.setRemoteDescription(o);
+  const an=await b.createAnswer();await b.setLocalDescription(an);await a.setRemoteDescription(an);
+  const out=await Promise.race([got,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),4000))]);
+  return {stream:out,close(){try{a.close()}catch{}try{b.close()}catch{}}};
+}
+
 // Receiver: plays pieces from one person in order, keeping ~250 ms buffered to hide network jitter.
 export function createPlayer(){
   const c=audioCtx();let at=0,dec=null,dts=0;const out=c&&c.createGain();
   // send through an <audio> element too, so phones use the call speaker volume and echo cancelling sees it
-  let el=null;
-  if(c&&c.createMediaStreamDestination){const dst=c.createMediaStreamDestination();out.connect(dst);el=new Audio();el.autoplay=true;el.playsInline=true;el.srcObject=dst.stream;el.play().catch(()=>{out.connect(c.destination)})}
+  let el=null,lb=null,gone=false;
+  if(c&&c.createMediaStreamDestination){const dst=c.createMediaStreamDestination();out.connect(dst);el=new Audio();el.autoplay=true;el.playsInline=true;el.srcObject=dst.stream;el.play().catch(()=>{out.connect(c.destination)});
+    if(typeof RTCPeerConnection!=='undefined')loopback(dst.stream).then(l=>{if(gone||!el){l.close();return}lb=l;el.srcObject=l.stream;el.play().catch(()=>{})}).catch(()=>{});}
   else if(out)out.connect(c.destination);
   const play=(f32,rate)=>{
     const ab=c.createBuffer(1,f32.length,rate);ab.getChannelData(0).set(f32);
@@ -114,6 +130,6 @@ export function createPlayer(){
       play(f,RATE);
     },
     node:out,
-    stop(){try{out.disconnect()}catch{}if(el){el.srcObject=null;el=null}try{dec&&dec.state!=='closed'&&dec.close()}catch{}dec=null}
+    stop(){gone=true;try{out.disconnect()}catch{}if(lb){lb.close();lb=null}if(el){el.srcObject=null;el=null}try{dec&&dec.state!=='closed'&&dec.close()}catch{}dec=null}
   };
 }
