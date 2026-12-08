@@ -73,6 +73,9 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 ## Posting schedule
 3 videos a day (Hassen, Dec 7 2:39 PM: "just do 3", after briefly trying 5): 8:17 AM, 12:17 PM, 8:17 PM Louisville time. Stats are pulled on the 8:17 AM run. Keep the half Marrow, half fun mix.
 
+## NARRATION (Hassen, Dec 8): slow and coherent
+Hassen: the voice talked too fast and the speech did not make sense; he wants good narration. Write a connected story in full sentences (not fragments), use Piper ryan with --length_scale 1.18 (slower), leave pauses between sentences, and make sure the narration alone tells the story. Check that each line fits its scene before rendering.
+
 ## Voice: sound like a real person (Hassen, Dec 6)
 Piper ryan/lessac sound robotic. Use Kokoro (much more human) for every voiceover:
 ```
@@ -108,16 +111,6 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-- READY: already rendered at https://raw.githubusercontent.com/RichDotCom-ops/morrow/main/v/every-day-the-same.mp4 . The 12:17 run must NOT make a new video: just post this file with Windsor create_video_post (share_to_feed true, thumb_offset on the 'EVERY. DAY. THE SAME.' frame, about 800 ms) using the caption below, then log it in POSTED.md and remove this entry.
-- 2026-12-08 lunch 12:17, Mix=marrow, format: RELATABLE 3D STORY, "SAME DAY EVERY DAY" loop (Hassen's idea, Dec 8 10:01 AM). 13-16 s.
-  Same cute low-poly 3D character (original design) in a warm apartment, then an office. Fast rhythmic cuts on a beat, each cut with a sound effect.
-  HOOK (0-1.2 s): alarm blares, phone shows 6:30 AM, character's eyes snap open. Big bold text slams in: "EVERY. DAY. THE SAME." Voice: "every day, the same."
-  1. (1.2-4.5 s) Quick-cut routine, ~0.6 s each, a small day counter in the corner ticking MON, TUE, WED: wake up (alarm), brush teeth, eat cereal (crunch), put on hoodie/shirt, grab keys and coffee, walk into the office (door chime). Voice: "wake up. eat. get ready. meeting."
-  2. (4.5-7.5 s) The meeting: same conference table, same faces, an hour on the wall clock spins. Then smash cut: next day, group chat bubbles "wait what did we decide??", "who's doing it?", character face-palms. Voice: "and nobody remembers a thing."
-  3. (7.5-8.5 s) The routine loop starts again (alarm, eyes open)... then it glitches and freezes with a lime flash. Voice: "until marrow."
-  4. (8.5-12.5 s) Same meeting, but now a lime "Marrow AI is listening" pill floats above the table; when the meeting ends a lime/black plan card rises: "Sam - deck - Fri / Priya - email - Thu / You - client call - Mon". Everyone nods, high-five, character walks out smiling, counter shows a check. Voice: "same day. different meeting. everyone knows the plan."
-  End card 2.5 s: Marrow logo, headline "SAME DAY." / "BETTER MEETINGS." (second line lime), lime button "Start a free meeting ->", line "Send this to your work bestie.", marrow.team.
-  Captions: one lowercase italic line per beat, matching the voice. Beat-synced music with a clear pulse, whoosh on each cut. Thumbnail = the "EVERY. DAY. THE SAME." frame. Instagram caption line 1: "Every day the same: wake up, eat, get ready, meeting. Nobody remembers anything". Line 2: "Is this your week too? marrow.team". 5 hashtags e.g. #officelife #worklife #morningroutine #teamwork #productivity. No emojis.
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
 1. sticker - colorful blobs + sticker text (head.part, examples/*.body.part). Max 1 in 4.
