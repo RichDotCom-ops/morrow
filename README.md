@@ -108,6 +108,7 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
+- READY: already rendered at https://raw.githubusercontent.com/RichDotCom-ops/morrow/main/v/every-day-the-same.mp4 . The 12:17 run must NOT make a new video: just post this file with Windsor create_video_post (share_to_feed true, thumb_offset on the 'EVERY. DAY. THE SAME.' frame, about 800 ms) using the caption below, then log it in POSTED.md and remove this entry.
 - 2026-12-08 lunch 12:17, Mix=marrow, format: RELATABLE 3D STORY, "SAME DAY EVERY DAY" loop (Hassen's idea, Dec 8 10:01 AM). 13-16 s.
   Same cute low-poly 3D character (original design) in a warm apartment, then an office. Fast rhythmic cuts on a beat, each cut with a sound effect.
   HOOK (0-1.2 s): alarm blares, phone shows 6:30 AM, character's eyes snap open. Big bold text slams in: "EVERY. DAY. THE SAME." Voice: "every day, the same."
