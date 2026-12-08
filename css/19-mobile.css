@@ -70,12 +70,16 @@
   #call .call-b .cb.end{width:76px!important;background:#E5484D!important;color:#fff!important}
 }
 
-/* Dec 7 night: top bar must never overflow (last icon was cut in half) */
+/* Dec 7 night: phone call header = two tidy rows. Row 1: title + collapse. Row 2: five evenly spaced tools. Nothing can be cut off. */
 @media (max-width:640px){
-  #call .call-h{overflow:hidden!important;gap:4px!important;padding-left:10px!important;padding-right:10px!important}
-  #call .call-h>strong{font-size:15px!important;flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  #call .call-h .call-m{flex:1 1 0!important;min-width:0!important;justify-content:flex-end!important;gap:4px!important}
-  #call .call-h .call-m .cm{flex:0 1 32px!important;width:32px!important;min-width:26px!important;height:32px!important}
-  #call .call-h .call-m .cm svg{width:16px!important;height:16px!important}
-  #call .call-h .call-m .cm.ai-l,#call .call-h .call-m .cm.rec-b{flex:0 0 auto!important;width:auto!important;padding:0 8px!important;gap:4px!important;height:32px!important;border-radius:999px!important}
+  #call .call-h{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 8px!important;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 6px!important;overflow:visible!important}
+  #call .call-h>strong{order:1;flex:1 1 auto!important;font:700 22px 'Bricolage Grotesque',Geist,Inter,sans-serif!important;letter-spacing:-.02em}
+  #call .call-h>.call-m:last-child{order:2;flex:0 0 auto!important;margin:0!important}
+  #call .call-h>.call-m:first-of-type{order:3;flex:0 0 100%!important;width:100%!important;justify-content:space-between!important;gap:8px!important;margin:0!important}
+  #call .call-h .call-m .cm{flex:0 0 auto!important;width:44px!important;min-width:44px!important;height:44px!important}
+  #call .call-h .call-m .cm svg{width:20px!important;height:20px!important}
+  #call .call-h>.call-m:first-of-type .cm{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:64px}
+  #call .call-h>.call-m:first-of-type .cm.ai-l,#call .call-h>.call-m:first-of-type .cm.rec-b{flex:1.4 1 0!important;max-width:92px!important;padding:0 10px!important;gap:6px!important;justify-content:center!important}
+  #call .call-h .call-m .cm.ai-l::after,#call .call-h .call-m .cm.rec-b::after{font-size:14px!important}
+  #call .call-h .call-m .cm.ai-l.on i,#call .call-h .call-m .cm.ai-l[aria-pressed="true"] i{background:#0B0B0C!important;box-shadow:none!important}
 }
