@@ -21,15 +21,14 @@ Hassen found a viral (15M views) 3D cartoon story (cozy lit rooms, one chunky ca
 - Fun posts: relatable everyday moments (not office humor) ending with the smart Marrow card. Marrow posts: story first, Marrow only as the payoff in the last third.
 - Reference post: "You never forget coffee, Wi-Fi, pizza... but the meeting" (id 17917553214512798). Check its watch time/skip rate on the 8:17 run and compare with the 3D scale videos.
 
-## MARROW VIDEOS = 3D SCALE VIDEOS (Hassen, Dec 7 4:43 PM)
-The 3D "how big / how far / how deep" videos (Earth is tiny 1,320 views, ocean dive 736, biggest animals 287+ with 30% skip) win; Marrow pitch videos get 14-120 views. So EVERY Mix=marrow video is now made in the same 3D scale-journey style as the ocean dive: 3D scene, camera move, live counter, objects growing/stacking, big reveal, then Marrow in the last 4-6 s as the payoff, ending on marrow.team.
-Topic must be about meetings/teamwork/memory, framed as a scale question. Ideas (verify every number with one web search and say it as the source does; if a number can't be verified, use plain arithmetic the viewer can check instead, and never invent stats):
-- "What does one meeting really cost?" 8 people x 1 hour x an hourly wage (state the wage you assume on screen), stacking dollar bills/coins in 3D, then a week, a month, a year of that meeting.
-- "How much do you forget after a meeting?" the forgetting curve (Ebbinghaus, sourced), a 3D memory bar draining over hours and days; payoff: Marrow remembers it for you.
-- "How many words does your team say in one meeting?" speaking rate (~130-150 words/min, sourced) x people x minutes, words piling up into a 3D tower/book stack; payoff: Marrow turns them into 5 lines of plan.
-- "How many hours of your life are meetings?" hours/week x years of a career as a 3D calendar wall or stacked clocks (state the assumption on screen).
-- "One hour-long call, how many decisions?" 3D sticky notes raining down, most fade away, Marrow catches the ones that matter.
-Keep all other rules: hook in the first second with no logo/product, voice, @marrow.team watermark, text style below, 5 hashtags, no emojis.
+## MARROW VIDEOS = RELATABLE 3D STORY + MARROW AT THE END (Hassen, Dec 8 5:56 AM; replaces the "3D scale" rule for Mix=marrow)
+Hassen sent a 10 s ad with ~10M views (frames: examples/reference-relatable-story-ad.jpg) and said: "make actual content relatable and add Marrow at the end". Copy its STRUCTURE (never its brand, characters or exact scenes):
+1. 0-3 s RELATABLE MOMENT: a cute low-poly 3D character (simple rounded body, big head, clothes in warm colors, soft lighting, real-looking room/street/office) in an everyday team moment people know: phone buzzes "Meeting in 5 min", group chat blowing up "wait who's doing the slides??", walking into a meeting late, the "I'll remember it" guy forgetting, 2 AM "what did we decide?" panic, the friend who never reads the notes.
+2. 3-8 s MARROW INSIDE THE WORLD: the product appears as floating phone/laptop UI cards in the 3D scene (redraw Marrow's real UI in brand colors: plan card with owners and dates, "Marrow AI is listening" pill, "Sam: send the deck by Fri" note, "Link copied"). Never a slideshow of screenshots.
+3. 8-11 s PAYOFF: the characters are fine now (high five, walk out together, everyone knows who does what).
+4. LAST 2-3 s END CARD: Marrow logo, a bold 2-line headline in Bricolage 800 (black + lime word), a lime button ("Start a free meeting ->"), and a share line ("Send this to the friend who says 'I'll remember'"). marrow.team visible.
+Captions: one short lowercase line at a time, centered low, thin italic serif-like style is OK here (white with soft shadow), e.g. "marrow fixes that." Voice optional but if used: the locked Earth voice, calm, 1 short line per beat. Total 10-16 s (short beats long). Soft music + small sound effects (notification ding, whoosh).
+Truthful: only show what Marrow really does; label any example data as example if it could look real.
 
 ## TEXT MUST LOOK GOOD (Hassen, Dec 7 3:50 PM) - on-screen captions and titles
 Hassen: "the text gotta look good too". Every video's on-screen text must look premium, like a top creator's Reels:
