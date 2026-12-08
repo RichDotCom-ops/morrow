@@ -195,11 +195,11 @@ apply()};
         const fsb=el('button','scr-fs');fsb.type='button';fsb.title='Full screen';fsb.setAttribute('aria-label','View screen share full screen');
         const enterIcon=ico('full'),exitIcon='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
         fsb.innerHTML=enterIcon;
-        const goFs=e=>{e.stopPropagation();if(document.fullscreenElement===t.v){document.exitFullscreen().catch(()=>{})}else{const req=t.v.requestFullscreen||t.v.webkitRequestFullscreen;if(req)req.call(t.v).catch(()=>{})}};
+        const goFs=e=>{e.stopPropagation();if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}else{const req=t.root.requestFullscreen||t.root.webkitRequestFullscreen;if(req)req.call(t.root).catch(()=>{})}};
         fsb.onclick=goFs;
         t.v.addEventListener('dblclick',goFs);
         t.v.addEventListener('dblclick',e=>e.stopPropagation());
-        const onFs=()=>{const isFull=document.fullscreenElement===t.v;fsb.innerHTML=isFull?exitIcon:enterIcon;fsb.title=isFull?'Exit full screen':'Full screen';fsb.setAttribute('aria-label',isFull?'Exit full screen':'View screen share full screen')};
+        const onFs=()=>{const isFull=!!document.fullscreenElement;fsb.innerHTML=isFull?exitIcon:enterIcon;fsb.title=isFull?'Exit full screen':'Full screen';fsb.setAttribute('aria-label',isFull?'Exit full screen':'View screen share full screen')};
         document.addEventListener('fullscreenchange',onFs);
         t.root.appendChild(fsb);
       }
