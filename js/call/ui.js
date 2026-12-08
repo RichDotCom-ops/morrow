@@ -190,7 +190,20 @@ apply()};
     setState(id,s){const t=tiles.get(id);if(!t)return;t.root.classList.toggle('vid',!!s.cam);t.root.classList.remove('big');t.flag.textContent=s.mic===false?'Muted':''},
     // a separate tile for someone's shared screen, so their camera stays visible next to it
     setScreen(id,name,color,stream){const k=id+'#s';if(!stream){const t=tiles.get(k);if(t){t.root.remove();tiles.delete(k);count()}return}
-      const t=tile(k,name+' · screen',color,true);t.root.classList.add('vid','big','scr');t.flag.textContent='Sharing screen';if(t.v.srcObject!==stream){t.v.srcObject=stream;t.v.play&&t.v.play().catch(()=>{})}},
+      const t=tile(k,name+' · screen',color,true);t.root.classList.add('vid','big','scr');t.flag.textContent='Sharing screen';
+      if(!t.root.querySelector('.scr-fs')){
+        const fsb=el('button','scr-fs');fsb.type='button';fsb.title='Full screen';fsb.setAttribute('aria-label','View screen share full screen');
+        const enterIcon=ico('full'),exitIcon='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';
+        fsb.innerHTML=enterIcon;
+        const goFs=e=>{e.stopPropagation();if(document.fullscreenElement===t.v){document.exitFullscreen().catch(()=>{})}else{const req=t.v.requestFullscreen||t.v.webkitRequestFullscreen;if(req)req.call(t.v).catch(()=>{})}};
+        fsb.onclick=goFs;
+        t.v.addEventListener('dblclick',goFs);
+        t.v.addEventListener('dblclick',e=>e.stopPropagation());
+        const onFs=()=>{const isFull=document.fullscreenElement===t.v;fsb.innerHTML=isFull?exitIcon:enterIcon;fsb.title=isFull?'Exit full screen':'Full screen';fsb.setAttribute('aria-label',isFull?'Exit full screen':'View screen share full screen')};
+        document.addEventListener('fullscreenchange',onFs);
+        t.root.appendChild(fsb);
+      }
+      if(t.v.srcObject!==stream){t.v.srcObject=stream;t.v.play&&t.v.play().catch(()=>{})}},
     setConn(id,st){const t=tiles.get(id);if(!t)return;const m={new:'Connecting…',connecting:'Connecting…',connected:'',disconnected:'Reconnecting…',failed:'Reconnecting…',relay:'Via Marrow'}[st]||'';t.conn.textContent=m;t.conn.hidden=!m},
     drop(id){[id,id+'#s'].forEach(k=>{const t=tiles.get(k);if(t){t.root.remove();tiles.delete(k)}});count()},
     buttons(s){mic.innerHTML=ico(s.mic?'mic':'micoff');cam.innerHTML=ico(s.cam?'cam':'camoff');mic.classList.toggle('off',!s.mic);cam.classList.toggle('on',s.cam);share.classList.toggle('on',s.share)}
