@@ -69,3 +69,13 @@
   #call .call-b .cb.on{background:#C6F432!important;color:#0B0B0C!important}
   #call .call-b .cb.end{width:76px!important;background:#E5484D!important;color:#fff!important}
 }
+
+/* Dec 7 night: top bar must never overflow (last icon was cut in half) */
+@media (max-width:640px){
+  #call .call-h{overflow:hidden!important;gap:4px!important;padding-left:10px!important;padding-right:10px!important}
+  #call .call-h>strong{font-size:15px!important;flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #call .call-h .call-m{flex:1 1 0!important;min-width:0!important;justify-content:flex-end!important;gap:4px!important}
+  #call .call-h .call-m .cm{flex:0 1 32px!important;width:32px!important;min-width:26px!important;height:32px!important}
+  #call .call-h .call-m .cm svg{width:16px!important;height:16px!important}
+  #call .call-h .call-m .cm.ai-l,#call .call-h .call-m .cm.rec-b{flex:0 0 auto!important;width:auto!important;padding:0 8px!important;gap:4px!important;height:32px!important;border-radius:999px!important}
+}
