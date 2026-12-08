@@ -66,6 +66,7 @@ Hassen: "I don't want them office-like or types-like. Normal, good, watchable, a
 
 ## Hashtags and captions for reach (Hassen: "stronger hashtags so we get more views")
 - Instagram now allows at most 5 hashtags per post (since Dec 2025). Use exactly 5, never more.
+- Hashtag picks (Hassen, Dec 8): 2 broad-but-active tags people browse (#relatable #worklife), 2 niche audience tags (#startuplife #remotework #agencylife #smallbusinessowner #teamlead), 1 topic tag (#productivitytips #studytips #scienceisfun etc.). Never generic dead tags like #meetings #startup #teamwork alone. Also put plain keywords in the first caption line (Instagram search reads captions more than tags).
 - Make them specific and relevant, not generic: no #fyp, #explorepage, #viral, #reels, #trending (they don't help reach). Mix: 1 broad topic tag (e.g. #productivity, #sciencefacts, #lifehacks), 2 mid-size niche tags that match the exact subject (e.g. #meetingtips, #brainteaser, #opticalillusion), 1-2 specific tags (e.g. #aitools, #claudeai, #startuplife).
 - Instagram ranks by keywords too: put 2-3 plain search words in the first caption line and on screen in the first seconds (e.g. "AI meeting notes", "brain teaser", "life hack").
 - Caption: line 1 = hook with keywords; line 2 = a question or challenge for comments; then the 5 hashtags. No emojis.
