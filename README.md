@@ -151,7 +151,9 @@ The styles/ examples are full pages using examples/styles/helpers.js; copy techn
 - 20-30 s long. Word-by-word pop captions at y=1830.
 
 ## What has performed (update this section each run)
-Last checked 2026-12-07 12:30 UTC (last 7 days; Windsor cache ~2 h old):
+Last checked 2026-12-08 ~11 UTC (Windsor cache ~22 h old, so Dec 7 afternoon/night posts may be undercounted):
+- Dec 7: biggest animals 1,186 views skip 0.33 watch 11.4 s; how far in 1 s 576 views skip 0.31 watch 13.5 s; altitude 164; relatable coffee/Wi-Fi 125 skip 0.51; night run 118 skip 0.62; charge-up 213 skip 0.43; 'plan' product 26 skip 0.83. Fun 3D scale still wins; Marrow-first posts lose.
+Older:
 - Best views: "Which one are you? Send this to your group chat" (types-of-people): 1,436 views, 56 shares, 3 saves, 32 likes, skip 0.45, avg watch 9.3 s. Still the only post with real shares.
 - "Earth is tiny" 3D space (fun): 1,309 views, skip 0.38, avg watch 9.5 s (longest watch time of any post), 8 likes, 0 shares. 3D scale reveals hold people.
 - Dominoes ASMR "wait for the end": 1,185 views, skip 0.33 (lowest), avg watch 6.7 s, 0 shares/saves.
