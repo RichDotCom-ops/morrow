@@ -108,15 +108,14 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
-- 2026-12-08 lunch 12:17, Mix=marrow, format: RELATABLE 3D STORY ("Imagine you..." hook, Hassen's wording, Dec 8 10:00 AM). 12-15 s.
-  Voice (locked Earth voice, calm, second person) + matching captions, one lowercase italic line at a time:
-  1. "imagine you're on a call with your biggest client." (3D: cute low-poly character at a desk, laptop shows a video call, client tile on screen)
-  2. "and they ask, 'so... what did we agree on last week?'" (client's speech bubble pops; character freezes, eyes wide, sweat drop)
-  3. "you look at your team. your team looks at you." (quick pan: two teammate tiles staring back; someone frantically scrolling a chat, bubbles flying)
-  4. "now imagine you had marrow." (lime glow; a floating lime/black Marrow card rises: "Agreed last week: logo v2 by Fri, budget $2k, Sam owns it", with "Marrow remembered" pill)
-  5. "you just read it off. done." (character reads it calmly, client nods with a check mark, team high-fives)
+- 2026-12-08 lunch 12:17, Mix=marrow, format: RELATABLE 3D STORY with a HARD HOOK (Hassen, Dec 8 10:01 AM: "better, hook grabbing"). 12-15 s.
+  HOOK (0-1.5 s, must stop the scroll): open MID-PANIC, no intro. Frame 1 is already a freeze-frame of a cute low-poly 3D character at a laptop, eyes wide, sweat drop, with a vinyl record-scratch sound and a quick zoom punch-in. Huge bold text slams in word by word (Bricolage 800, white, one word red #FF4D4D): "IMAGINE LOSING YOUR BIGGEST CLIENT" / "OVER ONE QUESTION." Voice at the same time: "imagine losing your biggest client... over one question."
+  2. (1.5-4.5 s) Client tile on the laptop, speech bubble pops: "So... what did we agree on last week?" Total silence, loud clock-tick sound, camera slowly pushes in on the frozen character. Caption: "so... what did we agree on?"
+  3. (4.5-7 s) Fast cuts: teammate tiles staring at each other; group chat exploding with bubbles "uhh", "idk", "i thought YOU wrote it down". Caption/voice: "your team has no idea."
+  4. (7-9.5 s) Whoosh + lime glow: a floating lime/black Marrow card rises into the scene with a soft chime: "Agreed last week: Logo v2 by Fri · Budget $2k · Sam owns it" and a "Marrow remembered" pill. Voice: "now imagine you had marrow."
+  5. (9.5-12 s) Character reads it off calmly, client smiles, green check, team high-fives. Voice: "you just read it off. client happy."
   End card 2.5 s: Marrow logo, headline "NEVER GET CAUGHT" / "OFF GUARD AGAIN." (second line lime), lime button "Start a free meeting ->", line "Send this to the friend who never takes notes.", marrow.team.
-  Instagram caption line 1: "Imagine your client asks what you agreed on last week and nobody remembers". Line 2: "Has this happened to you? marrow.team". 5 hashtags e.g. #clientmeeting #agencylife #teamwork #aitools #productivity. No emojis.
+  Thumbnail (thumb_offset) = the hook frame with the big text. Instagram caption line 1: "Imagine losing your biggest client over one question". Line 2: "Has this ever happened to you? marrow.team". 5 hashtags e.g. #clientmeeting #agencylife #teamwork #aitools #productivity. No emojis.
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
 1. sticker - colorful blobs + sticker text (head.part, examples/*.body.part). Max 1 in 4.
