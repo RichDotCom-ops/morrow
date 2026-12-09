@@ -111,6 +111,14 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 - Speed/time: "Light takes 8 minutes to reach us. Your meeting recap takes one tap. Marrow, free at marrow.team"
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
+## TEST Dec 8-9: text + graph reels vs 3D (Hassen's call)
+Tonight's Marrow reels are the new kinetic-text + graph style: 'Who was supposed to send that?' (18213519973372433) and 'Stop taking notes in meetings' (18157904461561158), plus 'forgetting curve' if it went up. Hassen: "We going to see tmw morning the videos views, if not we going back to 3D."
+On the Dec 9 8:17 AM run, BEFORE making the video: pull views, skip rate and avg watch for these posts and compare with the 3D videos (Earth is tiny 1,309; biggest animals 1,186) and past Marrow posts (26-125 views).
+- If the text+graph reels clearly beat past Marrow posts (about 200+ views or skip rate under 0.5): keep this style for Marrow posts. Ready-made files to post next, one per Marrow slot: v/where-meetings-go.mp4, v/five-versions.mp4 (captions in POSTED notes below), then make new ones in the same style (k3 engine: kinetic text + graph, Ryan 0.95 voice, calm beat).
+- If not: go back to 3D for every post (Marrow posts = 3D relatable story with Marrow at the end).
+Write the result in one line in POSTED.md.
+Captions: where-meetings-go: "Where do your meetings actually go? Lots of talking, fewer decisions, even less written down, and barely anything done. Marrow catches the decisions, owners and deadlines so nothing falls off. Which bar is your team stuck on?" #relatable #worklife #smallbusinessowner #teamlead #productivitytips. five-versions: "Five people, one meeting, five different versions of what you agreed on. Sound familiar? Marrow gives your team one version: decisions, owners and deadlines in one place. Tag the coworker who always remembers it differently." #relatable #worklife #startuplife #remotework #productivitytips
+
 ## Planned posts (Hassen approved; make EXACTLY these on their date/slot, overriding the fun/marrow alternation)
 ## Visual style rotation (Hassen: "stop making every video look the same")
 Every post must use a DIFFERENT visual style from each of the last 3 posts (see the Style column in POSTED.md). The blob/sticker style (head.part: blobs, stickers, popT) is used at most 1 in 4 posts. Pick from:
