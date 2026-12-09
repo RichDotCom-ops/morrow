@@ -1,0 +1,16 @@
+/* Landing: pricing */
+#v-landing .pricing .price-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:880px}
+#v-landing .price-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+#v-landing .price-card.pro{background:#0B0B0C;color:#FFFFFF;border-color:#0B0B0C}
+#v-landing .price-card h3{margin:0;font-size:20px}
+#v-landing .price-amt{font-size:46px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+#v-landing .price-amt small{font-size:16px;font-weight:600;letter-spacing:0;opacity:.7;margin-left:4px}
+#v-landing .price-card p{margin:0;color:var(--mut);line-height:1.5}
+#v-landing .price-card.pro p{color:#C9C9CC}
+#v-landing .price-card ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:10px}
+#v-landing .price-card li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+#v-landing .price-card li::before{content:"";flex:0 0 18px;height:18px;margin-top:2px;border-radius:6px;background:#C6F432 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0B0C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+#v-landing .price-soon{position:absolute;top:22px;right:22px;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:#C6F432;color:#0B0B0C}
+#v-landing .price-card .button{margin-top:auto;justify-content:center}
+#v-landing .price-card .price-off{margin-top:auto;display:flex;justify-content:center;padding:14px;border-radius:999px;border:1px dashed #4A4A50;color:#C9C9CC;font-weight:700}
+@media (max-width:760px){#v-landing .pricing .price-cards{grid-template-columns:1fr}}
