@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(bricolage.woff2)}@font-face{font-family:I;src:url(inter.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#08080A}
+svg{display:block}
+</style></head><body>
+<svg id="g" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const g=document.getElementById('g');
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const TOP=1250; // table top
+const lerp=(a,b,u)=>a+(b-a)*u;
+function ik(sx,sy,tx,ty,l1,l2,bendDir){const dx=tx-sx,dy=ty-sy;let d=Math.hypot(dx,dy);d=Math.min(d,l1+l2-1);const a=Math.atan2(dy,dx);const c=Math.acos(cl((l1*l1+d*d-l2*l2)/(2*l1*d)));const ang=a+bendDir*c;return [sx+Math.cos(ang)*l1,sy+Math.sin(ang)*l1,sx+Math.cos(a)*d,sy+Math.sin(a)*d]}
+function man(x,lean,h1,h2,headTurn,col){ // standing behind table; hips at TOP-40
+ const hip=[x,TOP+40],sh=[x+lean,TOP-170],head=[x+lean*1.25+headTurn,TOP-250];
+ let s=`<g stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+ s+=`<path d="M${hip[0]} ${hip[1]} L${sh[0]} ${sh[1]}"/>`;
+ s+=`<path d="M${hip[0]} ${hip[1]} L${hip[0]-34} ${hip[1]+150} M${hip[0]} ${hip[1]} L${hip[0]+34} ${hip[1]+150}"/>`;
+ [h1,h2].forEach((h,i)=>{const e=ik(sh[0],sh[1]+10,h[0],h[1],95,95,i?1:-1);s+=`<path d="M${sh[0]} ${sh[1]+10} L${e[0]} ${e[1]} L${e[2]} ${e[3]}"/>`});
+ s+=`</g><circle cx="${head[0]}" cy="${head[1]}" r="44" fill="${col}"/>`;return s}
+function box(x,y,w,h,c){return `<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="6" fill="${c}" stroke="#0B0B0C" stroke-width="3"/><line x1="${x-w/2+8}" y1="${y-h/2}" x2="${x+w/2-8}" y2="${y-h/2}" stroke="#0B0B0C" stroke-width="3" opacity=".35"/>`}
+function rng(n){let s=n*9301+49297;return ()=>{s=(s*233280+49297)%233280;return s/233280}}
+const R=rng(7),papers=[...Array(9)].map((_,i)=>({x:200+R()*260,y:TOP-6-R()*10,r:R()*60-30,ph:R()*3,sp:1.4+R()*1.2}));
+const BOX=[34,'#C6F432'];
+window.render=function(t){
+ let s=`<defs><radialGradient id="lg" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".18"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></radialGradient>
+ <radialGradient id="fl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>`;
+ // top line
+ const tp=cl((t-0.1)/0.6);
+ s+=`<text x="540" y="330" fill="#EDEDED" font-family="B" font-weight="600" font-size="52" text-anchor="middle" opacity="${tp}">A meeting without a plan</text><text x="540" y="398" fill="#EDEDED" font-family="B" font-weight="600" font-size="52" text-anchor="middle" opacity="${tp}">is just a <tspan fill="#C6F432">conversation.</tspan></text>`;
+ // lamps
+ [[330,0],[750,0]].forEach(([x])=>{s+=`<line x1="${x}" y1="0" x2="${x}" y2="610" stroke="#2A2A2E" stroke-width="3"/><path d="M${x-70} 660 Q${x} 590 ${x+70} 660 Z" fill="#1C1C20"/><ellipse cx="${x}" cy="660" rx="70" ry="8" fill="#FFF6DC" opacity=".9"/><path d="M${x-70} 660 L${x-260} ${TOP+120} L${x+260} ${TOP+120} L${x+70} 660 Z" fill="url(#lg)"/>`});
+ s+=`<ellipse cx="540" cy="${TOP+230}" rx="520" ry="60" fill="url(#fl)"/>`;
+ // labels
+ s+=`<text x="330" y="770" fill="#BDBDBD" font-family="I" font-weight="700" font-size="30" letter-spacing="6" text-anchor="middle" opacity="${cl((t-0.4)/0.5)}">NO PLAN</text><text x="750" y="770" fill="#C6F432" font-family="I" font-weight="700" font-size="30" letter-spacing="6" text-anchor="middle" opacity="${cl((t-0.4)/0.5)}">CLEAR PLAN</text>`;
+ // table
+ 
+ let front='';const S0=s;s='';
+ // RIGHT: clear plan, stacks boxes every 1.1s
+ const T0=1.0,P=1.1,N=11;const cyc=Math.max(0,(t-T0)/P),k=Math.min(N,Math.floor(cyc)),ph=cyc-Math.floor(cyc);
+ const done=Math.min(N,k+(ph>0.75&&k<N?1:0));
+ const pick=[640,TOP],stk=[880,TOP];
+ for(let i=0;i<done;i++)s+=box(stk[0],stk[1]-i*BOX[0],92,BOX[0],BOX[1]);
+ s+=box(pick[0]-10,TOP,92,BOX[0],'#8FAE22')+box(pick[0]-10,TOP-BOX[0],92,BOX[0],'#8FAE22');
+ // plan card on table
+ s+=`<rect x="700" y="${TOP-46}" width="74" height="46" rx="6" fill="#FFFFFF"/><line x1="712" y1="${TOP-32}" x2="760" y2="${TOP-32}" stroke="#0B0B0C" stroke-width="4"/><line x1="712" y1="${TOP-18}" x2="750" y2="${TOP-18}" stroke="#0B0B0C" stroke-width="4"/>`;
+ let hand,carry=false;const topY=stk[1]-done*BOX[0];
+ if(t<T0||k>=N){hand=[770,TOP-120]}else if(ph<0.35){hand=[lerp(770,pick[0],eio(ph/0.35)),lerp(TOP-120,TOP-BOX[0]*2-6,eio(ph/0.35))]}
+ else if(ph<0.75){const u=eio((ph-0.35)/0.4);hand=[lerp(pick[0],stk[0],u),lerp(TOP-BOX[0]*2-6,topY-BOX[0]-60*Math.sin(u*Math.PI),u)-0];carry=true}
+ else{const u=eio((ph-0.75)/0.25);hand=[lerp(stk[0],770,u),lerp(topY-BOX[0]+BOX[0],TOP-120,u)]}
+ if(carry)s+=box(hand[0],hand[1]+BOX[0]+6,92,BOX[0],BOX[1]);
+ const leanR=(hand[0]-760)*0.18;
+ const MR=man(760,leanR,[hand[0]-26,hand[1]+10],[hand[0]+26,hand[1]+10],leanR*0.3,'#FFFFFF');
+ // LEFT: no plan, rummages papers, finishes 1 box late
+ const LB=11.2;
+ papers.forEach((p,i)=>{const fly=((t*p.sp+p.ph)%3)/3;const up=fly<0.35&&t<LB?Math.sin(fly/0.35*Math.PI):0;const px=p.x+up*(i%2?40:-40),py=p.y-up*(160+i*12);
+   s+=`<rect x="${px-30}" y="${py-38}" width="60" height="40" rx="3" fill="#E8E8E8" transform="rotate(${p.r+up*120} ${px} ${py-18})" opacity=".92"/>`});
+ let l1,l2,headT;
+ if(t<LB-1.2){const w=t*5.5;l1=[330-90+Math.sin(w)*60,TOP-30-Math.abs(Math.cos(w*1.3))*90];l2=[330+70+Math.cos(w*1.1)*60,TOP-30-Math.abs(Math.sin(w))*90];headT=Math.sin(t*2.2)*22}
+ else{const u=eio((t-(LB-1.2))/1.2);l1=[lerp(260,195,u),lerp(TOP-60,TOP-BOX[0]-10,u)];l2=[lerp(310,250,u),lerp(TOP-60,TOP-BOX[0]-10,u)];headT=-10}
+ if(t>=LB-1.2&&t<LB)s+=box((l1[0]+l2[0])/2,(l1[1]+l2[1])/2+BOX[0]+8,92,BOX[0],'#8A8A8A');
+ if(t>=LB)s+=box(200,TOP,92,BOX[0],'#8A8A8A');
+ const ML=man(330,-14+Math.sin(t*3)*6,l1,l2,headT,'#FFFFFF');
+ const q=(t%2.4)/2.4;if(t<LB-1.4&&q<0.5)s+=`<text x="${330+headT}" y="${TOP-330}" fill="#FFD84D" font-family="B" font-weight="800" font-size="64" text-anchor="middle" opacity="${Math.sin(q/0.5*Math.PI)}">?</text>`;
+ front=s;s=S0+MR+ML+`<rect x="110" y="${TOP}" width="860" height="26" rx="6" fill="#26262B"/><rect x="130" y="${TOP+26}" width="820" height="230" fill="#131316"/><line x1="540" y1="${TOP+40}" x2="540" y2="${TOP+240}" stroke="#08080A" stroke-width="6"/>`+front;
+ // counters
+ const lc=t>=LB?1:0;
+ s+=`<text x="330" y="${TOP+150}" fill="#8A8A8A" font-family="B" font-weight="800" font-size="72" text-anchor="middle">#${lc}</text><text x="750" y="${TOP+150}" fill="#C6F432" font-family="B" font-weight="800" font-size="72" text-anchor="middle">#${done}</text>`;
+ s+=`<text x="540" y="${TOP+215}" fill="#6B6B70" font-family="I" font-weight="600" font-size="26" letter-spacing="4" text-anchor="middle">TASKS DONE</text>`;
+ // end card
+ const ep=cl((t-14.2)/0.5);
+ if(ep>0)s+=`<rect width="1080" height="1920" fill="#08080A" opacity="${ep*0.92}"/><g opacity="${ep}"><image href="logo.png" x="460" y="760" width="160" height="160"/><text x="540" y="1010" fill="#FFFFFF" font-family="B" font-weight="800" font-size="60" text-anchor="middle">End every meeting with a plan.</text><text x="540" y="1090" fill="#C6F432" font-family="B" font-weight="800" font-size="56" text-anchor="middle">marrow.team</text></g>`;
+ s+=`<text x="1000" y="1620" fill="#FFFFFF" opacity=".4" font-family="I" font-weight="600" font-size="26" text-anchor="end">@marrow.team</text>`;
+ g.innerHTML=s;
+};
+render(0);
+</script></body></html>

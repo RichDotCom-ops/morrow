@@ -111,6 +111,13 @@ Let people enjoy the WHOLE fun video with no pitch. Then add a 2-3 s end card th
 - Speed/time: "Light takes 8 minutes to reach us. Your meeting recap takes one tap. Marrow, free at marrow.team"
 Keep it short, confident, never "notes taker", never "link in bio". Caption may add one line: "Made by Marrow, free AI meeting workspace for teams: marrow.team".
 
+## HASSEN'S FAVORITE STYLE (Dec 8): STICKMAN DUO, use this by default
+Hassen: "This style is so much better." Default for ALL posts now (Marrow and fun), replacing 3D and kinetic-text unless he asks otherwise.
+- Format (inspired by @neuronvisuals, but ALWAYS our own original scene, never a copy of theirs): dark room (#08080A), two hanging lamps with soft light cones, two white stickmen (thick round strokes, filled head) standing behind one table, small spaced caps labels over each (e.g. NO PLAN vs CLEAR PLAN, IN HIS HEAD vs WRITTEN DOWN), a one-line deep-meaning quote at the top (lime on the key words; credit the author in small grey text if it's a real quote), a counter on the table front (#1 vs #11) with a small label (TASKS DONE, IDEAS KEPT), music only (no voice), soft sound on each action, 14-17 s, last ~2.5 s = dark end card with Marrow logo, one short line and marrow.team. @marrow.team watermark small bottom right.
+- Templates: examples/styles/stickman-duo.html (No plan vs Clear plan) and examples/styles/stickman-duo-ideas.html (ideas jar); music: examples/styles/stickman-duo-music.py. Render with Playwright render(t) at 30 fps, JPEG frames piped to ffmpeg.
+- The left character shows the common mistake, the right one shows the better habit; the lesson works for life in general and quietly ties to meetings/plans/teams. Marrow only on the end card.
+- Captions: line 1 = the quote/lesson, line 2 = a reflective question, short Marrow line, 5 hashtags like #mindset #selfimprovement #productivitytips #startuplife plus one topic tag.
+
 ## TEST Dec 8-9: text + graph reels vs 3D (Hassen's call)
 Tonight's Marrow reels are the new kinetic-text + graph style: 'Who was supposed to send that?' (18213519973372433) and 'Stop taking notes in meetings' (18157904461561158), plus 'forgetting curve' if it went up. Hassen: "We going to see tmw morning the videos views, if not we going back to 3D."
 On the Dec 9 8:17 AM run, BEFORE making the video: pull views, skip rate and avg watch for these posts and compare with the 3D videos (Earth is tiny 1,309; biggest animals 1,186) and past Marrow posts (26-125 views).

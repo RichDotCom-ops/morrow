@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(bricolage.woff2)}@font-face{font-family:I;src:url(inter.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#08080A}
+svg{display:block}
+</style></head><body>
+<svg id="g" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const g=document.getElementById('g');
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const TOP=1250; // table top
+const lerp=(a,b,u)=>a+(b-a)*u;
+function ik(sx,sy,tx,ty,l1,l2,bendDir){const dx=tx-sx,dy=ty-sy;let d=Math.hypot(dx,dy);d=Math.min(d,l1+l2-1);const a=Math.atan2(dy,dx);const c=Math.acos(cl((l1*l1+d*d-l2*l2)/(2*l1*d)));const ang=a+bendDir*c;return [sx+Math.cos(ang)*l1,sy+Math.sin(ang)*l1,sx+Math.cos(a)*d,sy+Math.sin(a)*d]}
+function man(x,lean,h1,h2,headTurn,col){ // standing behind table; hips at TOP-40
+ const hip=[x,TOP+40],sh=[x+lean,TOP-170],head=[x+lean*1.25+headTurn,TOP-250];
+ let s=`<g stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+ s+=`<path d="M${hip[0]} ${hip[1]} L${sh[0]} ${sh[1]}"/>`;
+ s+=`<path d="M${hip[0]} ${hip[1]} L${hip[0]-34} ${hip[1]+150} M${hip[0]} ${hip[1]} L${hip[0]+34} ${hip[1]+150}"/>`;
+ [h1,h2].forEach((h,i)=>{const e=ik(sh[0],sh[1]+10,h[0],h[1],95,95,i?1:-1);s+=`<path d="M${sh[0]} ${sh[1]+10} L${e[0]} ${e[1]} L${e[2]} ${e[3]}"/>`});
+ s+=`</g><circle cx="${head[0]}" cy="${head[1]}" r="44" fill="${col}"/>`;return s}
+function box(x,y,w,h,c){return `<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="6" fill="${c}" stroke="#0B0B0C" stroke-width="3"/><line x1="${x-w/2+8}" y1="${y-h/2}" x2="${x+w/2-8}" y2="${y-h/2}" stroke="#0B0B0C" stroke-width="3" opacity=".35"/>`}
+function rng(n){let s=n*9301+49297;return ()=>{s=(s*233280+49297)%233280;return s/233280}}
+const R=rng(7),papers=[...Array(9)].map((_,i)=>({x:200+R()*260,y:TOP-6-R()*10,r:R()*60-30,ph:R()*3,sp:1.4+R()*1.2}));
+const BOX=[34,'#C6F432'];
+window.render=function(t){
+ let s=`<defs><radialGradient id="lg" cx="50%" cy="0%" r="70%"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".18"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/></radialGradient>
+ <radialGradient id="fl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>`;
+ // top line
+ const tp=cl((t-0.1)/0.6);
+ s+=`<text x="540" y="330" fill="#EDEDED" font-family="B" font-weight="600" font-size="52" text-anchor="middle" opacity="${tp}">Your mind is for having ideas,</text><text x="540" y="398" fill="#EDEDED" font-family="B" font-weight="600" font-size="52" text-anchor="middle" opacity="${tp}"><tspan fill="#C6F432">not holding them.</tspan></text>`;
+ // lamps
+ [[330,0],[750,0]].forEach(([x])=>{s+=`<line x1="${x}" y1="0" x2="${x}" y2="610" stroke="#2A2A2E" stroke-width="3"/><path d="M${x-70} 660 Q${x} 590 ${x+70} 660 Z" fill="#1C1C20"/><ellipse cx="${x}" cy="660" rx="70" ry="8" fill="#FFF6DC" opacity=".9"/><path d="M${x-70} 660 L${x-260} ${TOP+120} L${x+260} ${TOP+120} L${x+70} 660 Z" fill="url(#lg)"/>`});
+ s+=`<ellipse cx="540" cy="${TOP+230}" rx="520" ry="60" fill="url(#fl)"/>`;
+ // labels
+ s+=`<text x="330" y="770" fill="#BDBDBD" font-family="I" font-weight="700" font-size="30" letter-spacing="6" text-anchor="middle" opacity="${cl((t-0.4)/0.5)}">IN HIS HEAD</text><text x="750" y="770" fill="#C6F432" font-family="I" font-weight="700" font-size="30" letter-spacing="6" text-anchor="middle" opacity="${cl((t-0.4)/0.5)}">WRITTEN DOWN</text>`;
+ // table
+ 
+
+ const S0=s;s='';
+ // RIGHT: writes it down -> ideas fall from his head into a glowing jar
+ const T0=1.0,P=1.15,N=10;const cyc=Math.max(0,(t-T0)/P),k=Math.min(N,Math.floor(cyc)),ph=cyc-Math.floor(cyc);
+ const done=Math.min(N,k+(ph>0.7&&k<N?1:0));
+ const jar=[880,TOP];
+ s+=`<rect x="${jar[0]-60}" y="${jar[1]-230}" width="120" height="230" rx="18" fill="#C6F432" fill-opacity=".06" stroke="#9A9AA0" stroke-width="5"/><rect x="${jar[0]-66}" y="${jar[1]-246}" width="132" height="20" rx="6" fill="#3A3A40"/>`;
+ for(let i=0;i<done;i++){const cx=jar[0]-30+(i%3)*30,cy=jar[1]-24-Math.floor(i/3)*40;s+=`<circle cx="${cx}" cy="${cy}" r="16" fill="#C6F432"/><circle cx="${cx}" cy="${cy}" r="30" fill="#C6F432" opacity=".12"/>`}
+ let hand;const hr=[790,TOP-120];
+ if(t<T0||k>=N){hand=hr}else{
+  const head=[760,TOP-300];
+  if(ph<0.3){const u=eio(ph/0.3);const o=[lerp(head[0],head[0]+10,u),lerp(head[1]-40,head[1]-120,u)];s+=`<circle cx="${o[0]}" cy="${o[1]}" r="16" fill="#C6F432"/><circle cx="${o[0]}" cy="${o[1]}" r="34" fill="#C6F432" opacity=".15"/>`;hand=[lerp(hr[0],o[0]+20,u),lerp(hr[1],o[1]+30,u)]}
+  else if(ph<0.7){const u=eio((ph-0.3)/0.4);const o=[lerp(head[0]+10,jar[0],u),lerp(head[1]-120,jar[1]-200,u)-80*Math.sin(u*Math.PI)];s+=`<circle cx="${o[0]}" cy="${o[1]}" r="16" fill="#C6F432"/><circle cx="${o[0]}" cy="${o[1]}" r="34" fill="#C6F432" opacity=".15"/>`;hand=[o[0]-10,o[1]+26]}
+  else{const u=eio((ph-0.7)/0.3);hand=[lerp(jar[0]-20,hr[0],u),lerp(jar[1]-180,hr[1],u)]}}
+ const leanR=(hand[0]-760)*0.12;
+ const MR=man(760,leanR,[hand[0]-24,hand[1]],[hand[0]+24,hand[1]+6],leanR*0.3,'#FFFFFF');
+ // LEFT: keeps it all in his head -> juggles, ideas drop and fade
+ let kept=0;const LX=330,LH=[LX,TOP-300];let l1=[LX-70,TOP-160],l2=[LX+70,TOP-160];
+ for(let i=0;i<10;i++){const born=1.0+i*1.15;if(t<born)continue;const age=t-born;const life=3.2;
+   if(i>=8){kept=Math.max(kept,0)}
+   const keep=(i===1||i===6);
+   if(age<life||keep){const a=age*3.1+i;const jx=LX+Math.sin(a)*120,jy=TOP-350-Math.abs(Math.cos(a))*110;s+=`<circle cx="${jx}" cy="${jy}" r="16" fill="#C6F432"/><circle cx="${jx}" cy="${jy}" r="34" fill="#C6F432" opacity=".12"/>`;if(keep&&age>life)kept++}
+   else{const f=age-life;const y=Math.min(TOP-14,TOP-350+f*f*900),o=1-cl((f-0.6)/0.8);if(o>0){if(y>=TOP-14){s+=`<path d="M${LX-90+i*18-12} ${TOP-8} l10 -10 l8 8 l10 -12" stroke="#6B6B70" stroke-width="4" fill="none" opacity="${o}"/>`}else s+=`<circle cx="${LX-90+i*18}" cy="${y}" r="16" fill="#6B6B70" opacity="${o}"/>`}}}
+ const w=t*6.2;l1=[LX-110+Math.sin(w)*30,TOP-330-Math.abs(Math.sin(w))*60];l2=[LX+110+Math.cos(w)*30,TOP-330-Math.abs(Math.cos(w))*60];
+ const ML=man(LX,Math.sin(t*4)*10,l1,l2,Math.sin(t*3.3)*14,'#FFFFFF');
+ const front=s;s=S0;s+=MR+ML+`<rect x="110" y="${TOP}" width="860" height="26" rx="6" fill="#26262B"/><rect x="130" y="${TOP+26}" width="820" height="230" fill="#131316"/><line x1="540" y1="${TOP+40}" x2="540" y2="${TOP+240}" stroke="#08080A" stroke-width="6"/>`+front;
+ const lc=Math.min(2,Math.floor(Math.max(0,t-4)/4.5)+(t>4?1:0));
+ // counters
+  s+=`<text x="330" y="${TOP+150}" fill="#8A8A8A" font-family="B" font-weight="800" font-size="72" text-anchor="middle">#${lc}</text><text x="750" y="${TOP+150}" fill="#C6F432" font-family="B" font-weight="800" font-size="72" text-anchor="middle">#${done}</text>`;
+ s+=`<text x="540" y="${TOP+215}" fill="#6B6B70" font-family="I" font-weight="600" font-size="26" letter-spacing="4" text-anchor="middle">IDEAS KEPT</text>`;
+ // end card
+ const ep=cl((t-13.6)/0.5);s+=`<text x="540" y="450" fill="#8A8A8A" font-family="I" font-weight="600" font-size="28" text-anchor="middle" opacity="${tp}">David Allen</text>`;
+ if(ep>0)s+=`<rect width="1080" height="1920" fill="#08080A" opacity="${ep*0.92}"/><g opacity="${ep}"><image href="logo.png" x="460" y="760" width="160" height="160"/><text x="540" y="1010" fill="#FFFFFF" font-family="B" font-weight="800" font-size="60" text-anchor="middle">Let Marrow hold it.</text><text x="540" y="1090" fill="#C6F432" font-family="B" font-weight="800" font-size="56" text-anchor="middle">marrow.team</text></g>`;
+ s+=`<text x="1000" y="1620" fill="#FFFFFF" opacity=".4" font-family="I" font-weight="600" font-size="26" text-anchor="end">@marrow.team</text>`;
+ g.innerHTML=s;
+};
+render(0);
+</script></body></html>
