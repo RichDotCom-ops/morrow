@@ -85,7 +85,7 @@
 <link rel="stylesheet" href="css/16-mobile-plus.css">
 <link rel="stylesheet" href="css/consent.css">
 <link rel="stylesheet" href="css/claude-connect.css">
-<link rel="stylesheet" href="css/17-refresh.css"><link rel="stylesheet" href="css/18-palette.css?v=5"><link rel="stylesheet" href="css/19-mobile.css?v=7"><link rel="stylesheet" href="css/20-pricing.css">
+<link rel="stylesheet" href="css/17-refresh.css"><link rel="stylesheet" href="css/18-palette.css?v=5"><link rel="stylesheet" href="css/19-mobile.css?v=7"><link rel="stylesheet" href="css/20-pricing.css"><link rel="stylesheet" href="css/21-polish.css">
 </head>
 <body>
 <script src="js/ui/consent.js"></script>
@@ -210,7 +210,7 @@
   <footer class="shell">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">m</span>marrow<span class="betatag">Beta</span></a>
     <span>Think clearly. Act together.</span>
-    <span class="legal-links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="#" data-feedback>Feedback</a> · <a href="mailto:marrow.hassen@gmail.com">Contact</a> · <a href="https://www.instagram.com/marrow.team/" target="_blank" rel="noopener">Instagram</a> · <a href="#" data-cookies>Cookie settings</a></span>
+    <span class="legal-links"><a href="docs/guide.html">Guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="#" data-feedback>Feedback</a> · <a href="mailto:marrow.hassen@gmail.com">Contact</a> · <a href="https://www.instagram.com/marrow.team/" target="_blank" rel="noopener">Instagram</a> · <a href="#" data-cookies>Cookie settings</a></span>
     <span>© <span id="year">2026</span> Marrow</span>
   </footer>
 </div>
@@ -281,22 +281,28 @@
 
 <div id="v-set" class="view"><div class="wrap page setp">
  <div class="sethero"><div class="avatar" id="s-av" aria-hidden="true">M</div><div><h2>Settings</h2><p id="s-sub">Manage your profile, look and account.</p></div><span class="betatag">Beta</span></div>
- <section class="scard"><div class="shd"><span class="si2 g"><svg class="i"><use href="#i-users"/></svg></span><div><h3>Profile</h3><p>How you appear to teammates in live canvases.</p></div></div>
+ <nav class="snav" aria-label="Settings sections"><a href="#set-profile">Profile</a><a href="#set-people">Find people</a><a href="#set-look">Appearance</a><a href="#set-security">Security</a><a href="#set-data">Your data</a><a href="#set-claude">Claude</a><a href="docs/guide.html">How to use Marrow</a></nav>
+ <section class="scard" id="set-profile"><div class="shd"><span class="si2 g"><svg class="i"><use href="#i-users"/></svg></span><div><h3>Profile</h3><p>How you appear to teammates in live canvases.</p></div></div>
   <label class="f">Display name or nickname</label><input class="in" id="s-name" maxlength="40" placeholder="What your team sees, like Hass">
   <label class="f">Profile icon</label><p class="ico-hint">Pick an icon, or keep your first letter. Teammates see it in meetings and live canvases.</p><div class="ico-grid" id="s-icons" role="group" aria-label="Profile icon"></div><p class="ico-hint" id="s-ico-hint" aria-live="polite"></p>
   <label class="f">Email</label><input class="in" id="s-email" disabled>
+  <label class="f" for="s-user">Username</label><div class="uname"><span aria-hidden="true">@</span><input class="in" id="s-user" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="pick a username"></div><p class="ico-hint" id="s-user-hint" aria-live="polite">3 to 20 letters, numbers or underscores. People can find you by it and send you recordings.</p>
  </section>
- <section class="scard"><div class="shd"><span class="si2 b"><svg class="i"><use href="#i-palette"/></svg></span><div><h3>Appearance</h3><p>Pick a theme. It applies right away.</p></div></div>
+ <section class="scard" id="set-people"><div class="shd"><span class="si2 b"><svg class="i"><use href="#i-users"/></svg></span><div><h3>Find people</h3><p>Search by username to see who is on Marrow.</p></div></div>
+  <div class="uname"><span aria-hidden="true">@</span><input class="in" id="s-find" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Search usernames" aria-label="Search by username"></div>
+  <div class="finds" id="s-finds" aria-live="polite"></div>
+ </section>
+ <section class="scard" id="set-look"><div class="shd"><span class="si2 b"><svg class="i"><use href="#i-palette"/></svg></span><div><h3>Appearance</h3><p>Pick a theme. It applies right away.</p></div></div>
   <select class="in" id="s-theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
  </section>
- <section class="scard"><div class="shd"><span class="si2 o"><svg class="i"><use href="#i-lock"/></svg></span><div><h3>Security</h3><p>Leave blank to keep your current password.</p></div></div>
+ <section class="scard" id="set-security"><div class="shd"><span class="si2 o"><svg class="i"><use href="#i-lock"/></svg></span><div><h3>Security</h3><p>Leave blank to keep your current password.</p></div></div>
   <label class="f">New password</label><input class="in" id="s-pw" type="password" autocomplete="new-password" placeholder="At least 8 characters">
  </section>
  <div class="acts sbar"><button class="btn" id="s-save">Save changes</button></div>
- <section class="scard"><div class="shd"><span class="si2 g"><svg class="i"><use href="#i-db"/></svg></span><div><h3>Your data</h3><p id="s-count">Your canvases are stored in your account.</p></div></div>
+ <section class="scard" id="set-data"><div class="shd"><span class="si2 g"><svg class="i"><use href="#i-db"/></svg></span><div><h3>Your data</h3><p id="s-count">Your canvases are stored in your account.</p></div></div>
   <div class="acts"><button class="btn ghost" id="s-out">Log out</button></div>
  </section>
-<section class="cc-card scard cc-set" aria-label="Use Marrow in Claude">
+<section class="cc-card scard cc-set" id="set-claude" aria-label="Use Marrow in Claude">
   <div class="cc-top"><span class="cc-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg></span><div><h3 class="dh3 cc-h">Use Marrow in Claude</h3><p class="cc-p">Ask Claude about your meetings: what was decided, who does what, every deadline. It can only read, never change anything.</p></div></div>
   <div class="cc-row"><input class="in cc-url" id="ccs-url" readonly aria-label="Connector URL"><button class="btn cc-copy" type="button" data-cc-copy="ccs-url">Copy link</button></div>
   <p class="cc-steps">In Claude: <b>Settings → Connectors → Add custom connector</b>, paste the link, then log in and press Allow. <a href="claude.html" target="_blank" rel="noopener">Full guide</a></p>
@@ -304,7 +310,7 @@
  <section class="scard danger"><div class="shd"><span class="si2 r"><svg class="i"><use href="#i-trash"/></svg></span><div><h3>Danger zone</h3><p>This removes every canvas in your account and cannot be undone.</p></div></div>
   <div class="acts"><button class="btn ghost" id="s-clr">Delete all canvases</button></div>
  </section>
- <p class="slinks">Marrow is in beta. <a href="#" data-feedback>Send feedback</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+ <p class="slinks">Marrow is in beta. <a href="#" data-feedback>Send feedback</a> · <a href="docs/guide.html">Guide</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
 </div></div>
 <div id="v-app" class="view"><div class="wrap">
  <div class="tbar">
@@ -404,7 +410,8 @@
 <script src="js/app/20-plan-sketch.js"></script>
 <script src="js/app/21-notes-blocks.js"></script>
 <script src="js/app/22-notes-undo.js"></script>
-<script src="js/ui/recordings.js?v=2"></script>
+<script src="js/app/23-people.js"></script>
+<script src="js/ui/recordings.js?v=3"></script>
 <script src="js/ui/claude-connect.js"></script>
 <script src="js/ui/meeting-first.js"></script>
 <script src="js/ui/tour.js"></script>
