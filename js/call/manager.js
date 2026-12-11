@@ -221,7 +221,7 @@ export function createCall(AQ){
     async toggleShare(){
       if(!inCall)return;
       if(screenTrack){screenTrack.stop();screenTrack=null;setVideo();showLocal();announce();return}
-      try{const s=await navigator.mediaDevices.getDisplayMedia({video:true});screenTrack=s.getVideoTracks()[0]}catch(e){if(!(e&&(e.name==='NotAllowedError'||e.name==='AbortError')))AQ.toast('Your browser could not share the screen.');return}
+      try{const s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15,max:20},width:{max:1920},height:{max:1080}},audio:false});screenTrack=s.getVideoTracks()[0];try{screenTrack.contentHint='detail'}catch{}}catch(e){if(!(e&&(e.name==='NotAllowedError'||e.name==='AbortError')))AQ.toast('Your browser could not share the screen.');return}
       screenTrack.onended=()=>{if(screenTrack){screenTrack=null;setVideo();showLocal();announce()}};
       setVideo();showLocal();announce();if(H.liveEvent)H.liveEvent('shared their screen');
     },

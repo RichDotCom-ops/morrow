@@ -211,7 +211,7 @@ apply()};
         t.closeMax=close;
         fsb.onclick=e=>{e.stopPropagation();r.classList.contains('scr-max')?close():open()};
         v.addEventListener('dblclick',e=>{e.stopPropagation();if(!r.classList.contains('scr-max'))open();else zoomTo(z>1?1:2)});
-        const onFs=()=>{if(!nativeEl()&&r.classList.contains('scr-max')&&scrFsOwn){scrFsOwn=false;close()}};
+        const onFs=()=>{if(nativeEl())return;const was=r.classList.contains('scr-max');scrFsOwn=false;if(was)close()};
         document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
         document.addEventListener('keydown',e=>{if(e.key==='Escape'&&r.classList.contains('scr-max'))close()});
         r.addEventListener('wheel',e=>{if(!r.classList.contains('scr-max'))return;e.preventDefault();zoomTo(z*(e.deltaY<0?1.12:1/1.12))},{passive:false});

@@ -10,6 +10,15 @@ export function setRelays(list){
     .map(s=>({urls:s.urls,username:s.username,credential:s.credential}));
   ICE={iceServers:[STUN].concat(ok)};
 }
+// Screen shares are mostly still text, so a modest frame rate and bitrate looks sharp and does not lag.
+function tuneScreen(sender){
+  try{
+    const p=sender.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];
+    p.encodings[0].maxFramerate=15;p.encodings[0].maxBitrate=2500000;
+    try{p.degradationPreference='maintain-resolution'}catch{}
+    return sender.setParameters(p).catch(()=>{});
+  }catch{}
+}
 export function createPeer({send,onStream,onScreen,onClose,onFail,onUp,onState,audio,video,screen,offerer}){
   const pc=new RTCPeerConnection(ICE);
   // The caller makes the audio and video lines. The person who answers must NOT make their own first:
@@ -20,7 +29,7 @@ export function createPeer({send,onStream,onScreen,onClose,onFail,onUp,onState,a
     a=pc.addTransceiver('audio',{direction:'sendrecv'});v=pc.addTransceiver('video',{direction:'sendrecv'});sc=pc.addTransceiver('video',{direction:'sendrecv'});
     if(audio)a.sender.replaceTrack(audio);
     if(video)v.sender.replaceTrack(video);
-    if(screen)sc.sender.replaceTrack(screen);
+    if(screen)sc.sender.replaceTrack(screen).then(()=>tuneScreen(sc.sender)).catch(()=>{});
   }
   let vt=video||null,at=audio||null,st=screen||null,failT=0;
   const adopt=()=>{ // answerer: take the lines from the offer and send our tracks on them
@@ -64,7 +73,12 @@ export function createPeer({send,onStream,onScreen,onClose,onFail,onUp,onState,a
       else if(d.t==='answer'){await pc.setRemoteDescription({type:'answer',sdp:d.sdp});await flush()}
       else if(d.t==='ice'){if(ready)await pc.addIceCandidate(d.c).catch(()=>{});else queue.push(d.c)}
     },
-    setTrack(kind,track){if(kind==='audio')at=track;else if(kind==='screen')st=track;else vt=track;const t=kind==='audio'?a:kind==='screen'?sc:v;return t?t.sender.replaceTrack(track):Promise.resolve()},
+    setTrack(kind,track){if(kind==='audio')at=track;else if(kind==='screen')st=track;else vt=track;const t=kind==='audio'?a:kind==='screen'?sc:v;
+      if(!t)return Promise.resolve();
+      const done=t.sender.replaceTrack(track);
+      // screen share: cap frame rate and bitrate so slow connections stay smooth instead of piling up lag
+      if(kind==='screen'&&track)done.then(()=>tuneScreen(t.sender)).catch(()=>{});
+      return done},
     close(){clearTimeout(failT);pc.onconnectionstatechange=null;try{pc.close()}catch{}}
   };
 }
