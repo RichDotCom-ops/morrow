@@ -44,10 +44,27 @@
           var row=document.createElement('div');row.className='rec-row';
           row.innerHTML='<div class="rec-meta"><b>'+esc(r.title)+'</b><span>'+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+fmtDur(r.dur)+' · '+fmtSize(r.size)+'</span><span class="rec-tag'+(r.cloud?' on':'')+'">'+esc(tag)+'</span></div>'+
             (u?'<audio controls playsinline preload="metadata" src="'+esc(u)+'"></audio>':'<span class="rec-tag">Could not load. Refresh to try again.</span>')+
-            '<div class="rec-act">'+(r.cloud&&r.mine?'<button class="btn ghost sm rec-pv" type="button">'+(r.priv?'Share with meeting':'Make private')+'</button>':'')+(u?'<a class="btn ghost sm" download="'+esc(fileName(r,d))+'" href="'+esc(u)+'" title="Download">Download</a>':'')+
+            '<div class="rec-act">'+(r.cloud&&r.mine&&!r.priv?'<button class="btn sm rec-send" type="button">Send to...</button>':'')+(r.cloud&&r.mine?'<button class="btn ghost sm rec-pv" type="button">'+(r.priv?'Share with meeting':'Make private')+'</button>':'')+(u?'<a class="btn ghost sm" download="'+esc(fileName(r,d))+'" href="'+esc(u)+'" title="Download">Download</a>':'')+
             '<button class="btn ghost sm rec-del" type="button">'+(r.cloud&&!r.mine?'Remove':'Delete')+'</button></div>';
           var pv=row.querySelector('.rec-pv');
           if(pv){pv.title=r.priv?'Let everyone signed in to this meeting play it again':'Only you will be able to play it';pv.onclick=function(){pv.disabled=true;(window.mwSetRecPrivate?window.mwSetRecPrivate(r.id,!r.priv):Promise.resolve(false)).then(function(ok){if(typeof toast==='function')toast(ok?(r.priv?'Shared with everyone who was in the meeting.':'Made private. Only you can play it now.'):'Could not change it. Try again.');render()})}}
+          var sd=row.querySelector('.rec-send');
+          if(sd)sd.onclick=function(){
+            var ex=row.querySelector('.rec-sendbox');if(ex){ex.remove();return}
+            var bx=document.createElement('div');bx.className='rec-sendbox';
+            bx.innerHTML='<label>Send this recording to someone by username</label><div class="uname"><span aria-hidden="true">@</span><input class="in" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="username" aria-label="Username"></div><div class="finds"></div>';
+            row.appendChild(bx);var inp=bx.querySelector('input'),res=bx.querySelector('.finds'),tm=0,n=0;inp.focus();
+            function say(t){res.textContent='';var p=document.createElement('p');p.className='ico-hint';p.textContent=t;res.appendChild(p)}
+            inp.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(function(){
+              var q=inp.value.trim().replace(/^@/,''),my=++n;res.textContent='';if(q.length<2||!window.mwFindUsers)return;
+              window.mwFindUsers(q).then(function(list){if(my!==n)return;res.textContent='';if(!list.length){say('No one found with @'+q+'.');return}
+                list.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='find-row pick';
+                  b.innerHTML='<span class="find-av">'+esc((x.name||x.username).charAt(0).toUpperCase())+'</span><div><b>@'+esc(x.username)+'</b><span>'+esc(x.name||'')+'</span></div><em>Send</em>';
+                  b.onclick=function(){b.disabled=true;window.mwShareRec(r.id,x.username).then(function(code){
+                    var m={ok:'Sent to @'+x.username+'. It is now in their account.',full:'This recording is already shared with the maximum number of people.',private:'Make it shared first. Private recordings stay with you.'};
+                    if(typeof toast==='function')toast(m[code]||'Could not send it. Try again.');if(code==='ok'){bx.remove()}else b.disabled=false})};
+                  res.appendChild(b)})})},250)});
+          };
           var au=row.querySelector('audio');if(au)au.addEventListener('error',function(){if(alt&&au.src!==alt){au.src=alt;alt='';au.load()}});
           var b=row.querySelector('.rec-del');
           if(r.cloud&&!r.mine){b.title='Remove it from your account (others keep it)';arm(b,'Remove',function(){c.from('morrow_recording_access').delete().eq('rec_id',r.id).eq('user_id',uid).then(function(){return delLocal(r.id)}).then(render)})}
