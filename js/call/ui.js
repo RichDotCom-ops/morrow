@@ -1,3 +1,4 @@
+import {createMarrowTile} from './marrow-tile.js';
 // The floating call window: one tile per person, plus mic / camera / share / leave buttons.
 const P={
   mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
@@ -131,6 +132,8 @@ apply()};
   box.append(grip,head,grid,ccBox,bar);document.body.appendChild(box);
   loadW();
   const tiles=new Map();
+  // Marrow's own tile: always the last one in the grid, never counted as a person
+  const mt=createMarrowTile(AQ,{onAsk:q=>api.marrowAsk&&api.marrowAsk(q),onVoice:on=>api.marrowVoice&&api.marrowVoice(on),onWatch:on=>api.marrowWatch&&api.marrowWatch(on)});
   // captions: one line per speaker, fading after a few seconds of quiet
   const capLines=new Map();let ccShow=false;
   function setCaption(id,name,color,text,fin){
@@ -164,7 +167,7 @@ apply()};
     try{const w=AQ.hooks.liveWho&&AQ.hooks.liveWho(),p=w&&w.people.find(x=>x.id===id);if(p&&p.icon&&window.mwPaintAvatar)window.mwPaintAvatar(av,p.icon,name,color)}catch{}
     const nm=el('span','nm',name||'Guest'),flag=el('span','fl'),conn=el('span','cn');conn.style.cssText='position:absolute;left:8px;top:8px;font:600 11px Geist,Inter,sans-serif;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:3px 8px;z-index:2';conn.hidden=true;
     const au=document.createElement('audio');au.autoplay=true;if(muted)au.muted=true;
-    root.append(v,au,av,nm,flag,conn);grid.appendChild(root);
+    root.append(v,au,av,nm,flag,conn);if(mt.el.parentNode===grid)grid.insertBefore(root,mt.el);else grid.appendChild(root);
     root.title='Click to spotlight';root.onclick=()=>{if(!root.classList.contains('scr-max'))root.classList.toggle('spot')};
     t={root,v,au,av,nm,flag,conn};tiles.set(id,t);count();return t;
   }
@@ -177,11 +180,11 @@ apply()};
     const p=t.au.play&&t.au.play();
     if(p&&p.then)p.then(()=>{pending.delete(t);unlock.hidden=!pending.size},()=>{pending.add(t);unlock.hidden=false});
   }
-  function count(){title.textContent='Call · '+[...tiles.keys()].filter(k=>!String(k).endsWith('#s')).length}
+  function count(){const n=[...tiles.keys()].filter(k=>!String(k).endsWith('#s')).length;title.textContent='Call · '+n;mt.compact(tiles.size>=6)}
   return {
-    open(){box.hidden=false;loadW();apply();if(mode==='full'&&!mini&&box.requestFullscreen&&!document.fullscreenElement)box.requestFullscreen().catch(()=>{})},
-    close(){recOthers.clear();box.classList.remove('recording');recb.classList.remove('on');recb.querySelector('span').textContent='Rec';box.hidden=true;grid.textContent='';tiles.clear();count();apply();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},
-    isOpen:()=>!box.hidden,
+    open(){box.hidden=false;mt.mount(grid);loadW();apply();if(mode==='full'&&!mini&&box.requestFullscreen&&!document.fullscreenElement)box.requestFullscreen().catch(()=>{})},
+    close(){mt.unmount();recOthers.clear();box.classList.remove('recording');recb.classList.remove('on');recb.querySelector('span').textContent='Rec';box.hidden=true;grid.textContent='';tiles.clear();count();apply();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},
+    isOpen:()=>!box.hidden,marrow:mt,
     setCaption,clearCaptions,setCC,setListen,setRec,setRemoteRec,summaryBusy,offerSummary,
     setLocal(id,name,color,stream){const t=tile(id,name+' (you)',color,true);if(stream&&t.v.srcObject!==stream)t.v.srcObject=stream},
     setStream(id,name,color,stream){const t=tile(id,name,color,false);if(t.v.srcObject!==stream)t.v.srcObject=stream;t.v.play&&t.v.play().catch(()=>{});

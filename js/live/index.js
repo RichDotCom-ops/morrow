@@ -235,7 +235,7 @@ function connect(room,isHost){
       case 'cmt':if(roleOf(who.id)==='view')break;if(AQ.hooks.onCmt)AQ.hooks.onCmt(p,who);break;
       case 'cur':sess.cursors.onCursor(p,who);break;
       case 'tcur':sess.tc.onMessage(p,who);break;
-      case 'chi':case 'chere':case 'sig':case 'cstate':case 'cbye':case 'cap':case 'crelay':case 'aud':case 'vf':if(AQ.hooks.callMessage)AQ.hooks.callMessage(p,who);break;
+      case 'chi':case 'chere':case 'sig':case 'cstate':case 'cbye':case 'cap':case 'mrw':case 'crelay':case 'aud':case 'vf':if(AQ.hooks.callMessage)AQ.hooks.callMessage(p,who);break;
       case 'stk':sess.cursors.onStroke(p,who);break;
       case 'bye':
         if(p.host===true&&!sess.isHost&&who.id===sess.hostKey){AQ.toast('The host ended the live session. You keep a copy of this canvas.');leave(false)}
@@ -397,12 +397,13 @@ function copyLink(m){
 }
 
 function boot(){
-  assistant=createAssistant(AQ,{solo:()=>!S,typing:on=>chat.typing&&chat.typing(on),post:t=>{noteRecent('Marrow AI',t);if(S&&AQ.hooks.liveSummary)AQ.hooks.liveSummary(t);else{chat.addText({name:'Marrow AI',color:'#16803c'},t,false,{id:AQ.rid(10),at:Date.now()});chat.open&&chat.open()}},people:()=>(S&&S.peerNames||[]).filter(n=>n!==(S&&S.name)),myName:()=>S?S.name:soloName(),canEdit:()=>!S||S.mode==='edit',recent:()=>recentMsgs.join('\n'),remind:setReminder,notify:notifyOffline});
+  assistant=createAssistant(AQ,{solo:()=>!S,typing:on=>{chat.typing&&chat.typing(on);if(AQ.hooks.marrowThinking)AQ.hooks.marrowThinking(on)},post:(t,o)=>{noteRecent('Marrow AI',t);if(AQ.hooks.marrowSay)AQ.hooks.marrowSay(t,{voice:!!(o&&o.say)});if(S&&AQ.hooks.liveSummary)AQ.hooks.liveSummary(t);else{chat.addText({name:'Marrow AI',color:'#16803c'},t,false,{id:AQ.rid(10),at:Date.now()});chat.open&&chat.open()}},people:()=>(S&&S.peerNames||[]).filter(n=>n!==(S&&S.name)),myName:()=>S?S.name:soloName(),canEdit:()=>!S||S.mode==='edit',recent:()=>recentMsgs.join('\n'),remind:setReminder,notify:notifyOffline});
   createInbox(AQ);
   createWho(AQ);
   chat=createChat(AQ,{sendText,sendVoice,myName:()=>S?S.name:'',uid:()=>uid,fetchAudio:id=>S.hist.fetchAudio(id)});
   ui=createUI(AQ,{session:()=>S,count,link:m=>S?link(S.room,m):'',start,leave:()=>leave(true),copy:copyLink});
   AQ.hooks.liveApi={session:()=>S,count,link:m=>S?link(S.room,m):'',start,leave:()=>leave(true),copy:copyLink};
+  AQ.hooks.askMarrow=q=>{q=String(q||'').trim().slice(0,470);if(q)sendText('@marrow '+q)}; // from Marrow's tile or "Hey Marrow": shows in the chat like a typed question
   AQ.hooks.changed=()=>{if(S&&S.synced&&!S.applying)S.pushLocal()};
   AQ.hooks.enter=()=>{
     const cur=AQ.state().cur;

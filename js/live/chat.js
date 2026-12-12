@@ -27,7 +27,7 @@ export function createChat(AQ,api){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden&&(box.contains(document.activeElement)||innerWidth<=700))show(false)});
 
   function shell(who,mine,body,at){
-    const m=el('div','msg'+(mine?' mine':'')),n=el('span','who',mine?'You':who.name);
+    const m=el('div','msg'+(mine?' mine':'')+(!mine&&who&&who.name==='Marrow AI'?' mw-ai':'')),n=el('span','who',mine?'You':who.name);
     n.style.color=safeColor(who.color,'#16803c');
     if(at){const t=el('time','',new Date(at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));n.append(' ',t)}
     m.append(n,body);return m;
@@ -105,7 +105,7 @@ export function createChat(AQ,api){
   function typing(on){
     if(tnode){tnode.remove();tnode=null}
     if(!on)return;
-    tnode=el('div','msg typing');tnode.append(el('span','who','Marrow AI'),el('div','body','Thinking…'));
+    tnode=el('div','msg typing mw-ai');tnode.append(el('span','who','Marrow AI'),el('div','body','Thinking…'));
     list.appendChild(tnode);list.scrollTop=list.scrollHeight;
   }
   function sendText(){const t=inp.value.trim().slice(0,500);if(!t)return;inp.value='';api.sendText(t)}

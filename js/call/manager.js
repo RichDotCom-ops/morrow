@@ -5,6 +5,7 @@ import {createSender,createPlayer,audioCtx,canOpus} from './wsaudio.js';
 import {createFrameSender,createFrameView} from './wsvideo.js';
 import {createCaptions,createServerCaptions,captionsSupported} from './captions.js';
 import {createRecorder} from './recorder.js';
+import {createMarrow} from './marrow.js';
 import {newRecId,isRecId,joinRec,uploadRec,signedIn,roomOf,setRecPrivate} from './cloudrec.js';
 const clip=(s,n)=>String(s==null?'':s).slice(0,n);
 export function createCall(AQ){
@@ -16,6 +17,10 @@ export function createCall(AQ){
   // captions + transcript (kept only in memory, for the summary)
   let relaysAt=0,ccOn=false,listenOn=false,caps=null,lastInterim=0,transcript=[],summarized=false,summarizing=false;
   const MAX_LINES=2000;
+  const remoteSigned=new Map();
+  // only one signed-in person's browser watches for contradictions (guests have no saved meetings to compare with)
+  const leaderKey=()=>[String(myKey()),...[...peers.keys(),...relay].map(String).filter(k=>remoteSigned.get(k))].sort()[0];
+  let mw;const mwOpts={send:(k,d)=>raw(k,d),isLeader:()=>signedIn(AQ)&&String(myKey())===leaderKey(),plan:()=>{try{const P=AQ.state().cur&&AQ.state().cur.plan;return P?[['Decisions',P.d],['Actions',P.a],['Blockers',P.b]].map(([t,l])=>l&&l.length?t+': '+l.map(x=>x.t).join('; '):'').filter(Boolean).join('\n'):''}catch{return ''}},post:t=>{if(H.liveSummary)H.liveSummary(t)}};
   const words=()=>transcript.reduce((n,l)=>n+l.t.split(/\s+/).length,0);
   function addLine(id,name,color,t){
     transcript.push({id,n:name,c:color,t,at:Date.now()});
@@ -26,8 +31,10 @@ export function createCall(AQ){
     const onText=(t,fin)=>{
       const m=me(),k=myKey();
       t=t.slice(0,300);
+      if(mw.echo())return; // that is Marrow's own voice coming out of the speakers, not a person
+      mw.hear();
       if(ccOn)ui.setCaption(k,m.name,m.color,t,fin);
-      if(fin){addLine(k,m.name,m.color,t);raw('cap',{t,fin:1})}
+      if(fin){addLine(k,m.name,m.color,t);raw('cap',{t,fin:1});if(!mw.onOwnSpeech(t,true))mw.onLine(m.name,t,true)}
       else if(Date.now()-lastInterim>350){lastInterim=Date.now();raw('cap',{t,fin:0})}
     };
     const useServer=()=>{
@@ -90,7 +97,7 @@ export function createCall(AQ){
   const myKey=()=>H.liveKey&&H.liveKey();
   const raw=(k,d)=>H.liveSend&&H.liveSend(k,d);
   const me=()=>H.liveMe?H.liveMe():{name:'You',color:'#16803c'};
-  function announce(to){raw('cstate',Object.assign({to},state(),{op:canOpus()?1:0}));ui.buttons(state());ui.setState(myKey(),state())}
+  function announce(to){raw('cstate',Object.assign({to},state(),{op:canOpus()?1:0,si:signedIn(AQ)?1:0}));ui.buttons(state());ui.setState(myKey(),state())}
   function videoTrack(){return camTrack||null}
   const remoteScreens=new Map(),remoteState=new Map(),remoteOpus=new Map();
   const joinedSound=new Set(),slow=new Map();
@@ -136,7 +143,7 @@ export function createCall(AQ){
     slow.set(who.id,setTimeout(()=>{slow.delete(who.id);if(peers.get(who.id)===peer)goRelay(who.id,true)},hasRelays()?12000:6000));
     return peer;
   }
-  function drop(id){peerStreams.delete(id);if(ui&&ui.setRemoteRec)ui.setRemoteRec(id,false);const sl=slow.get(id);if(sl){clearTimeout(sl);slow.delete(id)}relay.delete(id);const pl=players.get(id);if(pl){pl.stop();players.delete(id)}stopViews(id);remoteScreens.delete(id);remoteState.delete(id);remoteOpus.delete(id);if(!relay.size&&sender){sender.stop();sender=null}ensureSender();joinedSound.delete(id);if(AQ.sound)AQ.sound('leave');const p=peers.get(id);if(p){p.close();peers.delete(id)}ui.drop(id)}
+  function drop(id){peerStreams.delete(id);if(ui&&ui.setRemoteRec)ui.setRemoteRec(id,false);const sl=slow.get(id);if(sl){clearTimeout(sl);slow.delete(id)}relay.delete(id);const pl=players.get(id);if(pl){pl.stop();players.delete(id)}stopViews(id);remoteScreens.delete(id);remoteState.delete(id);remoteOpus.delete(id);remoteSigned.delete(id);if(!relay.size&&sender){sender.stop();sender=null}ensureSender();joinedSound.delete(id);if(AQ.sound)AQ.sound('leave');const p=peers.get(id);if(p){p.close();peers.delete(id)}ui.drop(id)}
   function maybeOffer(who){
     if(!inCall||peers.has(who.id)||relay.has(who.id))return;
     if(String(myKey())<String(who.id)){const p=connectTo(who,true);p.offer().catch(()=>drop(who.id));announce(who.id)} // lower key starts, so two people never both offer
@@ -155,7 +162,7 @@ export function createCall(AQ){
     catch(e){AQ.toast(e&&e.name==='NotAllowedError'?'Microphone blocked. Allow it in your browser settings.':'Could not start the microphone.');return}
     // get relay servers first (4s max) so the connection can cross any network; calls still start without them
     if(!relaysAt||Date.now()-relaysAt>3e6){relaysAt=Date.now();await fetch(AQ.cfg.stt.replace('aveniq-stt','aveniq-turn'),{method:'POST',headers:{'Content-Type':'application/json',apikey:AQ.cfg.key,Authorization:'Bearer '+AQ.cfg.key},body:'{}',signal:AbortSignal.timeout?AbortSignal.timeout(4000):undefined}).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.iceServers))setRelays(j.iceServers)}).catch(()=>{relaysAt=0})}
-    inCall=true;transcript=[];summarized=false;ui.open();
+    inCall=true;transcript=[];summarized=false;ui.open();mw.start();mw.unlock(); // unlock Marrow's sound while the tap still counts
     const m=me();ui.setLocal(myKey(),m.name,m.color,local.stream);announce();
     // Marrow AI listens from the start, so nobody has to turn captions on first. CC only shows the words on screen.
     listenOn=true;ui.setListen(true);startCaps();
@@ -163,12 +170,13 @@ export function createCall(AQ){
     if(!seenAi){AQ.toast('Marrow AI is listening so it can write your plan. Tap AI to pause it.');try{sessionStorage.setItem('aq_ai_note','1')}catch{}}
     raw('chi',{});if(H.liveEvent)H.liveEvent('joined the call');
     // first one in: Marrow says hi in the chat so everyone knows it is listening
+    setTimeout(()=>{if(inCall&&!peers.size&&!relay.size)mw.greet()},3200); // first one in: a one-line recap of what is still open
     setTimeout(()=>{if(inCall&&listenOn&&!peers.size&&!relay.size&&H.liveSummary)H.liveSummary('Meeting started. I\'m listening.\nWhen you\'re done, I\'ll turn it into a plan. Need something during the meeting? Type @marrow, like "@marrow summarize what we decided so far".')},2500);
   }
   function leave(tell=true){
     if(!inCall)return;
     if(rec.on())stopRec(true);
-    inCall=false;
+    inCall=false;mw.stop();
     // guests: invite them to keep this meeting (notes, plan, recording) in a free account
     if(tell&&!signedIn(AQ))setTimeout(()=>{try{AQ.toast('Keep this meeting? Sign up free to save the notes, plan and recording to your account.','Save it',()=>{try{window.mtrack&&mtrack('signup_click')}catch{}if(typeof window.go==='function')window.go('auth','signup')})}catch{}},1200);
     if(caps){caps.stop();caps=null}ccOn=false;listenOn=false;ui.setCC(false);ui.setListen(false);ui.clearCaptions();
@@ -237,11 +245,16 @@ export function createCall(AQ){
       else{listenOn=true;ui.setListen(true);startCaps();AQ.toast('Marrow AI is listening again.')}
     },
     toggleRec(){if(rec.on())stopRec(false);else startRec()},
+    marrowAsk:q=>mw.ask(q),marrowVoice:on=>mw.setVoice(on),marrowWatch:on=>mw.setWatch(on),
     summarize:()=>summarize(false),
     leave:()=>leave(true)
   };
   function showLocal(){const m=me(),v=camTrack;ui.setLocal(myKey(),m.name,m.color,v?new MediaStream([v]):local.stream);ui.setState(myKey(),state());ui.setScreen(myKey(),m.name+' (you)',m.color,screenTrack?new MediaStream([screenTrack]):null)}
   ui=createUI(AQ,api);
+  mw=createMarrow(AQ,Object.assign({tile:ui.marrow},mwOpts));
+  // the assistant (chat / @marrow) tells the call what Marrow said and when it is thinking, so every tile shows it and speaks it
+  H.callActiveNow=()=>inCall;
+  H.marrowSay=(t,opt)=>{if(inCall)mw.say(t,opt)};H.marrowThinking=on=>{if(inCall)mw.thinking(on)};
   return {
     join,leave,inCall:()=>inCall,recOn:()=>rec.on(),toggleRec:()=>api.toggleRec(),
     onMessage(p,who){
@@ -254,13 +267,15 @@ export function createCall(AQ){
         const peer=connectTo(who);peer.onSignal(d).catch(()=>{});
         if(d.t==='offer')announce(who.id);
       }
-      else if(k==='cstate'){if(p.to&&p.to!==myKey())return;if(inCall&&(p.op===1||p.op===0))remoteOpus.set(who.id,p.op===1);if(inCall&&(peers.has(who.id)||relay.has(who.id))){const st={mic:p.mic!==false,cam:!!p.cam,share:!!p.share};remoteState.set(who.id,st);ui.setState(who.id,st);ui.setScreen(who.id,who.name,who.color,st.share?remoteScreens.get(who.id)||null:null)}}
+      else if(k==='cstate'){if(p.to&&p.to!==myKey())return;remoteSigned.set(who.id,p.si===1);if(inCall&&(p.op===1||p.op===0))remoteOpus.set(who.id,p.op===1);if(inCall&&(peers.has(who.id)||relay.has(who.id))){const st={mic:p.mic!==false,cam:!!p.cam,share:!!p.share};remoteState.set(who.id,st);ui.setState(who.id,st);ui.setScreen(who.id,who.name,who.color,st.share?remoteScreens.get(who.id)||null:null)}}
       else if(k==='cap'){
         if(!inCall||typeof p.t!=='string')return;
         const t=clip(p.t,300).trim();if(!t)return;
         if(ccOn)ui.setCaption(who.id,who.name,who.color,t,p.fin===1);
-        if(p.fin===1)addLine(who.id,who.name,who.color,t);
+        mw.hear();
+        if(p.fin===1){addLine(who.id,who.name,who.color,t);mw.onLine(who.name,t,false)}
       }
+      else if(k==='mrw'){mw.onRemote(p)}
       else if(k==='crelay'){if(p.to===myKey())goRelay(who.id,false)}
       else if(k==='vf'){if(inCall&&relay.has(who.id)&&(p.s===0||p.s===1)){view(who.id,p.s).push(p.d);if(p.s===1){const st=remoteState.get(who.id);if(st&&st.share)ui.setScreen(who.id,who.name,who.color,remoteScreens.get(who.id))}}}
       else if(k==='aud'){if(inCall&&relay.has(who.id)){const pl=players.get(who.id);if(pl)pl.push(p.d,p.c==='o'?'o':'m')}}

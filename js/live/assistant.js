@@ -2,6 +2,9 @@
 // The AI answers in the chat, messages the people you mention, and adds the work to the plan.
 // Matches @marrow anywhere in a message (and common misspellings), so "hey @marrow what's left?" works too.
 export const ASK_RE=/(^|\s)(?:@(?:m[oa]rr?[oa]?w|moro|ai)|(?:hey|hi|ok|okay|yo|hello)[\s,]+m[oa]rr?[oa]?w)\b[\s,:\-]*|^m[oa]rr?[oa]?w\b[\s,:\-]+(?=\S)/i;
+// Guests (the demo, no account) have no saved meetings, so Marrow answers from this sample history.
+const DEMO_PAST='[Dec 3, 2026] "Budget and launch review": Decisions: Marketing budget is $5,000 for Q1; Ship the beta to 20 teams on Monday; Keep pricing free until January | Actions: Priya to send the budget deck to finance (@Priya) due Dec 5 [done]; Sam to finish the onboarding checklist (@Sam) due Thursday; Lee to test sign-up on phones (@Lee) | Blockers: Waiting on legal to approve the privacy page\n[Nov 24, 2026] "Kickoff": Decisions: Weekly sync on Fridays | Actions: Priya to write the launch email (@Priya) | Blockers: None';
+const demoPast=()=>{try{const t=(window.AQ&&AQ.state().cur&&AQ.state().cur.title)||'';return /demo/i.test(t)?DEMO_PAST:''}catch{return ''}};
 export function createAssistant(AQ,{solo,typing,post,people,myName,canEdit,recent,remind,notify}){
   let busy=false;
   const planText=()=>{
@@ -63,7 +66,8 @@ export function createAssistant(AQ,{solo,typing,post,people,myName,canEdit,recen
     try{
       const notes=(AQ.$('#notes')||{}).value||'';
       window.mtrack&&window.mtrack('ai_ask');
-      const payload=JSON.stringify({mode:'assist',now:nowLocal(),question:q,from:myName(),people:people(),notes:notes.slice(0,5000),plan:planText(),sketch:sketchText(),transcript:(AQ.hooks.callTranscript&&AQ.hooks.callTranscript())||'',chat:recent?recent():''});
+      const guest=!AQ.state().me,inCall=!!(AQ.hooks.callActiveNow&&AQ.hooks.callActiveNow());
+      const payload=JSON.stringify({mode:'assist',memory:true,inCall,room:(AQ.hooks.liveApi&&AQ.hooks.liveApi.session()&&AQ.hooks.liveApi.session().room)||'',past:guest?demoPast():'',now:nowLocal(),question:q,from:myName(),people:people(),notes:notes.slice(0,5000),plan:planText(),sketch:sketchText(),transcript:(AQ.hooks.callTranscript&&AQ.hooks.callTranscript())||'',chat:recent?recent():''});
       const url=AQ.cfg.stt.replace('aveniq-stt','aveniq-ai'),tok=await token();
       const go=async()=>{
         const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),32000);
@@ -76,7 +80,7 @@ export function createAssistant(AQ,{solo,typing,post,people,myName,canEdit,recen
       if((!j.ok||!j.assist)&&j.error!=='limit'&&(j._s===0||j._s>=500||j._s===429)){await new Promise(z=>setTimeout(z,1500));try{j=await go()}catch{j={_s:0}}}
       if(!j.ok||!j.assist){post('Sorry, I could not do that right now.'+(j&&j.error==='limit'&&j.msg?' '+j.msg:j._s===0?' I could not reach the AI, check your connection and ask again.':' Try again in a moment.'));return}
       const A=j.assist;
-      if(A.reply)post(A.reply);
+      if(A.reply)post(A.reply,{say:true});
       const here=people().map(x=>String(x).trim().split(/\s+/)[0].toLowerCase());
       if(solo&&solo()&&A.messages.length){post('I can only message teammates inside a live session. Start one and ask again.');A.messages=[]}
       A.messages.forEach(m=>{
