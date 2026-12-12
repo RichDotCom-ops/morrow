@@ -26,8 +26,9 @@ const FAKE=`
  const O=window.RTCPeerConnection;window.__pcs=[];window.RTCPeerConnection=function(...a){const pc=new O(...a);window.__pcs.push(pc);return pc};window.RTCPeerConnection.prototype=O.prototype;
  try{localStorage.setItem('aq_tour_done2','1')}catch(e){}
 })();`;
-const KOKORO=`export class KokoroTTS{static async from_pretrained(m,o){window.__kokoro={m,o};await new Promise(r=>setTimeout(r,1200));return new KokoroTTS()}
- async *stream(t,o){window.__kokoroSpoke=(window.__kokoroSpoke||[]).concat([[t,o]]);const sr=24000,d=new Float32Array(sr);for(let i=0;i<sr;i++)d[i]=Math.sin(i*.05)*.05;yield {text:t,audio:{audio:d,sampling_rate:sr}}}}`;
+// a short real WAV (0.4 s tone, 24 kHz) that stands in for the server voice
+const WAV=(()=>{const sr=24000,n=9600,buf=Buffer.alloc(44+n*2);buf.write('RIFF',0);buf.writeUInt32LE(36+n*2,4);buf.write('WAVE',8);buf.write('fmt ',12);buf.writeUInt32LE(16,16);buf.writeUInt16LE(1,20);buf.writeUInt16LE(1,22);buf.writeUInt32LE(sr,24);buf.writeUInt32LE(sr*2,28);buf.writeUInt16LE(2,32);buf.writeUInt16LE(16,34);buf.write('data',36);buf.writeUInt32LE(n*2,40);for(let i=0;i<n;i++)buf.writeInt16LE(Math.round(Math.sin(i*.05)*2000),44+i*2);return buf})();
+const tts=[];
 const REPLY={ask:'On Dec 3 you agreed the marketing budget is $5,000.',recap:'Still open from Dec 3: Sam finishes the onboarding checklist by Thursday.',head:'Heads up: on Dec 3 you agreed the budget was $5,000.'};
 const calls=[];
 async function mock(ctx){
@@ -36,7 +37,7 @@ async function mock(ctx){
     if(u.startsWith('http://localhost:8099'))return route.continue();
     const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
     if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:cors});
-    if(/kokoro/.test(u))return route.fulfill({status:200,headers:Object.assign({'content-type':'application/javascript'},cors),body:KOKORO});
+    if(/marrow-tts/.test(u)){const b=JSON.parse(route.request().postData()||'{}');try{b.__page=route.request().frame().page()}catch(e){}tts.push(b);await new Promise(r=>setTimeout(r,300));return route.fulfill({status:200,headers:Object.assign({'content-type':'audio/wav'},cors),body:WAV})}
     if(/aveniq-ai/.test(u)){
       const b=JSON.parse(route.request().postData()||'{}');calls.push(b);
       let out={ok:true,left:40};
@@ -66,14 +67,12 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
  ok(await host.evaluate(()=>!!document.querySelector('#call .mw-tile')),'Marrow tile is in the grid for a 1-person call');
  ok(await host.evaluate(()=>document.getElementById('call').querySelector('strong').textContent==='Call · 1'),'Marrow is not counted as a person (Call · 1)');
  ok(await host.evaluate(()=>{const t=document.querySelector('.mw-tile');return t.querySelector('.mw-badge').textContent==='AI'&&t.querySelector('.mw-av').getAttribute('src').includes('marrow-avatar')}),'name, AI badge and avatar present');
- // recap greeting (first in, alone) appears on the tile and is spoken with the browser voice (Kokoro still loading)
+ // recap greeting (first in, alone) appears on the tile and is spoken with the server voice
  await host.waitForTimeout(5200);
  ok(await host.evaluate(t=>document.querySelector('.mw-cap-t').textContent===t,REPLY.recap),'greeting recap shown on the tile');
  ok(calls.some(c=>c.mode==='recap'),'recap asked the server (memory mode)');
- let sp=await host.evaluate(()=>window.__spoken);
- ok(sp.length>=1&&sp[0].voice==='Samantha','first answer uses the best female browser voice while Kokoro loads ('+(sp[0]&&sp[0].voice)+')');
- await host.waitForTimeout(2500);
- ok(await host.evaluate(()=>!!window.__kokoro&&window.__kokoro.o.dtype==='q8'&&window.__kokoro.o.device==='wasm'),'Kokoro model loaded lazily (q8, wasm)');
+ ok(tts.some(x=>x.voice==='hannah'&&REPLY.recap.startsWith(x.text.split(' ')[0])),'greeting spoken with the server voice (hannah)');
+ {const sp=await host.evaluate(()=>window.__spoken);ok(sp.length===0,'browser voice not used while the server voice works')}
  // guest joins
  const guest=await mkPage(ctx);await guest.addInitScript(()=>{try{localStorage.clear();localStorage.setItem('aq_tour_done2','1')}catch(e){}});
  await guest.goto('http://localhost:8099/index.html?live='+room,{waitUntil:'load'});await guest.waitForTimeout(2500);
@@ -91,9 +90,8 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
  for(const [n,p] of [['host',host],['guest',guest]]){
   ok(await p.evaluate(t=>document.querySelector('.mw-cap-t').textContent===t,REPLY.ask),n+': answer shown as a caption on Marrow tile');
   ok(await p.evaluate(t=>[...document.querySelectorAll('#chat .msg.mw-ai .body')].some(x=>x.textContent===t),REPLY.ask),n+': answer also in chat with Marrow avatar styling');
-  ok(await p.evaluate(t=>window.__spoken.some(s=>s.text===t)||(window.__kokoroSpoke||[]).some(s=>s[0]===t),REPLY.ask),n+': answer spoken out loud');
+  ok(tts.some(x=>REPLY.ask.includes(x.text))||await p.evaluate(t=>window.__spoken.some(s=>s.text===t),REPLY.ask),n+': answer spoken out loud');
  }
- ok(await host.evaluate(()=>(window.__kokoroSpoke||[]).some(s=>s[1].voice==='af_heart'&&s[1].speed===1.08)),'once loaded, Kokoro voice af_heart at speed 1.08 is used');
  // wake phrase from the guest, spoken aloud
  const b2=calls.filter(c=>c.mode==='assist').length;
  await guest.waitForTimeout(3000);await guest.evaluate(()=>window.__say('Hey Marrow, what did we decide about the budget?'));await guest.waitForTimeout(2500);
@@ -120,10 +118,10 @@ let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
  await host.click('.mw-tile .mw-watchb');ok(await host.evaluate(()=>document.querySelector('.mw-watchb').classList.contains('off')),'proactive toggle turns off');
  // voice mute: answer is text only
  await host.click('.mw-tile .mw-voiceb');
- const spokenBefore=await host.evaluate(()=>window.__spoken.length+(window.__kokoroSpoke||[]).length);
+ const hostTts=()=>tts.filter(x=>x.__page===host).length;const spokenBefore=await host.evaluate(()=>window.__spoken.length)+hostTts();
  await host.click('.mw-tile .mw-askb');await host.fill('.mw-tile .mw-askbox input','status please');await host.press('.mw-tile .mw-askbox input','Enter');await host.waitForTimeout(2500);
  ok(await host.evaluate(t=>document.querySelector('.mw-cap-t').textContent===t,REPLY.ask),'muted voice: answer still shown as text');
- ok(await host.evaluate(()=>window.__spoken.length+(window.__kokoroSpoke||[]).length)===spokenBefore,'muted voice: nothing spoken on the host');
+ ok(await host.evaluate(()=>window.__spoken.length)+hostTts()===spokenBefore,'muted voice: nothing spoken on the host');
  await host.click('.mw-tile .mw-voiceb');await host.click('.mw-tile .mw-watchb');
  // screenshots, desktop light + dark, with a caption and the speaking state
  const shot=async(p,name)=>{await p.evaluate(t=>{const tile=document.querySelector('.mw-tile');window.__mwtile&&0;},0);await p.screenshot({path:SHOTS+'/'+name+'.png'})};

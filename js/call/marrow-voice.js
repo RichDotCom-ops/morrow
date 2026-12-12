@@ -1,15 +1,11 @@
-// Marrow's spoken voice. Natural female voice: Kokoro TTS ("af_heart", American English, a bit faster than normal),
-// running in the browser. The model is only fetched the first time Marrow needs to speak and the browser caches it.
-// While it loads (or if it fails, or the device is too slow) Marrow uses the best female English voice the browser has.
+// Marrow's spoken voice. A natural female voice made on the server (Groq, Canopy Labs Orpheus "hannah"),
+// so it sounds the same on every device and never stutters on slow phones or laptops.
+// Long answers are split into sentences: the first plays as soon as it's ready while the rest are made in parallel.
+// If the server voice fails (offline, limit reached), Marrow uses the best female English voice the browser has.
 // No effects, no reverb: the audio goes straight to the speakers.
-const KOKORO_URL='https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js';
-const MODEL='onnx-community/Kokoro-82M-v1.0-ONNX';
-const VOICE='af_heart',SPEED=1.08;
-// q8 on wasm is the smallest download (about 90 MB). WebGPU would need the 326 MB fp32 model, so it is off by default.
-const DTYPE='q8',USE_WEBGPU=false;
+const FN='marrow-tts',VOICE='hannah';
 
-let tts=null,loading=null,failed=false,tooSlow=false,loadStart=0;
-let ctx=null,gain=null,token=0,sources=[],speaking=false;
+let ctx=null,gain=null,token=0,sources=[],speaking=false,serverDown=0;
 
 function getCtx(){
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
@@ -17,19 +13,51 @@ function getCtx(){
   if(ctx.state!=='running')ctx.resume().catch(()=>{});
   return ctx;
 }
-async function loadKokoro(onProgress){
-  if(tts)return tts;
-  if(failed)throw new Error('failed');
-  if(loading)return loading;
-  loadStart=performance.now();
-  loading=(async()=>{
-    const mod=await import(KOKORO_URL);
-    let device='wasm';
-    if(USE_WEBGPU&&navigator.gpu){try{if(await navigator.gpu.requestAdapter())device='webgpu'}catch{}}
-    tts=await mod.KokoroTTS.from_pretrained(MODEL,{dtype:DTYPE,device,progress_callback:p=>{try{onProgress&&onProgress(p)}catch{}}});
-    return tts;
-  })().catch(e=>{failed=true;loading=null;throw e});
-  return loading;
+function client(){try{return window.sb||null}catch{return null}}
+
+// ---- server voice
+function sentences(text){
+  const parts=text.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g)||[text];
+  const out=[];let cur='';
+  for(const p of parts.map(s=>s.trim()).filter(Boolean)){
+    if((cur+' '+p).trim().length<60)cur=(cur+' '+p).trim();
+    else{if(cur)out.push(cur);cur=p}
+  }
+  if(cur)out.push(cur);
+  return out.slice(0,6);
+}
+async function token_(){
+  const sb=client();
+  try{const r=sb&&await sb.auth.getSession();const t=r&&r.data&&r.data.session&&r.data.session.access_token;if(t)return t}catch{}
+  return window.SB_KEY;
+}
+async function fetchAudio(text){
+  if(!window.SB_URL||!window.SB_KEY)throw new Error('no server');
+  const r=await fetch(window.SB_URL+'/functions/v1/'+FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:window.SB_KEY,Authorization:'Bearer '+await token_()},body:JSON.stringify({text,voice:VOICE})});
+  if(!r.ok||!/audio/.test(r.headers.get('content-type')||''))throw new Error('tts '+r.status);
+  const blob=await r.blob();if(blob.size<1000)throw new Error('no audio');
+  const c=getCtx();if(!c)throw new Error('no audio ctx');
+  return await c.decodeAudioData(await blob.arrayBuffer());
+}
+async function speakServer(text,tok,onStart){
+  const c=getCtx();if(!c)throw new Error('no audio');
+  const parts=sentences(text);
+  const jobs=parts.map((p,i)=>i===0?fetchAudio(p):null);
+  // start the rest a moment later so the first sentence gets priority
+  setTimeout(()=>{parts.forEach((p,i)=>{if(i>0&&!jobs[i])jobs[i]=fetchAudio(p)})},150);
+  let last=0,first=true;
+  for(let i=0;i<parts.length;i++){
+    while(!jobs[i])await new Promise(r=>setTimeout(r,30));
+    let buf;
+    try{buf=await jobs[i]}catch(e){if(i===0)throw e;continue}
+    if(tok!==token)return true;
+    const src=c.createBufferSource();src.buffer=buf;src.connect(gain);
+    const when=Math.max(c.currentTime+.04,last);src.start(when);last=when+buf.duration+.12;
+    sources.push(src);src.onended=()=>{sources=sources.filter(s=>s!==src)};
+    if(first){first=false;onStart&&onStart()}
+  }
+  if(last){await new Promise(r=>{const w=()=>{if(tok!==token||!ctx||ctx.currentTime>=last-.1)r();else setTimeout(w,60)};w()})}
+  return true;
 }
 
 // ---- fallback: the best female English voice the browser offers
@@ -72,28 +100,6 @@ function speakFallback(text,tok,onStart){
   });
 }
 
-// ---- Kokoro: generate sentence by sentence and play each as soon as it is ready
-async function speakKokoro(text,tok,onStart){
-  const c=getCtx();if(!c)throw new Error('no audio');
-  let at=0,first=true,last=null;
-  const t0=performance.now();
-  for await(const part of tts.stream(text,{voice:VOICE,speed:SPEED})){
-    if(tok!==token)return true;
-    const a=part.audio,data=a&&a.audio,sr=a&&a.sampling_rate;
-    if(!data||!sr)continue;
-    const dur=data.length/sr,gen=(performance.now()-t0)/1000;
-    if(first){first=false;if(gen>9)tooSlow=true;onStart&&onStart()}
-    else if(gen/Math.max(.1,at)>1.6&&tok===token){/* generating slower than it plays: next answers use the browser voice */tooSlow=true}
-    const buf=c.createBuffer(1,data.length,sr);buf.copyToChannel(data,0);
-    const src=c.createBufferSource();src.buffer=buf;src.connect(gain);
-    const when=Math.max(c.currentTime+.03,last||0);src.start(when);last=when+dur;at+=dur;
-    sources.push(src);src.onended=()=>{sources=sources.filter(s=>s!==src)};
-  }
-  if(tok!==token)return true;
-  if(last){await new Promise(r=>{const w=()=>{if(tok!==token||!ctx||ctx.currentTime>=last-.02)r();else setTimeout(w,60)};w()})}
-  return true;
-}
-
 export function createVoice(){
   const api={
     // speaks text; resolves when finished. cb.onStart fires when sound begins.
@@ -104,13 +110,11 @@ export function createVoice(){
       const tok=++token;speaking=true;
       const start=()=>{if(tok===token)cb.onStart&&cb.onStart()};
       try{
-        if(tts&&!tooSlow){
-          try{await speakKokoro(text,tok,start)}catch(e){tooSlow=true;if(tok===token)await speakFallback(text,tok,start)}
-        }else{
-          // not loaded yet (first answer) or too slow: browser voice now; the model loads in the background for next time
-          if(!tts&&!failed&&!loading&&!tooSlow)loadKokoro(cb.onProgress).catch(()=>{});
-          await speakFallback(text,tok,start);
+        let ok=false;
+        if(Date.now()>serverDown){
+          try{ok=await speakServer(text,tok,start)}catch(e){serverDown=Date.now()+60000;ok=false}
         }
+        if(!ok&&tok===token)await speakFallback(text,tok,start);
       }finally{if(tok===token){speaking=false}cb.onEnd&&cb.onEnd(tok===token)}
     },
     stop(){
@@ -120,9 +124,8 @@ export function createVoice(){
     },
     speaking:()=>speaking,
     unlock(){getCtx()},
-    ready:()=>!!tts,
-    // true once a voice is usable at all (Kokoro, or any browser voice)
-    available:()=>!!tts||(typeof SpeechSynthesisUtterance!=='undefined'&&!!window.speechSynthesis)
+    ready:()=>true,
+    available:()=>!!getCtx()||(typeof SpeechSynthesisUtterance!=='undefined'&&!!window.speechSynthesis)
   };
   return api;
 }
