@@ -80,6 +80,67 @@ Q: "write an agenda for tomorrows sync in the notes" ->
 {"reply":"Added a short agenda to the notes.","messages":[],"actions":[],"decisions":[],"blockers":[],"reminders":[],"done":[],"notes_add":"Agenda: Friday sync\n1. Status of the deck\n2. Logo decision\n3. Launch date and owners","organize":false}
 Return ONLY valid JSON: {"reply":"string","messages":[{"to":"string","text":"string"}],"actions":[{"task":"string","owner":"string","due":"string"}],"decisions":["string"],"blockers":["string"],"reminders":[{"to":"string","text":"string","at":"YYYY-MM-DDTHH:MM"}],"done":["string"],"notes_add":"string, usually empty","organize":false}`;
 
+
+// Team memory (Marrow in a call): what the team recorded in earlier meetings, as plain text for the AI.
+const WATCH_SYSTEM = `You are Marrow, silently listening to a live team call. You get RECENT SPEECH (lines like "Name: words", auto captions that may have errors) and TEAM MEMORY (decisions, actions with owners and deadlines, and notes from earlier meetings, each with a date).
+Decide whether the LATEST line clearly contradicts something the team recorded earlier: a different budget or number, a different date or deadline, a different owner for the same task, or reversing a recorded decision.
+Be very conservative. Flag ONLY when: same topic, a specific value that conflicts, and the memory states it clearly. Do not flag questions, maybes, new topics, small wording differences, or things only in the current call. When unsure, do not flag.
+If flagging, text is one short spoken sentence, max 30 words, starting with "Heads up:" and naming the earlier meeting date, like "Heads up: on Dec 3 you agreed the budget was $5,000." Otherwise flag is false and text is empty.
+Return ONLY valid JSON: {"flag":false,"text":""}`;
+const RECAP_SYSTEM = `You are Marrow joining a team call. From TEAM MEMORY (earlier meetings with dates, decisions, actions with owners and deadlines, blockers) write ONE short friendly spoken sentence, max 28 words, saying what is still open: unfinished actions (with owner and deadline when known) or blockers, most urgent first. Start like "Last time you left open..." or "Still open from Dec 3: ...". Never invent anything. If nothing is open or there is no memory, text is empty.
+Return ONLY valid JSON: {"text":""}`;
+const MEMORY_RULES = `\n- PAST MEETINGS (when given) is the team's memory across earlier meetings, newest first, each with a date. For questions about what was decided, who owns what, deadlines, what is open or what was said before, answer from PAST MEETINGS and PLAN and name the meeting date ("On Dec 3 you agreed..."). If it is not there, say you do not have it recorded. Never invent.\n- When IN CALL is yes, your reply is spoken aloud to everyone: 1 to 3 short plain sentences, max 45 words, no lists or symbols, say numbers and dates the way people speak.`;
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function dayLabel(d: unknown): string {
+  const t = new Date(d as string);
+  return isNaN(t.getTime()) ? "" : `${MON[t.getUTCMonth()]} ${t.getUTCDate()}, ${t.getUTCFullYear()}`;
+}
+function planLine(P: any): string {
+  const f = (t: string, l: any) => Array.isArray(l) && l.length
+    ? `${t}: ` + l.slice(0, 12).map((x: any) => clip(x?.t, 140) + (Array.isArray(x?.o) && x.o.length ? ` (${x.o.slice(0, 3).map((o: unknown) => "@" + clip(o, 24).replace(/^@/, "")).join(", ")})` : "") + (x?.due ? ` due ${clip(x.due, 24)}` : "") + (x?.done ? " [done]" : "")).join("; ")
+    : "";
+  return [f("Decisions", P?.d), f("Actions", P?.a), f("Blockers", P?.b)].filter(Boolean).join(" | ");
+}
+const memCache = new Map<string, { at: number; text: string }>();
+// Only this person's own saved meetings, plus saved copies of the meeting room they belong to. Never anyone else's other canvases.
+async function memoryDigest(uid: string, room: string): Promise<string> {
+  const okRoom = /^[A-Za-z0-9]{16,32}$/.test(room) ? room : "";
+  const ck = uid + ":" + okRoom, hit = memCache.get(ck);
+  if (hit && Date.now() - hit.at < 45000) return hit.text;
+  const sql = db();
+  if (!sql) return "";
+  try {
+    const rows = await sql`select title, notes, plan, updated_at, live_room, user_id from public.aveniq_cv_canvases
+      where user_id = ${uid}::uuid
+        or (${okRoom} <> '' and live_room = ${okRoom}
+            and exists (select 1 from public.morrow_room_members m where m.room = ${okRoom} and m.user_id = ${uid}::uuid))
+      order by (user_id = ${uid}::uuid) desc, updated_at desc limit 40`;
+    const seen = new Set<string>(), out: any[] = [];
+    for (const r of rows as any[]) {
+      const k = r.live_room ? "r:" + r.live_room : "c:" + r.updated_at + r.title;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(r);
+    }
+    out.sort((a, b) => +new Date(b.updated_at) - +new Date(a.updated_at));
+    let total = 0;
+    const lines: string[] = [];
+    out.slice(0, 25).forEach((r, i) => {
+      const pl = planLine(r.plan), nt = clip(r.notes, i < 6 ? 600 : 200);
+      if (!pl && !nt) return;
+      const line = `[${dayLabel(r.updated_at)}] "${clip(r.title, 60) || "Untitled"}"${r.live_room === okRoom && okRoom ? " (this room)" : ""}: ${pl}${nt ? ` | Notes: ${nt}` : ""}`;
+      if (total + line.length > 14000) return;
+      total += line.length;
+      lines.push(line);
+    });
+    const text = lines.join("\n");
+    memCache.set(ck, { at: Date.now(), text });
+    if (memCache.size > 300) memCache.clear();
+    return text;
+  } catch (e) { console.error("memory:", String(e).slice(0, 140)); return ""; }
+  finally { try { await sql.end({ timeout: 2 }); } catch (_e) { /* ignore */ } }
+}
+
 function normAssist(p: any) {
   const nm = (x: unknown) => clip(x, 30).replace(/^@/, "").replace(/[^\p{L}\p{N}_-]/gu, "");
   return {
@@ -208,6 +269,8 @@ Deno.serve(async (req) => {
   const summary = body?.mode === "summary";
   const detail = summary && body?.detail === true;
   const refine = body?.mode === "refine";
+  const watch = body?.mode === "watch";
+  const recap = body?.mode === "recap";
   const notes = String(body?.notes ?? "").slice(0, 6000);
   const labels = list(body?.labels, 30, 80);
   const flow = list(body?.flow, 30, 120);
@@ -215,10 +278,19 @@ Deno.serve(async (req) => {
   const current = refine ? JSON.stringify(body?.plan ?? {}).slice(0, 12000) : "";
   const transcript = summary ? String(body?.transcript ?? "").slice(-(detail ? 20000 : 14000)) : "";
   const question = assist ? clip(body?.question, 500) : "";
-  const callText = !assist && !summary && !refine ? String(body?.transcript ?? "").slice(-6000) : "";
-  if (assist ? !question : summary ? transcript.trim().length < 40 : refine ? !instruction : (!notes.trim() && !labels.length && callText.trim().length < 40)) return json({ ok: false, error: "empty" }, 400, origin);
+  const speech = watch ? String(body?.speech ?? "").slice(-1500) : "";
+  const callText = !assist && !summary && !refine && !watch && !recap ? String(body?.transcript ?? "").slice(-6000) : "";
+  if (watch ? speech.trim().length < 8 : recap ? false : assist ? !question : summary ? transcript.trim().length < 40 : refine ? !instruction : (!notes.trim() && !labels.length && callText.trim().length < 40)) return json({ ok: false, error: "empty" }, 400, origin);
 
   const me = whoIs(req, ip);
+  const wantMem = assist ? body?.memory === true : watch || recap;
+  let memory = "";
+  if (wantMem) {
+    // signed-in: the server reads their saved meetings. Guests (the demo room) can only bring their own sample data.
+    if (me.scope === "user") memory = await memoryDigest(me.who.slice(2), String(body?.room ?? ""));
+    else memory = String(body?.past ?? "").slice(0, 6000);
+  }
+  if ((watch || recap) && !memory.trim()) return json({ ok: true, left: null, [watch ? "watch" : "recap"]: watch ? { flag: false, text: "" } : { text: "" } }, 200, origin);
   const left = await take(me.who, me.limit);
   if (left === -2) return json({ ok: false, error: "limit", msg: "Marrow's AI is very busy today. Try again tomorrow, the quick plan still works." }, 429, origin);
   if (left === -1) {
@@ -233,8 +305,12 @@ Deno.serve(async (req) => {
 
   const rawNow = String(body?.now ?? "");
   const safeNow = /^\d{4}-\d{2}-\d{2}([ T][\d:]{4,8})?/.test(rawNow) ? rawNow.slice(0, 40) : "unknown";
-  const user = assist
-    ? `NOW (asker's local time): ${safeNow}\nFROM: ${clip(body?.from, 30) || "Someone"}\nPEOPLE: ${JSON.stringify(list(body?.people, 20, 30))}\n\nNOTES:\n${String(body?.notes ?? "").slice(0, 5000) || "None"}\n\nPLAN:\n${String(body?.plan ?? "").slice(0, 2500) || "None"}\n\nSKETCH:\n${String(body?.sketch ?? "").slice(0, 1500) || "None"}\n\nCALL TRANSCRIPT:\n${String(body?.transcript ?? "").slice(-5000) || "None yet (Marrow has not heard anyone in the meeting)"}\n\nRECENT CHAT:\n${String(body?.chat ?? "").slice(-1800) || "None"}\n\nQUESTION:\n${question}`
+  const user = watch
+    ? `NOW: ${safeNow}\n\nTEAM MEMORY:\n${memory}\n\nCURRENT PLAN:\n${String(body?.plan ?? "").slice(0, 1500) || "None"}\n\nRECENT SPEECH:\n${speech}`
+    : recap
+    ? `NOW: ${safeNow}\n\nTEAM MEMORY:\n${memory}`
+    : assist
+    ? `NOW (asker's local time): ${safeNow}\nFROM: ${clip(body?.from, 30) || "Someone"}\nPEOPLE: ${JSON.stringify(list(body?.people, 20, 30))}\n\nNOTES:\n${String(body?.notes ?? "").slice(0, 5000) || "None"}\n\nPLAN:\n${String(body?.plan ?? "").slice(0, 2500) || "None"}\n\nSKETCH:\n${String(body?.sketch ?? "").slice(0, 1500) || "None"}\n\nCALL TRANSCRIPT:\n${String(body?.transcript ?? "").slice(-5000) || "None yet (Marrow has not heard anyone in the meeting)"}\n\nRECENT CHAT:\n${String(body?.chat ?? "").slice(-1800) || "None"}\n\n${memory ? `\n\nPAST MEETINGS:\n${memory}` : ""}\nIN CALL: ${body?.inCall === true ? "yes" : "no"}\n\nQUESTION:\n${question}`
     : summary
     ? `CALL CAPTIONS:\n${transcript}`
     : refine
@@ -247,18 +323,18 @@ Deno.serve(async (req) => {
     const left_ms = 42000 - (Date.now() - t0);
     if (left_ms < 4000) break;
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), Math.min(left_ms, assist ? 14000 : detail ? 30000 : 20000));
+    const timer = setTimeout(() => ctl.abort(), Math.min(left_ms, assist || watch || recap ? 14000 : detail ? 30000 : 20000));
     try {
       const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           model,
-          temperature: refine ? 0.15 : assist ? 0.3 : 0.2,
-          max_tokens: assist ? 900 : detail ? 3000 : summary ? 1200 : 1400,
+          temperature: refine ? 0.15 : watch ? 0.1 : assist ? 0.3 : 0.2,
+          max_tokens: watch || recap ? 300 : assist ? 900 : detail ? 3000 : summary ? 1200 : 1400,
           response_format: { type: "json_object" },
           ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
-          messages: [{ role: "system", content: assist ? ASSIST_SYSTEM : detail ? SUMMARY_DETAIL_SYSTEM : summary ? SUMMARY_SYSTEM : refine ? REFINE_SYSTEM : PLAN_SYSTEM }, { role: "user", content: user }],
+          messages: [{ role: "system", content: watch ? WATCH_SYSTEM : recap ? RECAP_SYSTEM : assist ? (memory ? ASSIST_SYSTEM.replace("EXAMPLES:", MEMORY_RULES.trim() + "\nEXAMPLES:") : ASSIST_SYSTEM) : detail ? SUMMARY_DETAIL_SYSTEM : summary ? SUMMARY_SYSTEM : refine ? REFINE_SYSTEM : PLAN_SYSTEM }, { role: "user", content: user }],
         }),
         signal: ctl.signal,
       });
@@ -266,10 +342,12 @@ Deno.serve(async (req) => {
       if (r.status === 404 || r.status === 400 || r.status === 429 || r.status >= 500) { lastErr = `${model}: ${r.status} ${(await r.text()).slice(0, 120)}`; continue; }
       if (!r.ok) { const t = (await r.text()).slice(0, 120); console.error("groq", r.status, t); lastErr = `${model}: ${r.status}`; continue; }
       const j = await r.json();
-      console.log("ai ok", model, assist ? "assist" : summary ? "summary" : refine ? "refine" : "plan", Date.now() - t0, "ms");
+      console.log("ai ok", model, watch ? "watch" : recap ? "recap" : assist ? "assist" : summary ? "summary" : refine ? "refine" : "plan", Date.now() - t0, "ms");
       let txt = String(j?.choices?.[0]?.message?.content ?? "").trim();
       txt = txt.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
       const parsed = JSON.parse(txt);
+      if (watch) return json({ ok: true, model, left, watch: { flag: parsed?.flag === true && /^heads up/i.test(clip(parsed?.text, 200)), text: clip(parsed?.text, 220) } }, 200, origin);
+      if (recap) return json({ ok: true, model, left, recap: { text: clip(parsed?.text, 220) } }, 200, origin);
       if (assist) return json({ ok: true, model, left, assist: normAssist(parsed) }, 200, origin);
       if (summary) return json({ ok: true, model, left, summary: normSummary(parsed, detail) }, 200, origin);
       return json({ ok: true, model, left, plan: normPlan(parsed) }, 200, origin);
