@@ -19,6 +19,10 @@ export function spoken(text){
   let out='';for(const p of parts){if((out+p).length>330&&out)break;out+=p}
   return out.trim().slice(0,380);
 }
+// Marrow joining calls is switched off for now (Dec 11). Set to true to bring the tile, Hey Marrow and spoken answers back.
+export const MARROW_IN_CALL=false;
+// a do-nothing stand-in used while the feature is off
+export function createMarrowOff(){const f=()=>{};return {start:f,stop:f,unlock:f,greet:f,hear:f,echo:()=>false,onOwnSpeech:()=>false,onLine:f,onRemote:f,ask:f,say:f,thinking:f,setVoice:f,setWatch:f}}
 export function createMarrow(AQ,o){
   const H=AQ.hooks,tile=o.tile,voice=createVoice();
   let active=false,voiceOn=ls(LS_VOICE,true),watchOn=ls(LS_WATCH,true);

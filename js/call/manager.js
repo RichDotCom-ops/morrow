@@ -5,7 +5,7 @@ import {createSender,createPlayer,audioCtx,canOpus} from './wsaudio.js';
 import {createFrameSender,createFrameView} from './wsvideo.js';
 import {createCaptions,createServerCaptions,captionsSupported} from './captions.js';
 import {createRecorder} from './recorder.js';
-import {createMarrow} from './marrow.js';
+import {createMarrow,createMarrowOff,MARROW_IN_CALL} from './marrow.js';
 import {newRecId,isRecId,joinRec,uploadRec,signedIn,roomOf,setRecPrivate} from './cloudrec.js';
 const clip=(s,n)=>String(s==null?'':s).slice(0,n);
 export function createCall(AQ){
@@ -251,7 +251,7 @@ export function createCall(AQ){
   };
   function showLocal(){const m=me(),v=camTrack;ui.setLocal(myKey(),m.name,m.color,v?new MediaStream([v]):local.stream);ui.setState(myKey(),state());ui.setScreen(myKey(),m.name+' (you)',m.color,screenTrack?new MediaStream([screenTrack]):null)}
   ui=createUI(AQ,api);
-  mw=createMarrow(AQ,Object.assign({tile:ui.marrow},mwOpts));
+  mw=MARROW_IN_CALL?createMarrow(AQ,Object.assign({tile:ui.marrow},mwOpts)):createMarrowOff();
   // the assistant (chat / @marrow) tells the call what Marrow said and when it is thinking, so every tile shows it and speaks it
   H.callActiveNow=()=>inCall;
   H.marrowSay=(t,opt)=>{if(inCall)mw.say(t,opt)};H.marrowThinking=on=>{if(inCall)mw.thinking(on)};

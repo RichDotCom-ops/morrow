@@ -1,4 +1,5 @@
 import {createMarrowTile} from './marrow-tile.js';
+import {MARROW_IN_CALL} from './marrow.js';
 // The floating call window: one tile per person, plus mic / camera / share / leave buttons.
 const P={
   mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
@@ -182,7 +183,7 @@ apply()};
   }
   function count(){const n=[...tiles.keys()].filter(k=>!String(k).endsWith('#s')).length;title.textContent='Call · '+n;mt.compact(tiles.size>=6)}
   return {
-    open(){box.hidden=false;mt.mount(grid);loadW();apply();if(mode==='full'&&!mini&&box.requestFullscreen&&!document.fullscreenElement)box.requestFullscreen().catch(()=>{})},
+    open(){box.hidden=false;if(MARROW_IN_CALL)mt.mount(grid);loadW();apply();if(mode==='full'&&!mini&&box.requestFullscreen&&!document.fullscreenElement)box.requestFullscreen().catch(()=>{})},
     close(){mt.unmount();recOthers.clear();box.classList.remove('recording');recb.classList.remove('on');recb.querySelector('span').textContent='Rec';box.hidden=true;grid.textContent='';tiles.clear();count();apply();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})},
     isOpen:()=>!box.hidden,marrow:mt,
     setCaption,clearCaptions,setCC,setListen,setRec,setRemoteRec,summaryBusy,offerSummary,
