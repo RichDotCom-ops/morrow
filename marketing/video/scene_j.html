@@ -1,0 +1,183 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+const W=720,H=1280;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H);renderer.setPixelRatio(1);
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();const FOG=new THREE.Fog(0x06110c,3,14);scene.fog=FOG;
+const cam=new THREE.PerspectiveCamera(32,W/H,0.05,80);
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+// ---------- glass
+const glassMat=(tint)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+ uniforms:{tint:{value:tint||new THREE.Color(0.62,0.74,0.95)},op:{value:1}},
+ vertexShader:`varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform vec3 tint;uniform float op;varying vec3 vN;varying vec3 vV;
+ void main(){vec3 n=normalize(vN);float f=pow(1.-abs(dot(n,vV)),2.2);
+ vec3 L1=normalize(vec3(.4,.8,.6)),L2=normalize(vec3(-.7,.3,.2));
+ float s=pow(max(dot(n,normalize(L1+vV)),0.),110.)*.55+pow(max(dot(n,normalize(L2+vV)),0.),40.)*.2;
+ vec3 c=mix(tint*.32,vec3(.92,.96,1.),f)+vec3(s);gl_FragColor=vec4(c,(.07+.62*f+s*.8)*op);}`});
+function glowTex(r,g,b){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const gr=x.createRadialGradient(64,64,0,64,64,64);
+ gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(.25,`rgba(${r},${g},${b},.55)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+const RED=glowTex(255,70,40),AMB=glowTex(255,170,60),BLU=glowTex(90,170,255),LIM=glowTex(198,244,50),WHT=glowTex(255,255,255),CLD=glowTex(170,185,215);
+function sprite(tex,s,pos,op=1,parent=scene){const m=new THREE.SpriteMaterial({map:tex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:op,fog:false});const sp=new THREE.Sprite(m);sp.scale.set(s,s,1);sp.position.copy(pos);sp.renderOrder=3;parent.add(sp);return sp}
+// ---------- posable glass figure
+const UP=V(0,1,0);
+function makeRig(tint){
+ const g=new THREE.Group();scene.add(g);const mats=[];
+ const mk=(geo)=>{const m=glassMat(tint);mats.push(m);const me=new THREE.Mesh(geo,m);me.renderOrder=5;g.add(me);return me};
+ const segs={};const SEG=[['torso',.15],['neck',.05],['uaL',.052],['faL',.045],['uaR',.052],['faR',.045],['thL',.072],['shL',.056],['thR',.072],['shR',.056],['ftL',.04],['ftR',.04]];
+ for(const [n,r] of SEG)segs[n]=mk(new THREE.CylinderGeometry(r,r,1,20,1,true));
+ const jn={};for(const [n,r] of [['pelvis',.14],['chest',.15],['shL',.058],['shR',.058],['elL',.046],['elR',.046],['haL',.05],['haR',.05],['hipL',.07],['hipR',.07],['knL',.058],['knR',.058],['anL',.046],['anR',.046],['toL',.036],['toR',.036]])jn[n]=mk(new THREE.SphereGeometry(r,20,14));
+ const head=mk(new THREE.SphereGeometry(.13,36,26));head.scale.set(1,1.18,.98);
+ const liquid=new THREE.Mesh(new THREE.SphereGeometry(.122,36,26),new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+  uniforms:{level:{value:0},t:{value:0},op:{value:1},col:{value:new THREE.Color(.05,.42,.95)}},
+  vertexShader:`varying vec3 vW;varying vec3 vN;varying vec3 vV;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 mv=viewMatrix*w;vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform float level;uniform float t;uniform float op;uniform vec3 col;varying vec3 vW;varying vec3 vN;varying vec3 vV;
+  void main(){float lv=level+.012*sin(vW.x*30.+t*3.)+.008*sin(vW.z*24.-t*2.3);if(vW.y>lv)discard;
+  float f=pow(1.-abs(dot(normalize(vN),vV)),1.6);float top=smoothstep(lv-.03,lv,vW.y);
+  vec3 c=mix(col,vec3(.55,.88,1.),f*.7+top*.6);gl_FragColor=vec4(c,(.55+.35*f+.3*top)*op);}`}));
+ liquid.scale.set(1,1.18,.98);liquid.renderOrder=4;g.add(liquid);
+ const heart=sprite(RED,.42,V(0,0,0),.8,g),hcore=sprite(WHT,.06,V(0,0,0),.8,g),hglow=sprite(BLU,.45,V(0,0,0),.3,g);
+ const handG=[sprite(RED,.16,V(),.5,g),sprite(RED,.16,V(),.5,g)];
+ function seg(n,a,b){const s=segs[n];const d=b.clone().sub(a);const L=d.length();s.position.copy(a).add(b).multiplyScalar(.5);s.quaternion.setFromUnitVectors(UP,d.normalize());s.scale.set(1,Math.max(.001,L),1)}
+ return {g,mats,head,liquid,heart,hcore,hglow,handG,
+  set(J,op=1){seg('torso',J.pelvis,J.chest);seg('neck',J.chest.clone().add(V(0,.08,0)),J.head.clone().add(V(0,-.12,0)));
+   for(const s of ['L','R']){seg('ua'+s,J['sh'+s],J['el'+s]);seg('fa'+s,J['el'+s],J['ha'+s]);seg('th'+s,J['hip'+s],J['kn'+s]);seg('sh'+s,J['kn'+s],J['an'+s]);seg('ft'+s,J['an'+s],J['to'+s]);}
+   for(const k in jn)jn[k].position.copy(J[k]);head.position.copy(J.head);liquid.position.copy(J.head);
+   const ch=J.chest.clone().lerp(J.pelvis,.25);heart.position.copy(ch);hcore.position.copy(ch);hglow.position.copy(J.head);
+   handG[0].position.copy(J.haL);handG[1].position.copy(J.haR);
+   mats.forEach(m=>m.uniforms.op.value=op);liquid.material.uniforms.op.value=op;}};
+}
+// pose builder: local frame, facing +x, z = side. returns joints
+function rot2(v,a){return V(v.x*Math.cos(a)-v.y*Math.sin(a),v.x*Math.sin(a)+v.y*Math.cos(a),v.z)}
+function limb2(root,ang1,l1,ang2,l2,z){// angles from straight down, +forward
+ const a=root.clone().add(V(Math.sin(ang1)*l1,-Math.cos(ang1)*l1,0));a.z=z;const b=a.clone().add(V(Math.sin(ang2)*l2,-Math.cos(ang2)*l2,0));b.z=z;return [a,b]}
+function pose(p){// p:{hipY, lean, legs:[[th,sh],[th,sh]], arms:[[ua,fa],[ua,fa]], headTilt}
+ const J={};const py=p.hipY;J.pelvis=V(0,py+.04,0);const lean=p.lean||0;
+ J.chest=J.pelvis.clone().add(V(Math.sin(lean)*.4,Math.cos(lean)*.4,0));
+ J.head=J.chest.clone().add(V(Math.sin(lean+(p.headTilt||0))*.27,Math.cos(lean+(p.headTilt||0))*.27,0));
+ ['L','R'].forEach((s,i)=>{const z=i?-.1:.1;const hip=V(0,py,z);J['hip'+s]=hip;const [th,sh]=p.legs[i];
+  const [kn,an]=limb2(hip,th,.43,th-sh,.42,z);J['kn'+s]=kn;J['an'+s]=an;J['to'+s]=an.clone().add(V(Math.cos(th-sh)*.13,Math.sin(th-sh)*.13*0-0.02,0));
+  const zs=i?-.2:.2;const sho=J.chest.clone().add(V(0,-.02,zs));J['sh'+s]=sho;const [ua,fa]=p.arms[i];const [el,ha]=limb2(sho,ua+lean*.5,.29,ua+fa+lean*.5,.27,zs*1.08);J['el'+s]=el;J['ha'+s]=ha;});
+ return J}
+const STAND={hipY:.9,legs:[[0,0],[0,0]],arms:[[.05,.1],[.05,.1]]};
+const SIT={hipY:.5,legs:[[1.55,1.5],[1.5,1.5]],arms:[[.3,.7],[.3,.7]]};
+function walk(ph,amp=1){const s=Math.sin(ph),c=Math.sin(ph+Math.PI);
+ return {hipY:.9-.015*Math.abs(Math.cos(ph))*amp,lean:.08*amp,legs:[[.42*s*amp,Math.max(0,.75*Math.sin(ph-1.3))*amp+.05],[.42*c*amp,Math.max(0,.75*Math.sin(ph+Math.PI-1.3))*amp+.05]],
+  arms:[[-.35*s*amp,.35+.1*amp],[-.35*c*amp,.35+.1*amp]]}}
+function lerpPose(a,b,u){const L=(x,y)=>x+(y-x)*u;return {hipY:L(a.hipY,b.hipY),lean:L(a.lean||0,b.lean||0),headTilt:L(a.headTilt||0,b.headTilt||0),
+ legs:a.legs.map((l,i)=>[L(l[0],b.legs[i][0]),L(l[1],b.legs[i][1])]),arms:a.arms.map((l,i)=>[L(l[0],b.arms[i][0]),L(l[1],b.arms[i][1])])}}
+const hero=makeRig();
+const dad=makeRig(new THREE.Color(1.0,0.75,0.4));
+// ---------- SKY set
+const sky=new THREE.Group();scene.add(sky);
+const seatMat=new THREE.MeshStandardMaterial({color:0x1c2230,roughness:.5,metalness:.3});
+const seatG=new THREE.Group();const sb=new THREE.Mesh(new THREE.BoxGeometry(.5,.08,1.5),seatMat);sb.position.set(0,.44,0);const sbk=new THREE.Mesh(new THREE.BoxGeometry(.08,.65,1.5),seatMat);sbk.position.set(-.24,.78,0);seatG.add(sb,sbk);
+for(const z of [-.5,.5]){const ar=new THREE.Mesh(new THREE.BoxGeometry(.4,.05,.05),seatMat);ar.position.set(0,.66,z+ (z>0?.24:-.24));seatG.add(ar)}
+scene.add(seatG);
+const clouds=[];seed=3;for(let i=0;i<60;i++){const s=sprite(CLD,1.5+rnd()*3.5,V((rnd()-.5)*12,0,-1.5-rnd()*9),.05+rnd()*.12,sky);s.material.blending=THREE.NormalBlending;s.userData={y0:rnd()*30,sp:6+rnd()*8};clouds.push(s)}
+const rain=[];for(let i=0;i<120;i++){const s=sprite(WHT,.03,V((rnd()-.5)*6,0,(rnd()-.5)*4),.25,sky);s.scale.set(.008,.35,1);s.userData={y0:rnd()*20,sp:14+rnd()*6};rain.push(s)}
+const canopy=new THREE.Group();scene.add(canopy);
+const leafM=new THREE.MeshStandardMaterial({color:0x0f2a17,roughness:.9});
+for(let i=0;i<40;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.8+rnd()*1.4,12,10),leafM);m.position.set((rnd()-.5)*14,(rnd()-.5)*.8,(rnd()-.5)*14);canopy.add(m)}
+// ---------- JUNGLE set
+const jungle=new THREE.Group();scene.add(jungle);
+scene.add(new THREE.HemisphereLight(0x8fb8ff,0x0a1a10,.8));const dl=new THREE.DirectionalLight(0xbcd8ff,1.0);dl.position.set(2,5,4);scene.add(dl);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.MeshStandardMaterial({color:0x0b1a10,roughness:.85}));ground.rotation.x=-Math.PI/2;jungle.add(ground);
+const SZ=x=>0.55+0.3*Math.sin(x*.5);
+// stream ribbon
+const N=220,X0=-3,X1=16;const sp=new Float32Array(N*2*3),su=new Float32Array(N*2*2),idx=[];
+for(let i=0;i<N;i++){const x=X0+(X1-X0)*i/(N-1),z=SZ(x),w=.28+.06*Math.sin(x*1.7);sp.set([x,.012,z-w,x,.012,z+w],i*6);su.set([x,0,x,1],i*4);if(i<N-1){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+const sgeo=new THREE.BufferGeometry();sgeo.setAttribute('position',new THREE.BufferAttribute(sp,3));sgeo.setAttribute('uv',new THREE.BufferAttribute(su,2));sgeo.setIndex(idx);
+const streamM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{rev:{value:-10},t:{value:0},base:{value:.12}},
+ vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float rev;uniform float t;uniform float base;varying vec2 vU;void main(){float e=1.-pow(abs(vU.y*2.-1.),2.);
+ float flow=.5+.5*sin(vU.x*9.-t*4.+vU.y*3.)*sin(vU.x*3.7-t*2.);float lit=smoothstep(rev,rev-1.5,vU.x);
+ float a=e*(base+lit*(.55+.35*flow));gl_FragColor=vec4(vec3(.25,.65,1.)*a+vec3(.6,.9,1.)*a*a*.5,a);}`});
+const stream=new THREE.Mesh(sgeo,streamM);stream.renderOrder=2;jungle.add(stream);
+// trees, ferns
+const trunkM=new THREE.MeshStandardMaterial({color:0x1a1410,roughness:.9}),fernM=new THREE.MeshStandardMaterial({color:0x123a1c,roughness:.8});
+seed=21;for(let i=0;i<110;i++){const x=X0-2+rnd()*(X1-X0+4);let z=-9+rnd()*8;if(rnd()<.25)z=5+rnd()*4;if(Math.abs(z-SZ(x))<1.4)continue;
+ const h=3+rnd()*4;const tr=new THREE.Mesh(new THREE.CylinderGeometry(.06+rnd()*.1,.14+rnd()*.12,h,8),trunkM);tr.position.set(x,h/2,z);jungle.add(tr);
+ const cp=new THREE.Mesh(new THREE.SphereGeometry(1+rnd()*1.2,10,8),leafM);cp.position.set(x,h+.3,z);cp.scale.y=.6;jungle.add(cp)}
+for(let i=0;i<160;i++){const x=X0-2+rnd()*(X1-X0+4),z=-5+rnd()*6.5;if(Math.abs(z-SZ(x))<.55||(z>SZ(x)&&z<SZ(x)+1.2&&rnd()<.6))continue;
+ const f=new THREE.Mesh(new THREE.ConeGeometry(.15+rnd()*.2,.3+rnd()*.5,6),fernM);f.position.set(x,.15,z);f.rotation.z=(rnd()-.5)*.6;jungle.add(f)}
+const flies=[];for(let i=0;i<70;i++){const s=sprite(rnd()<.6?LIM:AMB,.05+rnd()*.07,V(X0+rnd()*(X1-X0),.3+rnd()*2.2,-4+rnd()*5),.0,jungle);s.userData={b:s.position.clone(),ph:rnd()*6};flies.push(s)}
+const bokeh=[];for(let i=0;i<40;i++){bokeh.push(sprite(rnd()<.5?BLU:LIM,.4+rnd()*.8,V(X0+rnd()*(X1-X0),.5+rnd()*3.5,-8-rnd()*5),.06+rnd()*.08,jungle))}
+// wreck seat on jungle floor
+const wreck=seatG.clone();wreck.position.set(-1.0,0,-.5);wreck.rotation.set(.25,.6,-.35);wreck.position.y=-.05;jungle.add(wreck);
+// camp at the end
+const HUTX=9.4;const hut=new THREE.Group();const hm=new THREE.MeshStandardMaterial({color:0x2a1f14,roughness:.9});
+const hb=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.0,1.3),hm);hb.position.y=.5;const roof=new THREE.Mesh(new THREE.ConeGeometry(1.35,.8,4),hm);roof.position.y=1.4;roof.rotation.y=Math.PI/4;hut.add(hb,roof);
+hut.position.set(HUTX+1.2,0,SZ(HUTX)-1.9);jungle.add(hut);
+const campL=[sprite(AMB,1.6,V(HUTX+.5,.6,SZ(HUTX)-1.2),0,jungle),sprite(AMB,.5,V(HUTX+.5,.55,SZ(HUTX)-1.2),0,jungle),sprite(AMB,2.6,V(HUTX+1.2,1.0,SZ(HUTX)-1.9),0,jungle)];
+const boat=new THREE.Mesh(new THREE.BoxGeometry(1.4,.18,.35),hm);boat.position.set(HUTX+.3,.08,SZ(HUTX+.3)+.05);jungle.add(boat);
+// memory items
+const drop=sprite(BLU,.16,V(),0),dropC=sprite(WHT,.04,V(),0);
+const memG=sprite(AMB,.9,V(),0);
+// ---------- render
+const ease=sm;
+function setCam(p,tg,fov,up){cam.up.copy(up||UP);cam.position.copy(p);cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(tg)}
+window.renderAt=function(t){
+ const inSky=t<8.6;sky.visible=inSky;seatG.visible=inSky;canopy.visible=inSky&&t>6.2;jungle.visible=!inSky;dad.g.visible=!inSky&&t>11.3&&t<14.6;
+ hero.liquid.material.uniforms.t.value=t;
+ if(inSky){
+  FOG.color.set(0x0d1526);FOG.near=4;FOG.far=16;renderer.setClearColor(0x0d1526,1);
+  const shake=t<1.2?.03*Math.sin(t*60)*(1.2-t):.006*Math.sin(t*37);
+  const pos=V(shake,0,0);hero.g.position.copy(pos);seatG.position.copy(pos);hero.g.rotation.set(0,0,Math.sin(t*1.3)*.25);seatG.rotation.copy(hero.g.rotation);
+  const P=lerpPose(SIT,{hipY:.5,legs:[[1.4,1.2],[1.6,1.4]],arms:[[2.4,-.3],[2.2,-.5]]},.5+.5*Math.sin(t*3));hero.set(pose(P));
+  clouds.forEach(c=>{const y=((c.userData.y0+t*c.userData.sp)%30)-12;c.position.y=y});
+  rain.forEach(r=>{r.position.y=((r.userData.y0+t*r.userData.sp)%20)-8});
+  if(canopy.visible){const u=sm((t-6.2)/2.4);canopy.position.y=-14+13.2*u}
+  const u=t/8.6;
+  if(t<3.0)setCam(V(1.9-u*.6,1.6+u*.4,2.4),V(0,.85,0),36+t*1.5);
+  else if(t<5.6)setCam(V(.6,3.6,.9),V(.05,.7,0),40);
+  else{const u=(t-5.6)/3;setCam(V(1.6,3.4-u*.5,2.8),V(0,-.1-u*.5,0),40)}
+  hero.hglow.material.opacity=.25;hero.liquid.material.uniforms.level.value=hero.g.position.y+.9+.04*Math.sin(t*4);
+ } else {
+  FOG.color.set(0x06110c);FOG.near=3;FOG.far=15;renderer.setClearColor(0x06110c,1);
+  streamM.uniforms.t.value=t;
+  flies.forEach(f=>{const d=f.userData;f.position.set(d.b.x+.15*Math.sin(t*.7+d.ph),d.b.y+.1*Math.sin(t*1.1+d.ph*2),d.b.z);f.material.opacity=.35+.3*Math.sin(t*3+d.ph)});
+  hero.g.rotation.set(0,0,0);
+  let hx=0,hz=SZ(0)-.55,J;
+  if(t<10.0){// lying on back
+   hero.g.position.set(.2,.15,hz);hero.g.rotation.set(0,0,Math.PI/2*.98);J=pose(lerpPose(STAND,{hipY:.9,legs:[[.2,.3],[-.1,.1]],arms:[[.6,.2],[-.2,.3]],headTilt:.2},.6));
+   hero.g.position.y=.17;hero.g.position.x=1.0;
+  } else if(t<11.6){const u=sm((t-10)/1.6);hero.g.position.set(1.0-0.9*u,.17*(1-u),hz);hero.g.rotation.set(0,0,Math.PI/2*.98*(1-u));
+   J=pose(lerpPose({hipY:.9,legs:[[1.2,1.6],[.6,1.0]],arms:[[.8,.6],[-.2,.3]]},STAND,sm((t-10.6)/1.0)));
+  } else if(t<17.2){hero.g.position.set(.1,0,hz);
+   const look=sm((t-11.6)/.6)*(1-sm((t-15.2)/.8));J=pose({...STAND,headTilt:-.15*look,lean:0,arms:[[.05,.1+.3*look],[.05,.1]]});
+  } else {const wt=t-17.2;const spd=.95*sm(wt/.6);hx=.1+(wt<.6?wt*wt*.8:.29+(wt-.6)*.95);hx=Math.min(hx,HUTX-.3);
+   const arrive=sm((t-23.2)/.8);hz=SZ(hx)-.55;hero.g.position.set(hx,0,hz);hero.g.rotation.y=-Math.atan(.15*Math.cos(hx*.5));
+   J=pose(lerpPose(walk(wt*6.2,sm(wt/.5)),{...STAND,arms:[[-.4,.5],[.05,.1]]},arrive));
+  }
+  hero.set(J);
+  const H=hero.head.getWorldPosition(new THREE.Vector3());
+  // memory: head lights amber 11.5-14, dad ghost points downstream
+  const mem=sm((t-11.4)/.6)*(1-sm((t-14.0)/.6));memG.position.copy(H);memG.material.opacity=mem*.75;
+  hero.liquid.material.uniforms.col.value.setRGB(.05+.8*mem,.42+.2*mem,.95-.7*mem);
+  hero.liquid.material.uniforms.level.value=hero.head.position.y+.05+.01*Math.sin(t*2);
+  hero.hglow.material.opacity=.25+.3*mem;
+  if(dad.g.visible){dad.g.position.set(1.5,0,SZ(1.5)-1.3);dad.g.rotation.y=Math.PI*.82;const pt=sm((t-12.3)/.6);
+   dad.set(pose({...STAND,arms:[[.05,.1],[.05+1.4*pt,-.1*pt]]}),mem*.75);dad.liquid.material.uniforms.op.value=0;dad.heart.material.opacity=mem*.4;dad.hcore.material.opacity=0;dad.hglow.material.opacity=0;dad.handG.forEach(h=>h.material.opacity=0)}
+  // water drop: 14.2 forms in head, falls to stream 14.9-15.4, stream reveals 15.2-18
+  const dpos=t<14.9?H.clone().add(V(0,.02,0)):H.clone().lerp(V(1.0,.05,SZ(1.0)),sm((t-14.9)/.5));
+  const dop=sm((t-14.2)/.4)*(1-sm((t-15.35)/.15));drop.position.copy(dpos);dropC.position.copy(dpos);drop.material.opacity=dop;dropC.material.opacity=dop;
+  streamM.uniforms.rev.value=t<15.3?-10:-1+(t-15.3)*4.5;streamM.uniforms.base.value=.08;
+  hero.heart.material.opacity=.6+.25*Math.sin(t*6);hero.handG.forEach(h=>h.material.opacity=.35);
+  const camp=sm((t-19.4)/1.4);campL[0].material.opacity=camp*.5*(0.9+.1*Math.sin(t*9));campL[1].material.opacity=camp*.9;campL[2].material.opacity=camp*.35;
+  // cameras
+  if(t<10.2){const u=(t-8.6)/1.6;setCam(V(.15,3.6-u*.6,hz+.25),V(.15,0,hz),36,V(-1,0,0))}
+  else if(t<11.6){const u=(t-10.2)/1.4;setCam(V(-1.3+u*.5,1.4,hz+3.7),V(-.05+u*.15,.5+u*.4,hz),34)}
+  else if(t<14.2){const u=(t-11.6)/2.6;setCam(V(-2.4+u*.3,1.6,hz+4.2-u*.4),V(.7,1.0,hz-.6),34)}
+  else if(t<17.2){const u=(t-14.2)/3;setCam(V(-.5+u*.5,2.0,hz+3.8),V(.3+u*.4,.6,hz+.3),38)}
+  else if(t<21.6){setCam(V(hx+.6,1.4,hz+4.2),V(hx+.15,.9,hz),32)}
+  else{const u=sm((t-21.6)/2.8);setCam(V(hx-.4-1.6*u,1.6+2*u,hz+4.5+3*u),V(hx+.5+.6*u,.8,hz-.5),33+5*u)}
+ }
+ renderer.render(scene,cam)};
+window.ready=true;
+</script></body></html>
