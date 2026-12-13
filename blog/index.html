@@ -5,37 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blog | Marrow</title>
 <meta name="description" content="Insights on AI meeting assistants, team productivity, and how to run better meetings. By the Marrow team.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',-apple-system,sans-serif;background:#f4f5f7;color:#111}
-header{background:rgba(255,255,255,.95);border-bottom:1px solid #f0f0f0;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#0b0b0c}
-.brand-mark{width:28px;height:28px;border-radius:7px;overflow:hidden}
-.brand-mark img{width:100%;height:100%;display:block}
-.brand-name{font-weight:800;font-size:15px;letter-spacing:-.2px}
-.brand-name span{color:#22c55e}
-.try-btn{padding:8px 18px;background:#22c55e;color:white;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700}
-.page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
-h1{font-size:36px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px}
-.sub{color:#6b7280;margin-bottom:40px;font-size:16px}
-.post-card{display:block;background:white;border-radius:14px;padding:22px 24px;margin-bottom:12px;text-decoration:none;color:#111;border:1.5px solid rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s}
-.post-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-.post-date{font-size:11px;color:#9ca3af;font-weight:600;margin-bottom:6px}
-.post-title{font-size:17px;font-weight:800;margin-bottom:5px;letter-spacing:-.2px}
-.post-meta{font-size:12px;color:#22c55e;font-weight:600}
-footer{text-align:center;padding:24px;font-size:12px;color:#9ca3af}
-footer a{color:#22c55e;text-decoration:none;font-weight:600}
-</style>
+<link rel="stylesheet" href="/css/blog.css">
 </head>
 <body>
 <header>
-  <a href="https://marrow.team" class="brand">
-    <div class="brand-mark"><img src="https://marrow.team/img/icon-180.png" alt="Marrow"></div>
-    <span class="brand-name">marrow<span>.team</span></span>
-  </a>
-  <a href="https://marrow.team" class="try-btn">Try Free</a>
+  <a class="brand" href="/" aria-label="Marrow home"><span class="brand-mark" aria-hidden="true">m</span>marrow<span class="betatag">Beta</span></a>
+  <nav><a href="/blog">Blog</a><a class="nav-cta" href="/">Try free</a></nav>
 </header>
 <div class="page">
   <h1>Blog</h1>
@@ -46,6 +21,6 @@ footer a{color:#22c55e;text-decoration:none;font-weight:600}
       <div class="post-meta">AI meeting assistant</div>
     </a>
 </div>
-<footer>&copy; 2026 <a href="https://marrow.team">Marrow</a></footer>
+<footer><a class="brand" href="/" style="font-size:16px">marrow</a><span>&copy; 2026 Marrow · <a href="/">marrow.team</a></span></footer>
 </body>
 </html>

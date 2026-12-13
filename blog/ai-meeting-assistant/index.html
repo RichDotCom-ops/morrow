@@ -11,49 +11,12 @@
 <meta property="og:site_name" content="Marrow">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://marrow.team/blog/ai-meeting-assistant">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Arial,sans-serif;background:#fff;color:#111;line-height:1.75}
-header{border-bottom:1px solid #f0f0f0;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);z-index:10}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#0b0b0c}
-.brand-mark{width:28px;height:28px;border-radius:7px;overflow:hidden;flex-shrink:0}
-.brand-mark img{width:100%;height:100%;display:block}
-.brand-name{font-weight:800;font-size:15px;letter-spacing:-.2px}
-.brand-name span{color:#22c55e}
-nav{display:flex;align-items:center;gap:20px}
-nav a{font-size:13px;color:#374151;text-decoration:none;font-weight:500}
-nav a:hover{color:#111}
-.try-btn{padding:8px 18px;background:#22c55e;color:white;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700}
-.hero{max-width:720px;margin:56px auto 0;padding:0 24px}
-.tag{display:inline-block;padding:4px 12px;background:#f0fdf4;color:#16a34a;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:16px}
-h1{font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.15;letter-spacing:-.4px;margin-bottom:14px}
-.byline{font-size:13px;color:#9ca3af;margin-bottom:48px}
-.byline strong{color:#374151}
-article{max-width:720px;margin:0 auto;padding:0 24px 80px}
-article h2{font-size:21px;font-weight:800;margin:38px 0 12px;letter-spacing:-.2px;color:#0b0b0c}
-article h3{font-size:17px;font-weight:700;margin:28px 0 10px}
-article p{margin-bottom:20px;color:#374151;font-size:16px;line-height:1.8}
-article li{margin:7px 0 7px 22px;color:#374151;font-size:16px;line-height:1.75}
-.cta-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:32px;margin:48px 0;text-align:center}
-.cta-box h3{font-size:20px;font-weight:800;margin-bottom:8px}
-.cta-box p{color:#374151;margin-bottom:20px;font-size:15px}
-.cta-box a{display:inline-block;padding:12px 28px;background:#22c55e;color:white;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px}
-footer{border-top:1px solid #f0f0f0;padding:24px;text-align:center;font-size:12px;color:#9ca3af}
-footer a{color:#22c55e;text-decoration:none;font-weight:600}
-</style>
+<link rel="stylesheet" href="/css/blog.css">
 </head>
 <body>
 <header>
-  <a href="https://marrow.team" class="brand">
-    <div class="brand-mark"><img src="https://marrow.team/img/icon-180.png" alt="Marrow"></div>
-    <span class="brand-name">marrow<span>.team</span></span>
-  </a>
-  <nav>
-    <a href="https://marrow.team/blog">Blog</a>
-    <a href="https://marrow.team" class="try-btn">Try Free</a>
-  </nav>
+  <a class="brand" href="/" aria-label="Marrow home"><span class="brand-mark" aria-hidden="true">m</span>marrow<span class="betatag">Beta</span></a>
+  <nav><a href="/blog">Blog</a><a class="nav-cta" href="/">Try free</a></nav>
 </header>
 
 <div class="hero">
@@ -130,8 +93,6 @@ If you’re curious, give it a spin at marrow.team. It’s free to try, and you 
 </div>
 </article>
 
-<footer>
-  &copy; 2026 <a href="https://marrow.team">Marrow</a> &middot; Your team's memory.
-</footer>
+<footer><a class="brand" href="/" style="font-size:16px">marrow</a><span>&copy; 2026 Marrow · <a href="/">marrow.team</a></span></footer>
 </body>
 </html>
