@@ -10,10 +10,12 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',-apple-system,sans-serif;background:#f4f5f7;color:#111}
-header{background:white;border-bottom:1px solid #f0f0f0;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#111}
-.logo-mark{width:30px;height:30px;background:#22c55e;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:16px}
-.logo-name{font-weight:800;font-size:16px}
+header{background:rgba(255,255,255,.95);border-bottom:1px solid #f0f0f0;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#0b0b0c}
+.brand-mark{width:28px;height:28px;border-radius:7px;overflow:hidden}
+.brand-mark img{width:100%;height:100%;display:block}
+.brand-name{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.brand-name span{color:#22c55e}
 .try-btn{padding:8px 18px;background:#22c55e;color:white;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700}
 .page{max-width:760px;margin:0 auto;padding:48px 24px 80px}
 h1{font-size:36px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px}
@@ -29,9 +31,9 @@ footer a{color:#22c55e;text-decoration:none;font-weight:600}
 </head>
 <body>
 <header>
-  <a href="https://marrow.team" class="logo">
-    <div class="logo-mark">M</div>
-    <span class="logo-name">Marrow</span>
+  <a href="https://marrow.team" class="brand">
+    <div class="brand-mark"><img src="https://marrow.team/img/icon-180.png" alt="Marrow"></div>
+    <span class="brand-name">marrow<span>.team</span></span>
   </a>
   <a href="https://marrow.team" class="try-btn">Try Free</a>
 </header>
@@ -40,7 +42,7 @@ footer a{color:#22c55e;text-decoration:none;font-weight:600}
   <p class="sub">Thoughts on AI, meetings, and building better teams.</p>
   <a href="/blog/ai-meeting-assistant" class="post-card">
       <div class="post-date">2026-12-13</div>
-      <div class="post-title">How an AI Meeting Assistant Can Turn Every Call Into Clear Action</div>
+      <div class="post-title">Why an AI meeting assistant feels like a silent partner in every call</div>
       <div class="post-meta">AI meeting assistant</div>
     </a>
 </div>
