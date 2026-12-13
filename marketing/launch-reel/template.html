@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(bricolage.woff2)}@font-face{font-family:I;src:url(inter.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F1F0F3}
+.ab{position:absolute}.sc{position:absolute;inset:0;display:none}
+.t{position:absolute;font-family:I;font-weight:600;color:#111;letter-spacing:-1.5px}
+.card{position:absolute;border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.card img{position:absolute;width:115%;left:-7%;top:4%}
+.ic{position:absolute;width:118px;height:118px;border-radius:28px;top:21px}
+#win{position:absolute;left:40px;width:1000px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+#wimg{position:absolute}
+#lab{position:absolute;left:0;right:0;text-align:center;font-family:I;font-weight:600;font-size:52px;color:#111;letter-spacing:-1px}
+#wm{position:absolute;right:70px;top:110px;font-family:I;font-weight:600;font-size:28px;color:#111;opacity:.35}
+</style></head><body>
+<div class="sc" id="s1"><div class="t" id="meet" style="font-size:66px;top:915px">Meet</div><div id="fan"></div><div class="t" id="mar" style="font-size:66px;top:915px">Marrow</div></div>
+<div class="sc" id="s2"><div class="t" id="l1" style="font-size:70px;left:0;right:0;text-align:center;top:520px">Marrow is your</div>
+ <div id="big" class="card" style="left:330px;top:700px;width:420px;height:420px;background:#C6F432"><img src="char_plain.png"></div>
+ <div class="t" id="l2" style="font-size:70px;left:0;right:0;text-align:center;top:1210px">team&rsquo;s memory.</div></div>
+<div class="sc" id="s3"><div id="dock" class="ab" style="left:90px;top:880px;width:900px;height:160px;border-radius:44px;background:rgba(255,255,255,.75);box-shadow:0 20px 50px rgba(0,0,0,.15),inset 0 0 0 2px rgba(255,255,255,.9)"></div>
+ <svg id="cur" class="ab" width="60" height="60" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1 4 8-3 1-4-8-5 5z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></div>
+<div class="sc" id="s4"><div id="lab" style="top:470px"></div><div id="win"><img id="wimg"></div></div>
+<div class="sc" id="s5" style="background:#F1F0F3"><img src="logo.png" class="ab" style="width:200px;left:440px;top:640px">
+ <div class="t" style="left:0;right:0;text-align:center;top:880px;font-size:96px;font-family:B;font-weight:800;letter-spacing:-3px">Marrow</div>
+ <div class="t" style="left:0;right:0;text-align:center;top:1010px;font-size:54px;color:#444">your team&rsquo;s memory.</div>
+ <div class="t" style="left:0;right:0;text-align:center;top:1110px;font-size:46px;color:#5E8F00">marrow.team</div></div>
+<div id="wm">@marrow.team</div>
+<script>
+const $=id=>document.getElementById(id),cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eb=x=>{x=cl(x);const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const FA=FA_,FB=FB_,FC=FC_;
+// preload
+[...FA,...FB,...FC].forEach(s=>{const i=new Image();i.src=s});
+const COLS=['#F6C9A8','#BFD9F7','#C6F432','#E9D5F5','#FFE29A'];
+let h='';for(let i=0;i<5;i++)h+=`<div class="card fc" style="width:130px;height:130px;border-radius:26px;background:${COLS[i]};top:870px"><img src="${i%2?'char_laptop.png':'char_plain.png'}" style="${i==1||i==3?'transform:scaleX(-1)':''}"></div>`;$('fan').innerHTML=h;
+const ICON=[['#4A90E2','folder'],['#34C759','chat'],['logo',''],['#5AC8FA','mail'],['#FF9500','cal'],['#8E8E93','gear']];
+h='';ICON.forEach(([c,k],i)=>{const x=24+i*144;h+= c==='logo'?`<img id="mi" class="ic" src="logo.png" style="left:${x}px">`:`<div class="ic" style="left:${x}px;background:linear-gradient(${c},${c}CC)"><svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">${{folder:'<path d="M5 8h5l1.5 1.5H19v8H5z"/>',chat:'<path d="M6 7h12v8H11l-3 3v-3H6z"/>',mail:'<rect x="5" y="8" width="14" height="9" rx="1"/><path d="M5 8l7 5 7-5"/>',cal:'<rect x="6" y="7" width="12" height="11" rx="1.5"/><path d="M6 10.5h12M9 5.5v3M15 5.5v3"/>',gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6" stroke-dasharray="2 1.6"/>'}[k]}</svg></div>`});
+$('dock').innerHTML=h+'<div id="dot" class="ab" style="left:440px;top:146px;width:10px;height:10px;border-radius:5px;background:#333;opacity:0"></div>';
+const S=[[0,1.9,'s1'],[1.9,3.8,'s2'],[3.8,5.3,'s3'],[5.3,11.2,'s4'],[11.2,13.6,'s5']];
+const SEG=[[5.3,FA,'take the notes',[600,270,900,330]],[7.3,FB,'sketch the idea',[330,380,1570,820]],[9.3,FC,'get the plan.',[140,250,1110,900]]];
+window.render=function(t){
+ const cur=S.find(s=>t>=s[0]&&t<s[1])||S[S.length-1];S.forEach(s=>$(s[2]).style.display=s===cur?'block':'none');const lt=t-cur[0];
+ if(cur[2]==='s1'){const n=5,u=eo((lt-0.25)/0.5),w=170,gap=-60*(1-u)+12*u,tot=n*w+(n-1)*gap,x0=540-tot/2+0;
+   [...document.querySelectorAll('.fc')].forEach((c,i)=>{const x=540+(i-2)*(130*0.45+35*u)-65;c.style.left=x+'px';c.style.transform=`rotate(${(i-2)*(1-u)*8}deg) scale(${i===2?1.12:0.92})`;c.style.zIndex=i===2?5:5-Math.abs(i-2);c.style.opacity=cl(lt/0.2)});
+   const span=(130*0.45+35*u)*4+130;$('meet').style.left=(540-span/2-24-$('meet').offsetWidth)+'px';$('mar').style.left=(540+span/2+24)+'px';$('meet').style.opacity=1;$('mar').style.opacity=cl((lt-0.1)/0.2)}
+ if(cur[2]==='s2'){const u=eb(lt/0.4);$('big').style.transform=`scale(${0.6+0.4*u}) rotate(${(1-u)*-6}deg)`;$('l1').style.opacity=cl((lt-0.15)/0.25);$('l2').style.opacity=cl((lt-0.5)/0.25)}
+ if(cur[2]==='s3'){$('dock').style.transform=`translateY(${(1-eo(lt/0.35))*60}px)`;$('dock').style.opacity=cl(lt/0.2);
+   const mx=90+24+2*144+59,my=880+21+59;const u=eo((lt-0.2)/0.6);const cx=900+(mx-900)*u,cy=1300+(my-1300)*u;$('cur').style.left=(cx-6)+'px';$('cur').style.top=(cy-4)+'px';
+   const c=lt-0.9;const s=c>0&&c<0.12?0.88:1;const bo=c>0.12?Math.abs(Math.sin((c-0.12)*9))*Math.exp(-(c-0.12)*3)*-60:0;$('mi').style.transform=`translateY(${bo}px) scale(${s})`;$('dot').style.opacity=c>0.2?1:0}
+ if(cur[2]==='s4'){let sg=SEG[0];SEG.forEach(x=>{if(t>=x[0])sg=x});const st=t-sg[0];const fr=sg[1][Math.min(sg[1].length-1,Math.floor(st*30))];$('wimg').src=fr;
+   const [cx,cy,cw,ch]=sg[3];const sc=1000/cw;const H=ch*sc;$('win').style.height=H+'px';$('win').style.top=(1010-H/2)+'px';const im=$('wimg');im.style.width=(2160*sc)+'px';im.style.left=(-cx*sc)+'px';im.style.top=(-cy*sc)+'px';
+   $('lab').textContent=sg[2];$('lab').style.top=(1010-H/2-110)+'px';$('lab').style.opacity=cl(st/0.2);
+   const ui=eb(st/0.35);$('win').style.transform=`scale(${0.94+0.06*ui+0.02*cl(st/2)})`}
+ if(cur[2]==='s5'){$('s5').style.opacity=cl(lt/0.25)}
+};
+render(0);
+</script></body></html>
