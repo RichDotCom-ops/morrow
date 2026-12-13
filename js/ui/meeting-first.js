@@ -7,6 +7,6 @@
     go('app','new');
     var t=document.getElementById('title');
     if(t&&!t.value){var d=new Date();t.value='Meeting, '+d.toLocaleDateString([],{month:'short',day:'numeric'});t.dispatchEvent(new Event('input',{bubbles:true}))}
-    var c=document.getElementById('call-btn');if(c)c.click();
+    var H=window.AQ&&AQ.hooks;if(H&&H.callStart)H.callStart();else window.__mwCallPending=1; // the call script may still be loading: it starts the call as soon as it is ready
   });
 })();

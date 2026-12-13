@@ -12,10 +12,10 @@ function queue(){setStatus('Saving…');clearTimeout(cloudT);cloudT=setTimeout(f
 function saveDoc(){
   if(!me||!sb)return Promise.resolve();
   if(saving){pend=1;return saving}
-  if(cur.vault&&H.vaultSave){save();setStatus('Saving…');saving=H.vaultSave(cur).then(function(id){cur.id=id;save();setStatus('Saved (backup)');return id}).catch(function(){setStatus('Offline · will retry');clearTimeout(retryT);retryT=setTimeout(saveDoc,8000);return null}).then(function(id){saving=null;if(pend){pend=0;queue()}return id});return saving}
+  if(cur.vault&&H.vaultSave){save();setStatus('Saving…');saving=H.vaultSave(cur).then(function(id){cur.id=id;save();if(view==='app')setCanvasUrl(id);setStatus('Saved (backup)');return id}).catch(function(){setStatus('Offline · will retry');clearTimeout(retryT);retryT=setTimeout(saveDoc,8000);return null}).then(function(id){saving=null;if(pend){pend=0;queue()}return id});return saving}
   save();var row=curRow();delete row.id;setStatus('Saving…');
   saving=(cur.id?sb.from(T).update(row).eq('id',cur.id).select('id').single():sb.from(T).insert(row).select('id').single())
-    .then(function(r){if(r.error&&r.error.code==='PGRST116'){cur.id=null;return saveDoc()}if(r.error&&isSkew(r.error)&&H.vaultSave){cur.vault=1;saving=null;return saveDoc()}if(r.error)throw r.error;retryN=0;warned=0;cur.id=r.data.id;save();var c=curRow();dset([c].concat(dcache().filter(function(x){return x.id!==c.id})));setStatus('Saved');return cur.id})
+    .then(function(r){if(r.error&&r.error.code==='PGRST116'){cur.id=null;return saveDoc()}if(r.error&&isSkew(r.error)&&H.vaultSave){cur.vault=1;saving=null;return saveDoc()}if(r.error)throw r.error;retryN=0;warned=0;cur.id=r.data.id;save();var c=curRow();c.updated_at=new Date().toISOString();dset([c].concat(dcache().filter(function(x){return x.id!==c.id})));if(view==='app')setCanvasUrl(cur.id);if(view==='dash')renderDash(dcache());setStatus('Saved');return cur.id})
     .catch(function(err){retryN++;var skew=/JWT issued at future|PGRST303/i.test((err&&err.message||'')+(err&&err.code||''));setStatus(skew?'Sync paused · retrying':'Offline · will retry');if(!warned){warned=1;toast(skew?'Cloud sync is paused. Your work is safe on this device.':'Offline. Saved on this device, will sync later.')}clearTimeout(retryT);retryT=setTimeout(saveDoc,Math.min(60000,5000*Math.pow(2,Math.min(retryN,4))));return null})
     .then(function(id){saving=null;if(pend){pend=0;queue()}return id});
   return saving;
@@ -33,9 +33,11 @@ function dashRows(){
   else r.sort(function(a,b){return t(b)-t(a)});
   return r;
 }
+function openCount(x){var P=sanitizePlan(x&&x.plan||{});return P?P.a.filter(function(i){return i&&!i.done}).length:0}
+function blockCount(x){var P=sanitizePlan(x&&x.plan||{});return P?P.b.length:0}
 function renderDash(d,loading){
   dashAll=d||[];dashLoading=!!loading;
-  var a=0,b=0;dashAll.forEach(function(x){var P=sanitizePlan(x.plan||{});if(P){a+=P.a.filter(function(i){return i&&!i.done}).length;b+=P.b.length}});
+  var a=0,b=0;dashAll.forEach(function(x){a+=openCount(x);b+=blockCount(x)});
   $('#s1').textContent=dashAll.length;$('#s2').textContent=a;$('#s3').textContent=b;
   var rows=dashRows(),box=$('#docs');
   if(!rows.length){
@@ -44,7 +46,7 @@ function renderDash(d,loading){
     return;
   }
   box.innerHTML=rows.map(function(x){
-    var P=sanitizePlan(x.plan||{})||{a:[],b:[]},n=toStr(x.notes).replace(/[#*>_`-]/g,'').replace(/\s+/g,' ').trim().slice(0,110),sh=Array.isArray(x.objs)?x.objs.length:0,open=P.a.filter(function(i){return i&&!i.done}).length;
+    var P=sanitizePlan(x.plan||{})||{a:[],b:[]},n=toStr(x.notes).replace(/[#*>_`-]/g,'').replace(/\s+/g,' ').trim().slice(0,110),sh=Array.isArray(x.objs)?x.objs.length:0,open=openCount(x);
     return'<article class="dcard"><button class="dopen" data-go="app" data-arg="'+esc(x.id)+'" aria-label="Open '+esc(x.title)+'"></button>'+
       '<div class="dtop"><h3>'+esc(x.title||'Untitled canvas')+(x.live_room?'<span class="dlive">Live</span>':'')+'</h3><span class="dago">'+esc(ago(x.updated_at||x.upd))+'</span></div>'+
       '<p class="dsnip">'+(n?esc(n):'<em>No notes yet</em>')+'</p>'+

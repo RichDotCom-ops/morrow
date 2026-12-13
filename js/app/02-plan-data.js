@@ -79,3 +79,10 @@ var T='aveniq_cv_canvases',me=null,cur,view='landing',mode='login',tool='pen',br
     persistT=0,isFs=false,fsPrevTab='sketch',
     vx=0,vy=0,vscale=1,MINSCALE=.25,MAXSCALE=4,
     pan=null,spaceDown=false;
+/* due dates: the AI returns YYYY-MM-DD; the weekday is always worked out here, never taken from the AI's text */
+function fmtDue(v){v=toStr(v).trim();if(!v)return'';var m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m){var d=new Date(+m[1],+m[2]-1,+m[3]);if(!isNaN(d.getTime()))return d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}
+  var s=v.replace(/\b(mon|tues?|wed(nes)?|thu(rs)?|fri|sat(ur)?|sun)(day)?\b\.?,?\s*/ig,'').trim();
+  var mm=s.match(/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})$/i);
+  if(mm){var mo='janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(mm[1].toLowerCase())/3,now=new Date(),y=now.getFullYear(),dd=new Date(y,mo,+mm[2]);if(dd<new Date(y,now.getMonth()-2,1))dd=new Date(y+1,mo,+mm[2]);return dd.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})}
+  return s||v}
+window.fmtDue=fmtDue;

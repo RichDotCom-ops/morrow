@@ -11,6 +11,7 @@ function go(v,arg){
   if((v==='dash'||v==='set')&&!me){v='auth';arg='login'}
   if(v!=='share'&&/[?&]s=/.test(location.search))try{history.replaceState(null,'',location.pathname)}catch(e){}
   $$('.view').forEach(function(e){e.classList.remove('on')});
+  if(v!=='app')setCanvasUrl(null);
   view=v;var target=$('#v-'+v);if(!target)return;target.classList.add('on');window.scrollTo(0,0);nav();
   if(v==='auth')setMode(arg||'login');
   if(v==='dash')dash();

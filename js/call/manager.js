@@ -55,6 +55,7 @@ export function createCall(AQ){
   }
   async function summarize(auto,detail){
     if(summarizing)return;
+    if(!words()){AQ.toast('Nothing to summarize yet.');return}
     if(words()<20){AQ.toast(listenOn||transcript.length?'Marrow has not heard enough yet. Keep talking, then try again.':'Turn on AI so Marrow can hear the meeting.');return}
     if(!(H.liveSummary)){AQ.toast('Summaries need a live session.');return}
     summarizing=true;ui.summaryBusy(true);
@@ -64,7 +65,7 @@ export function createCall(AQ){
       try{const sb=AQ.sb(),st=AQ.state();if(sb&&st.me){const r=await sb.auth.getSession();if(r.data&&r.data.session)tok=r.data.session.access_token}}catch{}
       const r=await fetch(AQ.cfg.stt.replace('aveniq-stt','aveniq-ai'),{method:'POST',headers:{'Content-Type':'application/json',apikey:AQ.cfg.key,Authorization:'Bearer '+tok},body:JSON.stringify({mode:'summary',detail:!!detail,transcript:text})});
       const j=await r.json().catch(()=>({}));
-      if(!j.ok||!j.summary){AQ.toast(j&&j.error==='limit'&&j.msg?j.msg:'The AI could not summarize the call right now.');return}
+      if(!j.ok||!j.summary){AQ.toast(j&&j.error==='limit'&&j.msg?j.msg:'Could not summarize the call. Please try again.');return}
       const S=j.summary,b=x=>'• '+x;
       const own=a=>a.task+(a.owners.length?' ('+a.owners.map(o=>'@'+o.replace(/^@/,'')).join(', ')+')':'');
       // who was there: everyone who spoke, plus everyone in the room
@@ -86,7 +87,7 @@ export function createCall(AQ){
       out.push('',wrote?(wrote==='updated'?'I updated the meeting notes in the notes, with everyone who was there.':'I wrote the full meeting notes into the notes, with everyone who was there.'):'Made from the meeting captions, so check the details.');
       H.liveSummary(out.join('\n'));summarized=true;
       AQ.toast(wrote==='updated'?'Meeting notes updated.':wrote?'Meeting notes written into your notes.':'Summary posted to the chat.');
-    }catch{AQ.toast('Could not reach the AI. Try again in a moment.')}
+    }catch{AQ.toast('Could not summarize the call: the AI did not respond. Try again in a moment.')}
     finally{summarizing=false;ui.summaryBusy(false)}
   }
   H.callSumSeen=()=>{summarized=true};

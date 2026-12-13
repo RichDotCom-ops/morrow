@@ -38,5 +38,5 @@ document.addEventListener('keydown',function(e){
   if(t){var b=$('.tb[data-t="'+t+'"]');if(b)b.click()}
 });
 tplShow();
-if(sb){sb.auth.getSession().then(function(r){var u=r.data.session&&r.data.session.user;setUser(u);if(u&&view==='landing'&&!/[?&]s=/.test(location.search))go('dash')});sb.auth.onAuthStateChange(function(ev,s){setUser(s&&s.user);if(ev==='PASSWORD_RECOVERY')go('auth','reset')})}
+if(sb){sb.auth.getSession().then(function(r){var u=r.data.session&&r.data.session.user;setUser(u);var cid=(location.search.match(/[?&]canvas=([0-9a-f-]{36})(?:&|$)/)||[])[1];if(u&&cid&&!/[?&](s|live)=/.test(location.search)){go('app',cid);return}if(u&&view==='landing'&&!/[?&]s=/.test(location.search))go('dash')});sb.auth.onAuthStateChange(function(ev,s){setUser(s&&s.user);if(ev==='PASSWORD_RECOVERY')go('auth','reset')})}
 nav();shareView();

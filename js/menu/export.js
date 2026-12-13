@@ -5,7 +5,7 @@ export function createExport(AQ){
   const notes=()=>AQ.$('#notes').value;
   const plan=()=>AQ.state().cur.plan;
   const item=x=>typeof x==='string'?{t:x,o:[]}:x;
-  const tail=x=>(x.o&&x.o.length?' ('+x.o.join(' ')+')':'')+(x.due?' - due '+x.due:'')+(x.pri==='high'?' [high priority]':'');
+  const tail=x=>(x.o&&x.o.length?' ('+x.o.join(' ')+')':'')+(x.due?' - due '+(window.fmtDue?window.fmtDue(x.due):x.due):'')+(x.pri==='high'?' [high priority]':'');
   function md(){
     const P=plan(),out=['# '+title(),''];
     if(P){

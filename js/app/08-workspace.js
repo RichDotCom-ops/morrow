@@ -2,11 +2,15 @@
 /* ---------- workspace ---------- */
 function blank(){return{id:null,title:'',notes:'',objs:[],plan:null,comments:[]}}
 function save(){cur.title=$('#title').value;cur.notes=$('#notes').value;if(window.mtrack&&cur.notes.trim().length>15)mtrack('notes_typed');cur.objs=objs;cur.upd=Date.now();sv('aq_draft',cur);tplShow()}
-function persist(){save();clearTimeout(persistT);if(me&&sb&&(cur.id||saving)){if(saving)pend=1;else queue()}if(H.changed)H.changed()}
+function hasContent(){return!!(toStr(cur.title).trim()||toStr(cur.notes).trim()||(cur.objs&&cur.objs.length))}
+/* every canvas gets its own address (?canvas=<id>) so a reload opens the same canvas */
+function setCanvasUrl(id){try{var u=new URL(location.href);if(id)u.searchParams.set('canvas',id);else u.searchParams.delete('canvas');if(u.href!==location.href)history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
+function persist(){save();clearTimeout(persistT);if(me&&sb&&(cur.id||saving||hasContent())){if(saving)pend=1;else queue()}if(H.changed)H.changed()}
 function changed(){persist();auto()}
 function auto(){if(!autoOn||view!=='app')return;clearTimeout(autoT);autoT=setTimeout(function(){organize(1)},2500)}
 function fill(){$('#title').value=cur.title||'';$('#notes').value=cur.notes||'';objs=cur.objs=cur.objs||[];cur.plan=sanitizePlan(cur.plan);rp();save();setStatus(cur.id&&me?'Saved':'');setTimeout(fit,30)}
 function openApp(arg){
+  setCanvasUrl(/^[0-9a-f-]{36}$/.test(arg||'')?arg:(arg==='keep'||arg==='draft')&&cur&&cur.id?cur.id:null);
   if(arg==='new'||!arg){cur=blank();fill();return}
   if(arg==='keep'||arg==='draft'){fill();return}
   var c=dcache().filter(function(x){return x.id===arg})[0];if(c){cur=row2doc(c);fill();return}

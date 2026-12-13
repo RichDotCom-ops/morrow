@@ -8,7 +8,7 @@ function planShapes(){
   // a real diagram: the summary on top, each section fans out to the side, items sit in a grid (2 across) under their section
   var bw=document.querySelector('.bw'),VW=bw&&bw.clientWidth||1000,VH=bw&&bw.clientHeight||640,wide=VW>=560;
   var bwid=200,bh=62,gx=24,gy=26,secGap=56,o=[];
-  var lab=function(it){var s=toStr(it.t).slice(0,64);if(it.o&&it.o.length)s+=' · '+it.o.map(function(x){return '@'+x}).join(' ');if(it.due)s+=' · '+toStr(it.due);return s};
+  var lab=function(it){var s=toStr(it.t).slice(0,64);if(it.o&&it.o.length)s+=' · '+it.o.map(function(x){return '@'+x}).join(' ');if(it.due)s+=' · '+fmtDue(it.due);return s};
   // each section block: header + items in a grid of up to 2 columns
   var blocks=sec.map(function(s){var items=s[1].slice(0,8),cols=wide&&items.length>2?2:1;var w=cols*bwid+(cols-1)*gx;var rows=Math.ceil(items.length/cols);return{name:s[0],all:s[1],items:items,cols:cols,w:w,h:52+gy+rows*(bh+gy)+(s[1].length>8?44:0)}});
   var x=0,y0=130,positions=[];

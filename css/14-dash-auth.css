@@ -229,3 +229,5 @@ body.call-full #chat{z-index:200}
 .ac-trust li{display:inline-flex;align-items:center;gap:6px;font:500 12.5px var(--bf);color:var(--mut)}
 .ac-trust .i{width:15px;height:15px;color:var(--g)}
 @media(max-width:900px){.auth-h{font-size:28px}.ac-brand{display:none}.authshow h2{font-size:26px}.as-kick{font-size:11px}}
+#call-btn.busy,.cm.sm2.busy{opacity:.75;cursor:wait}
+#call-btn.busy::after,.cm.sm2.busy::after{content:"";display:inline-block;width:12px;height:12px;margin-left:6px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .8s linear infinite}

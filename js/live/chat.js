@@ -90,7 +90,7 @@ export function createChat(AQ,api){
     const key=s.kind+'|'+s.text.toLowerCase();if(shown.has(key))return;shown.add(key);
     if(auto&&s.kind!=='remind'){accept(s);return}
     const c=el('div','sg'),ic=el('span','sgi');ic.innerHTML='<svg class="i"><use href="#i-spark"/></svg>';
-    const tx=el('span','sgt'),k=el('b','',s.label+': ');tx.append(k,document.createTextNode(s.kind==='remind'?'':s.text+(s.due?' (by '+s.due+')':'')));
+    const tx=el('span','sgt'),k=el('b','',s.label+': ');tx.append(k,document.createTextNode(s.kind==='remind'?'':s.text+(s.due?' (by '+(window.fmtDue?window.fmtDue(s.due):s.due)+')':'')));
     const add=el('button','tb',s.kind==='remind'?'Remind':'Add to plan'),no=el('button','tb x','Dismiss');
     no.setAttribute('aria-label','Dismiss');no.innerHTML='<svg class="i"><use href="#i-close"/></svg>';
     const gone=()=>{c.remove();sug.hidden=!sug.children.length};

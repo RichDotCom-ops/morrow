@@ -13,17 +13,24 @@ const MODELS = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-os
 // Daily AI requests per person (UTC day). Guests are counted by IP, signed-in people by account.
 const LIMIT_USER = 50, LIMIT_GUEST = 20, LIMIT_ALL = 2500;
 const hits = new Map<string, number[]>();
+// due dates: the app formats the weekday itself, so only pass a plain date on
+function normDue(v: unknown): string {
+  const t = String(v ?? "").trim().slice(0, 40);
+  const m = t.match(/\d{4}-\d{2}-\d{2}/);
+  if (m) return m[0];
+  return t.replace(/\b(mon|tues?|wed(nes)?|thu(rs)?|fri|sat(ur)?|sun)(day)?\b\.?,?\s*/ig, "").trim().slice(0, 30);
+}
 let cachedKey = "";
 let lastKeyErr = "";
 
-const SCHEMA = `{"title":"max 6 words","summary":"one plain sentence, max 25 words","decisions":["string"],"actions":[{"task":"string","owners":["@name"],"due":"string or empty","priority":"high, medium or empty","done":false}],"blockers":["string"],"flowSummary":["string"]}`;
+const SCHEMA = `{"title":"max 6 words","summary":"one plain sentence, max 25 words","decisions":["string"],"actions":[{"task":"string","owners":["@name"],"due":"YYYY-MM-DD or empty","priority":"high, medium or empty","done":false}],"blockers":["string"],"flowSummary":["string"]}`;
 
 const PLAN_SYSTEM = `You turn messy team notes, whiteboard labels and call captions into a short plan. You get NOW (local time), NOTES, DIAGRAM LABELS, DIAGRAM CONNECTIONS, CALL TRANSCRIPT (auto captions, may have errors, lines look like "Name: words") and the CURRENT PLAN (may be empty).
 Rules:
 - decisions: things clearly agreed. actions: concrete work someone must do. blockers: obstacles, risks, and open questions nobody answered.
 - Every action starts with a verb, max 12 words, one task each. Split sentences that hide several tasks. Merge duplicates, including ones already in the CURRENT PLAN (keep the CURRENT PLAN wording).
 - owners: only names written in the text ("@Sam", "Sam will", "Sam: I'll"). Never guess. Use [] if nobody is named.
-- due: only a stated deadline. Turn relative words into a short date using NOW ("Fri Dec 4"). Otherwise "".
+- due: only a stated deadline, as a calendar date in the format YYYY-MM-DD (like "2026-12-04"). Work out relative words ("Friday", "tomorrow", "next week") from NOW. Never write weekday names or month words. Otherwise "".
 - priority "high" only for urgent, asap, blocking, or due within 2 days. Otherwise "".
 - done true only if the text says it is already finished.
 - Skip small talk. Do not turn diagram labels into tasks. Never invent anything: fewer items beats made-up ones.
@@ -31,7 +38,7 @@ Rules:
 - summary: one plain sentence, max 18 words, about the outcome. title: max 5 words.
 - flowSummary: one short sentence about the diagram, only if connections are given. Else [].
 Example. NOTES: "Sam will send the deck to the client by Friday. We're going with the blue logo. Priya can't start until legal signs off." NOW: 2026-12-03 (Thursday)
-Output: {"title":"Client deck and logo","summary":"Deck goes out Friday; the blue logo is chosen; Priya waits on legal.","decisions":["Use the blue logo"],"actions":[{"task":"Send the deck to the client","owners":["@Sam"],"due":"Fri Dec 4","priority":"high","done":false}],"blockers":["Priya cannot start until legal signs off"],"flowSummary":[]}
+Output: {"title":"Client deck and logo","summary":"Deck goes out Friday; the blue logo is chosen; Priya waits on legal.","decisions":["Use the blue logo"],"actions":[{"task":"Send the deck to the client","owners":["@Sam"],"due":"2026-12-04","priority":"high","done":false}],"blockers":["Priya cannot start until legal signs off"],"flowSummary":[]}
 Return ONLY valid JSON in exactly this shape: ${SCHEMA}`;
 
 const REFINE_SYSTEM = `You edit a team plan. Apply the INSTRUCTION to the CURRENT PLAN and return the full updated plan. Change only what the instruction asks; keep every other item word for word. Keep actions short (verb first, max 12 words). Never invent people, dates or facts that are not in the plan or notes.
@@ -62,7 +69,7 @@ RULES:
 - General help is fine (draft a message, ideas, explain, agenda, break a goal into steps). Keep it brief; offer to add the useful parts to the plan.
 - "tell/ask/remind @X to do Y" -> one messages item {"to":"X","text":"short friendly message saying who asked and what is needed, with the deadline"} plus a matching actions item with owner X.
 - Only use names from PEOPLE or written with @. If you truly cannot act, ask ONE short question and leave everything else empty.
-- Add to the plan only what they ask for or clearly commit to: actions {"task":"verb first, max 12 words","owner":"name or empty","due":"stated deadline or empty"}, decisions and blockers as short strings (max 14 words).
+- Add to the plan only what they ask for or clearly commit to: actions {"task":"verb first, max 12 words","owner":"name or empty","due":"stated deadline as YYYY-MM-DD computed from NOW, or empty; never weekday names"}, decisions and blockers as short strings (max 14 words).
 - Writing in the notes: if they ask you to write, add, jot down, draft or put something in the notes (meeting agenda, summary, list, outline), put ONLY the text to add in notes_add (plain text, short lines, max 900 characters) and say in reply what you added. Never copy the existing notes back. Do not use notes_add unless they ask you to write something.
 - Meeting recap: if they ask to summarize or recap the meeting, call or notes, ALSO write the full recap in notes_add (Summary, then Decisions, Action items with owners, Still open; plain short lines) and say in reply that it is in the notes. If CALL TRANSCRIPT is "None yet", do NOT write a recap: say Marrow has not heard the meeting and they should turn on AI listening, and leave notes_add empty.
 - Organizing: if they ask you to organize, sort, make the plan or update the plan from the notes, set organize to true and say you are doing it. Do not also add plan items yourself.
@@ -75,10 +82,10 @@ EXAMPLES:
 Q: "whats left" PLAN: Actions: Send deck (@Sam) due Fri; Fix login bug. Blockers: logo not ready ->
 {"reply":"Two actions open: Sam sends the deck by Friday, and the login bug has no owner. The logo is still blocking.","messages":[],"actions":[],"decisions":[],"blockers":[],"reminders":[],"done":[],"notes_add":"","organize":false}
 Q: "tell sam to send the deck friday" PEOPLE: Sam, Hassen ->
-{"reply":"Told Sam and added it to the plan.","messages":[{"to":"Sam","text":"Hassen asked you to send the deck by Friday."}],"actions":[{"task":"Send the deck","owner":"Sam","due":"Friday"}],"decisions":[],"blockers":[],"reminders":[],"done":[],"notes_add":"","organize":false}
+{"reply":"Told Sam and added it to the plan.","messages":[{"to":"Sam","text":"Hassen asked you to send the deck by Friday."}],"actions":[{"task":"Send the deck","owner":"Sam","due":"2026-12-04"}],"decisions":[],"blockers":[],"reminders":[],"done":[],"notes_add":"","organize":false}
 Q: "write an agenda for tomorrows sync in the notes" ->
 {"reply":"Added a short agenda to the notes.","messages":[],"actions":[],"decisions":[],"blockers":[],"reminders":[],"done":[],"notes_add":"Agenda: Friday sync\n1. Status of the deck\n2. Logo decision\n3. Launch date and owners","organize":false}
-Return ONLY valid JSON: {"reply":"string","messages":[{"to":"string","text":"string"}],"actions":[{"task":"string","owner":"string","due":"string"}],"decisions":["string"],"blockers":["string"],"reminders":[{"to":"string","text":"string","at":"YYYY-MM-DDTHH:MM"}],"done":["string"],"notes_add":"string, usually empty","organize":false}`;
+Return ONLY valid JSON: {"reply":"string","messages":[{"to":"string","text":"string"}],"actions":[{"task":"string","owner":"string","due":"YYYY-MM-DD or empty"}],"decisions":["string"],"blockers":["string"],"reminders":[{"to":"string","text":"string","at":"YYYY-MM-DDTHH:MM"}],"done":["string"],"notes_add":"string, usually empty","organize":false}`;
 
 
 // Team memory (Marrow in a call): what the team recorded in earlier meetings, as plain text for the AI.
@@ -152,7 +159,7 @@ function normAssist(p: any) {
     decisions: list(p?.decisions, 4, 160),
     blockers: list(p?.blockers, 4, 160),
     messages: (Array.isArray(p?.messages) ? p.messages : []).slice(0, 4).map((m: any) => ({ to: nm(m?.to), text: clip(m?.text, 280) })).filter((m: any) => m.to && m.text),
-    actions: (Array.isArray(p?.actions) ? p.actions : []).slice(0, 4).map((a: any) => ({ task: clip(a?.task, 160), owner: nm(a?.owner), due: clip(a?.due, 30) })).filter((a: any) => a.task),
+    actions: (Array.isArray(p?.actions) ? p.actions : []).slice(0, 4).map((a: any) => ({ task: clip(a?.task, 160), owner: nm(a?.owner), due: normDue(a?.due) })).filter((a: any) => a.task),
   };
 }
 
@@ -239,7 +246,7 @@ function normPlan(p: any) {
         : {
           task: clip(a?.task, 160),
           owners: list(a?.owners, 5, 30).map((o) => (o.startsWith("@") ? o : "@" + o)),
-          due: clip(a?.due, 30),
+          due: normDue(a?.due),
           priority: ["high", "medium", "low"].includes(a?.priority) ? a.priority : "",
           done: a?.done === true,
         }
@@ -304,7 +311,9 @@ Deno.serve(async (req) => {
   if (!key) { console.error("key lookup failed:", lastKeyErr); return json({ ok: false, error: "ai not configured", why: lastKeyErr }, 500, origin); }
 
   const rawNow = String(body?.now ?? "");
-  const safeNow = /^\d{4}-\d{2}-\d{2}([ T][\d:]{4,8})?/.test(rawNow) ? rawNow.slice(0, 40) : "unknown";
+  const safeNow0 = /^\d{4}-\d{2}-\d{2}([ T][\d:]{4,8})?/.test(rawNow) ? rawNow.slice(0, 40) : "unknown";
+  // add the true weekday so the model can work out "Friday" or "next Tuesday" correctly
+  const safeNow = (() => { const m = safeNow0.match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m || safeNow0.includes("(")) return safeNow0; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return `${safeNow0} (${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getUTCDay()]})`; })();
   const user = watch
     ? `NOW: ${safeNow}\n\nTEAM MEMORY:\n${memory}\n\nCURRENT PLAN:\n${String(body?.plan ?? "").slice(0, 1500) || "None"}\n\nRECENT SPEECH:\n${speech}`
     : recap
