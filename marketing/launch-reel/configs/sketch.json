@@ -1,0 +1,144 @@
+{
+ "title": "Website relaunch",
+ "open": [
+  "Draw",
+  "a plan?"
+ ],
+ "line1": "Sketch the steps.",
+ "line2": "Marrow turns them into tasks.",
+ "end": "draw it, and it&rsquo;s planned.",
+ "clicks": "7.35",
+ "steps": [
+  {
+   "do": "canvas"
+  },
+  {
+   "do": "zoom",
+   "n": 2
+  },
+  {
+   "seg": "a",
+   "do": "hold",
+   "frames": 3
+  },
+  {
+   "seg": "a",
+   "do": "sticky",
+   "at": [
+    0.1,
+    0.3
+   ],
+   "text": "Write copy"
+  },
+  {
+   "seg": "a",
+   "do": "drag",
+   "tool": "arrow",
+   "at": [
+    0.19,
+    0.3,
+    0.26,
+    0.3
+   ],
+   "steps": 5
+  },
+  {
+   "seg": "a",
+   "do": "sticky",
+   "at": [
+    0.35,
+    0.3
+   ],
+   "text": "New photos"
+  },
+  {
+   "seg": "a",
+   "do": "drag",
+   "tool": "arrow",
+   "at": [
+    0.44,
+    0.3,
+    0.51,
+    0.3
+   ],
+   "steps": 5
+  },
+  {
+   "seg": "a",
+   "do": "sticky",
+   "at": [
+    0.6,
+    0.3
+   ],
+   "text": "Go live"
+  },
+  {
+   "seg": "a",
+   "do": "hold",
+   "frames": 8,
+   "full": "a"
+  },
+  {
+   "seg": "a",
+   "do": "hold",
+   "frames": 8,
+   "full": "a"
+  },
+  {
+   "seg": "b",
+   "do": "organize",
+   "frames": 45,
+   "full": "b"
+  },
+  {
+   "seg": "c",
+   "do": "hold",
+   "frames": 8
+  },
+  {
+   "seg": "c",
+   "do": "check",
+   "items": [
+    0
+   ]
+  },
+  {
+   "seg": "c",
+   "do": "hold",
+   "frames": 20,
+   "full": "c"
+  }
+ ],
+ "segments": [
+  {
+   "frames": "a",
+   "label": "sketch the steps",
+   "crop": [
+    170,
+    380,
+    1370,
+    360
+   ]
+  },
+  {
+   "frames": "b",
+   "label": "Marrow makes them tasks",
+   "crop": [
+    180,
+    470,
+    580,
+    520
+   ]
+  },
+  {
+   "frames": "c",
+   "label": "ready for Monday.",
+   "crop": [
+    180,
+    470,
+    580,
+    520
+   ]
+  }
+ ]
+}

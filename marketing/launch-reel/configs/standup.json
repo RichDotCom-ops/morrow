@@ -1,0 +1,78 @@
+{
+ "title": "Monday standup",
+ "open": [
+  "Monday?",
+  "Sorted."
+ ],
+ "line1": "Type the standup.",
+ "line2": "Marrow makes the plan.",
+ "end": "standups that actually stick.",
+ "clicks": "7.35,9.6,10.05",
+ "steps": [
+  {
+   "seg": "a",
+   "do": "type",
+   "text": "Decision: freeze new features this week.\nAction: @Tom fixes the login bug.\nAction: @Ivy ships the pricing page.\nAction: @Raj reviews open pull requests."
+  },
+  {
+   "seg": "a",
+   "do": "hold",
+   "frames": 10
+  },
+  {
+   "seg": "b",
+   "do": "organize",
+   "frames": 45
+  },
+  {
+   "seg": "c",
+   "do": "hold",
+   "frames": 8
+  },
+  {
+   "seg": "c",
+   "do": "check",
+   "items": [
+    1,
+    2
+   ]
+  },
+  {
+   "seg": "c",
+   "do": "hold",
+   "frames": 16
+  }
+ ],
+ "segments": [
+  {
+   "frames": "a",
+   "label": "type the standup",
+   "crop": [
+    620,
+    360,
+    560,
+    240
+   ]
+  },
+  {
+   "frames": "b",
+   "label": "plan in one tap",
+   "crop": [
+    180,
+    270,
+    580,
+    650
+   ]
+  },
+  {
+   "frames": "c",
+   "label": "and tick it off.",
+   "crop": [
+    180,
+    515,
+    580,
+    400
+   ]
+  }
+ ]
+}

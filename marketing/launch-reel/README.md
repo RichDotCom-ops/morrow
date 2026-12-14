@@ -11,3 +11,8 @@ Make each new one DIFFERENT: new opening words/cards, a different feature, diffe
 - `snd.py` — light pluck music + click on dock, typing ticks, whooshes on segment cuts, chime on end card. Music only, no voice.
 Mux: `ffmpeg -i X_v.mp4 -i snd.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest -movflags +faststart out.mp4`.
 Character images: marketing/carousel/assets/char_plain.png, char_laptop.png; logo via kit.logo_png.
+
+## Low-cost daily run (make_reel.py)
+One command does everything: `python3 make_reel.py configs/<name>.json /tmp/out.mp4` (about 1 minute). It starts the local site if needed, records real footage with `rec_cfg.js` from the config's steps, fills template.html, renders, makes music (key/tempo vary by seed) and muxes. It also writes `/tmp/out_sheet.jpg`: 7 frames of the final video in one image. Look at that ONE image; don't render keyframes separately.
+- Configs: `configs/*.json` (owners, sketch, client, standup, offsite). `configs/used.txt` logs `YYYY-MM-DD name`; use the least recently used config. To make a new one, copy a config and change only words: title, open (two words, 8 characters max each), line1, line2, end, the typed notes (1 Decision + 3 Actions with @names, each line 45 characters max) and the three labels. Keep crops and steps unless the layout changes.
+- Step types: type, canvas, zoom, sticky, drag (box/circ/arrow), organize, check, view, hold, wait; `"full":"x"` saves a full screenshot for crop tuning. Crops are [x,y,w,h] in the 2160x1350 capture. Avoid the circle tool (it opens a label prompt).

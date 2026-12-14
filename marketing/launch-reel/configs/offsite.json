@@ -1,0 +1,78 @@
+{
+ "title": "Team offsite",
+ "open": [
+  "Offsite?",
+  "Planned."
+ ],
+ "line1": "Talk it through.",
+ "line2": "Marrow keeps who does what.",
+ "end": "your team&rsquo;s memory.",
+ "clicks": "7.35,9.6,10.05",
+ "steps": [
+  {
+   "seg": "a",
+   "do": "type",
+   "text": "Decision: offsite in Lisbon on June 12.\nAction: @Noa books the venue by Friday.\nAction: @Leo collects travel dates.\nAction: @Mia plans the agenda."
+  },
+  {
+   "seg": "a",
+   "do": "hold",
+   "frames": 10
+  },
+  {
+   "seg": "b",
+   "do": "organize",
+   "frames": 45
+  },
+  {
+   "seg": "c",
+   "do": "hold",
+   "frames": 8
+  },
+  {
+   "seg": "c",
+   "do": "check",
+   "items": [
+    1,
+    2
+   ]
+  },
+  {
+   "seg": "c",
+   "do": "hold",
+   "frames": 16
+  }
+ ],
+ "segments": [
+  {
+   "frames": "a",
+   "label": "jot it down",
+   "crop": [
+    620,
+    360,
+    560,
+    240
+   ]
+  },
+  {
+   "frames": "b",
+   "label": "everyone gets their part",
+   "crop": [
+    180,
+    270,
+    580,
+    650
+   ]
+  },
+  {
+   "frames": "c",
+   "label": "and it gets done.",
+   "crop": [
+    180,
+    515,
+    580,
+    400
+   ]
+  }
+ ]
+}
