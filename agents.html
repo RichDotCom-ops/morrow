@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Marrow agents</title>
+<style>
+@font-face{font-family:B;src:url(fonts/bricolage-grotesque-latin-opsz-normal.woff2)}
+@font-face{font-family:I;src:url(fonts/inter-latin-wght-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#F1F0F3;color:#1D1D1E;font:16px/1.45 I,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font:800 30px B,sans-serif;letter-spacing:-1px;margin:6px 0 2px}.sub{color:#666;margin:0 0 18px;font-size:14px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+h2{font:700 18px B,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.pill{font:600 12px I,sans-serif;padding:3px 10px;border-radius:99px;background:#eee}
+.ok{background:#C6F432}.warn{background:#FFE29A}.bad{background:#FFC9C9}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid #f0f0f0;font-size:14px}.row:first-of-type{border:0}
+.row span:first-child{color:#666}
+video{width:100%;border-radius:14px;background:#000;margin-top:8px;aspect-ratio:9/16;max-height:70vh}
+a.btn{display:block;text-align:center;background:#111;color:#fff;text-decoration:none;font-weight:600;padding:12px;border-radius:12px;margin-top:10px}
+a.btn.light{background:#f3f3f3;color:#111}
+ul{margin:0;padding-left:18px;font-size:14px}li{margin:3px 0}
+.note{font-size:13px;color:#666;margin-top:8px}
+</style></head><body><main>
+<h1>Marrow agents</h1><p class="sub">Daily video and email agents. They run on GitHub, not Claude. <span id="upd"></span></p>
+
+<div class="card"><h2>Video agent <span id="vstate" class="pill">loading</span></h2>
+ <div id="vrows"></div>
+ <video id="vid" controls playsinline preload="metadata" hidden></video>
+ <a class="btn" href="https://github.com/RichDotCom-ops/morrow/actions/workflows/daily-reel.yml">Run it now / see runs</a>
+ <a class="btn light" href="https://github.com/RichDotCom-ops/morrow/settings/secrets/actions">Instagram token (secrets)</a>
+</div>
+
+<div class="card"><h2>Coming up</h2><ul id="next"></ul>
+ <p class="note">Next reel ideas, in order. Add more in marketing/launch-reel/scenarios.json.</p></div>
+
+<div class="card"><h2>Recent reels</h2><ul id="hist"></ul></div>
+
+<div class="card"><h2>Email agent</h2>
+ <p class="note" style="margin-top:0">Lead details stay private, so the email dashboard lives in your private repo. Open it while logged in to GitHub.</p>
+ <a class="btn" href="https://github.com/RichDotCom-ops/marrow-ops">Open email dashboard</a>
+ <a class="btn light" href="https://github.com/RichDotCom-ops/marrow-ops/edit/main/leads.csv">Approve or add leads</a>
+</div>
+</main>
+<script>
+const RAW='https://raw.githubusercontent.com/RichDotCom-ops/morrow/main/marketing/launch-reel/';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LABEL={posted:['Posted','ok'],built_not_posted:['Made, not posted','warn'],post_failed:['Post failed','bad'],built:['Made','warn'],skipped:['Already done today','ok'],dry_run:['Test run','warn']};
+async function get(p,json){const r=await fetch(RAW+p+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);return json?r.json():r.text()}
+(async()=>{
+ try{const s=await get('status.json',true);const [t,c]=LABEL[s.state]||[s.state,''];$('vstate').textContent=t;$('vstate').className='pill '+c;
+  const rows=[['Date',s.date],['Reel',s.title],s.media_id&&['Instagram id',s.media_id],(s.note||s.error)&&['Note',s.note||s.error]].filter(Boolean);
+  $('vrows').innerHTML=rows.map(([a,b])=>`<div class="row"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
+  if(s.video_url){$('vid').src=s.video_url;$('vid').hidden=false}
+  $('upd').textContent='Last run '+(s.time_utc?new Date(s.time_utc).toLocaleString():'unknown')+'.';
+ }catch(e){$('vstate').textContent='No data';$('vrows').innerHTML='<p class="note">Could not load status ('+esc(e.message)+').</p>'}
+ try{const used=(await get('configs/used.txt')).trim().split('\n').filter(Boolean).map(l=>[l.slice(0,10),l.slice(11)]);
+  $('hist').innerHTML=used.slice(-10).reverse().map(([d,t])=>`<li><a href="https://raw.githubusercontent.com/RichDotCom-ops/morrow/main/v/reel-${d}.mp4">${esc(d)}</a>, ${esc(t)}</li>`).join('')||'<li>None yet</li>';
+  const sc=await get('scenarios.json',true);const last={};used.forEach(([d,t])=>last[t]=d);
+  const pool=[...sc.doc,...sc.sketch].sort((a,b)=>(last[a.title]||'').localeCompare(last[b.title]||'')||a.title.localeCompare(b.title));
+  $('next').innerHTML=pool.slice(0,4).map(s=>`<li><b>${esc(s.title)}</b>: ${esc(s.open.join(' '))}</li>`).join('');
+ }catch(e){$('hist').innerHTML='<li>Could not load history</li>'}
+})();
+</script></body></html>
